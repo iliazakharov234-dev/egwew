@@ -8,12 +8,10 @@ const REFRESH_INTERVAL_MS = 5000;
   const charts = window.MonitorCharts;
 
   const TEXT_LOADING = "Загрузка…";
-  const TEXT_FORBIDDEN = "Недостаточно прав";
   const TEXT_NO_DATA = "Нет данных";
   const TEXT_EMPTY_TARGETS = "Целей пока нет";
   const TEXT_EMPTY_INCIDENTS = "Инцидентов не найдено";
   const TEXT_EMPTY_RUNS = "Прогонов пока нет";
-  const TEXT_EMPTY_USERS = "Пользователей нет";
   const TEXT_NETWORK = "Нет связи с сервером. Повторная попытка…";
 
   // ------------------------------------------------------------------
@@ -125,7 +123,6 @@ const REFRESH_INTERVAL_MS = 5000;
 
   function setErrorState(message) {
     setLoading(false);
-    setHidden("state-forbidden", true);
     const element = byId("state-error");
     if (element) {
       element.textContent = message || "Ошибка загрузки данных";
@@ -133,28 +130,9 @@ const REFRESH_INTERVAL_MS = 5000;
     }
   }
 
-  function setForbiddenState() {
-    setLoading(false);
-    clearErrorState();
-    setHidden("state-empty", true);
-    setHidden("state-forbidden", false);
-  }
-
   function handleLoadError(error, options) {
     const opts = options || {};
     if (!error) {
-      return;
-    }
-    if (error.status === 401) {
-      return;
-    }
-    if (error.status === 403) {
-      clearBanner();
-      setStale(false);
-      setForbiddenState();
-      if (typeof opts.hideContent === "function") {
-        opts.hideContent();
-      }
       return;
     }
     if (!error.status || error.network) {
@@ -203,64 +181,6 @@ const REFRESH_INTERVAL_MS = 5000;
     }
     element.textContent = message || "";
     element.hidden = !message;
-  }
-
-  // ------------------------------------------------------------------
-  // Сессия и права
-  // ------------------------------------------------------------------
-  const sessionState = { user: null, loaded: false };
-
-  function isAdmin() {
-    return !!(sessionState.user && sessionState.user.role === "admin");
-  }
-
-  function applySessionUser(user) {
-    sessionState.user = user || null;
-    sessionState.loaded = true;
-    const admin = isAdmin();
-    const nodes = document.querySelectorAll("[data-admin-only]");
-    for (const node of nodes) {
-      node.hidden = !admin;
-    }
-    const currentUser = document.querySelector(".current-user");
-    if (currentUser && user && user.username) {
-      currentUser.textContent = String(user.username);
-    }
-  }
-
-  async function loadSession() {
-    if (sessionState.loaded) {
-      return sessionState.user;
-    }
-    try {
-      const data = await api.json("GET", "/api/auth/session");
-      if (data && data.csrf_token) {
-        api.setCsrfToken(data.csrf_token);
-      }
-      applySessionUser(data ? data.user : null);
-      return sessionState.user;
-    } catch (error) {
-      if (error && error.status === 401) {
-        return null;
-      }
-      throw error;
-    }
-  }
-
-  function bindLogout() {
-    const button = byId("logout-button");
-    if (!button) {
-      return;
-    }
-    button.addEventListener("click", async function () {
-      button.disabled = true;
-      try {
-        await api.request("POST", "/api/auth/logout", { redirectOn401: false });
-      } catch (error) {
-        // Сессия могла истечь — в любом случае переходим на страницу входа.
-      }
-      window.location.assign("/login");
-    });
   }
 
   // ------------------------------------------------------------------
@@ -358,73 +278,6 @@ const REFRESH_INTERVAL_MS = 5000;
   }
 
   // ------------------------------------------------------------------
-  // Страница входа
-  // ------------------------------------------------------------------
-  function initLoginPage() {
-    const form = byId("login-form");
-    if (!form) {
-      return;
-    }
-    const formError = byId("form-error");
-    const usernameInput = byId("username");
-    const passwordInput = byId("password");
-    form.addEventListener("submit", async function (event) {
-      event.preventDefault();
-      clearFieldErrors(form);
-      showFormMessage(formError, "");
-      const username = usernameInput.value.trim();
-      const password = passwordInput.value;
-      let valid = true;
-      if (!username) {
-        setFieldError(form, "username", "Введите логин");
-        valid = false;
-      }
-      if (!password) {
-        setFieldError(form, "password", "Введите пароль");
-        valid = false;
-      }
-      if (!valid) {
-        return;
-      }
-      const button = byId("login-button");
-      if (button) {
-        button.disabled = true;
-      }
-      try {
-        await api.request("POST", "/api/auth/login", {
-          body: { username: username, password: password },
-          redirectOn401: false
-        });
-        window.location.assign("/summary");
-      } catch (error) {
-        if (error.status === 401) {
-          showFormMessage(formError, error.message || "Неверный логин или пароль");
-        } else if (error.status === 400 && error.field) {
-          setFieldError(form, error.field, error.message || "Неверное значение");
-        } else if (error.status === 429) {
-          showFormMessage(
-            formError,
-            error.message || "Слишком много неудачных попыток входа. Повторите попытку позже."
-          );
-        } else if (error.status === 403) {
-          showFormMessage(
-            formError,
-            error.message || "Не удалось проверить защиту формы. Обновите страницу."
-          );
-        } else if (!error.status || error.network) {
-          showFormMessage(formError, TEXT_NETWORK);
-        } else {
-          showFormMessage(formError, error.message || "Не удалось выполнить вход");
-        }
-      } finally {
-        if (button) {
-          button.disabled = false;
-        }
-      }
-    });
-  }
-
-  // ------------------------------------------------------------------
   // Сводка состояний
   // ------------------------------------------------------------------
   function initSummaryPage() {
@@ -470,7 +323,6 @@ const REFRESH_INTERVAL_MS = 5000;
 
     async function load() {
       try {
-        await loadSession();
         const data = await api.json("GET", "/api/targets?include_disabled=true");
         const items = data && Array.isArray(data.items) ? data.items : [];
         renderTargets(items);
@@ -479,13 +331,8 @@ const REFRESH_INTERVAL_MS = 5000;
         setStale(false);
         setLoading(false);
         clearErrorState();
-        setHidden("state-forbidden", true);
         setHidden("state-empty", items.length > 0);
         setHidden("targets-container", items.length === 0);
-        const adminNodes = document.querySelectorAll("[data-admin-only]");
-        for (const node of adminNodes) {
-          node.hidden = !isAdmin();
-        }
       } catch (error) {
         handleLoadError(error, {
           hasData: hasData,
@@ -762,7 +609,6 @@ const REFRESH_INTERVAL_MS = 5000;
 
     async function load() {
       try {
-        await loadSession();
         const now = new Date();
         const to = api.toUtcIso(now);
         const from1 = api.utcIsoDaysAgo(1, now);
@@ -812,7 +658,6 @@ const REFRESH_INTERVAL_MS = 5000;
         setStale(false);
         setLoading(false);
         clearErrorState();
-        setHidden("state-forbidden", true);
         setHidden("target-content", false);
       } catch (error) {
         handleLoadError(error, {
@@ -997,19 +842,12 @@ const REFRESH_INTERVAL_MS = 5000;
 
     async function initForm() {
       try {
-        await loadSession();
-        if (!isAdmin()) {
-          setForbiddenState();
-          form.hidden = true;
-          return;
-        }
         if (mode === "edit" && targetId) {
           const target = await api.json("GET", "/api/targets/" + encodeURIComponent(targetId));
           fillTargetForm(target);
         }
         setLoading(false);
         clearErrorState();
-        setHidden("state-forbidden", true);
         form.hidden = false;
       } catch (error) {
         handleLoadError(error, {
@@ -1043,7 +881,7 @@ const REFRESH_INTERVAL_MS = 5000;
           ? "/api/targets/" + encodeURIComponent(targetId)
           : "/api/targets";
         const method = isEdit ? "PUT" : "POST";
-        const saved = await api.json(method, url, result.payload, { redirectOn401: true });
+        const saved = await api.json(method, url, result.payload);
         const savedId = saved && saved.id ? saved.id : targetId;
         window.location.assign("/targets/" + encodeURIComponent(String(savedId)));
       } catch (error) {
@@ -1053,12 +891,8 @@ const REFRESH_INTERVAL_MS = 5000;
           } else {
             showFormMessage(formError, error.message || "Неверные данные");
           }
-        } else if (error.status === 403) {
-          showFormMessage(formError, error.message || TEXT_FORBIDDEN);
         } else if (error.status === 404) {
           showFormMessage(formError, error.message || "Цель не найдена");
-        } else if (error.status === 401) {
-          // Перенаправление на /login выполнено в api.js.
         } else if (!error.status || error.network) {
           showFormMessage(formError, TEXT_NETWORK);
         } else {
@@ -1132,12 +966,10 @@ const REFRESH_INTERVAL_MS = 5000;
       );
       setLoading(false);
       clearErrorState();
-      setHidden("state-forbidden", true);
     }
 
     async function load() {
       try {
-        await loadSession();
         if (!targetsLoaded) {
           const targetsData = await api.json("GET", "/api/targets?include_disabled=true");
           fillTargetOptions(targetsData && Array.isArray(targetsData.items) ? targetsData.items : []);
@@ -1231,238 +1063,11 @@ const REFRESH_INTERVAL_MS = 5000;
   }
 
   // ------------------------------------------------------------------
-  // Пользователи (только администратор)
-  // ------------------------------------------------------------------
-  function initUsersPage() {
-    const tbody = byId("users-body");
-    if (!tbody) {
-      return;
-    }
-    let usersCache = [];
-    const usersError = byId("users-error");
-    const createForm = byId("create-user-form");
-    const createError = byId("create-user-error");
-    const requestButton = createForm
-      ? createForm.querySelector('button[type="submit"]')
-      : null;
-    const passwordForm = byId("change-password-form");
-    const passwordSelect = byId("password-user");
-    const passwordInput = byId("new-password-value");
-    const passwordError = byId("change-password-error");
-    const passwordOk = byId("change-password-ok");
-
-    async function deleteUser(user) {
-      if (!window.confirm("Удалить пользователя «" + user.username + "»?")) {
-        return;
-      }
-      showFormMessage(usersError, "");
-      try {
-        await api.request("DELETE", "/api/users/" + encodeURIComponent(String(user.id)));
-        await loadUsers();
-      } catch (error) {
-        showFormMessage(usersError, error.message || "Не удалось удалить пользователя");
-      }
-    }
-
-    function fillPasswordSelect() {
-      const selected = passwordSelect.value;
-      clear(passwordSelect);
-      for (const user of usersCache) {
-        passwordSelect.appendChild(
-          h(
-            "option",
-            { value: String(user.id) },
-            String(user.username) + " (" + api.roleLabel(user.role) + ")"
-          )
-        );
-      }
-      if (selected) {
-        passwordSelect.value = selected;
-      }
-      if (passwordSelect.selectedIndex === -1 && usersCache.length > 0) {
-        passwordSelect.selectedIndex = 0;
-      }
-    }
-
-    function renderUsers() {
-      clear(tbody);
-      for (const user of usersCache) {
-        const deleteButton = h(
-          "button",
-          { type: "button", class: "btn btn-danger btn-small" },
-          "Удалить"
-        );
-        deleteButton.addEventListener("click", function () {
-          deleteUser(user);
-        });
-        tbody.appendChild(
-          h(
-            "tr",
-            null,
-            h("td", null, String(user.id)),
-            h("td", null, String(user.username)),
-            h("td", null, api.roleLabel(user.role)),
-            h("td", null, api.formatTime(user.created_at)),
-            h("td", null, deleteButton)
-          )
-        );
-      }
-      setHidden("users-empty", usersCache.length > 0);
-      setHidden("users-container", usersCache.length === 0);
-      fillPasswordSelect();
-    }
-
-    async function loadUsers() {
-      try {
-        await loadSession();
-        if (!isAdmin()) {
-          setForbiddenState();
-          setHidden("users-container", true);
-          return;
-        }
-        const data = await api.json("GET", "/api/users");
-        usersCache = data && Array.isArray(data.items) ? data.items : [];
-        renderUsers();
-        setLoading(false);
-        clearErrorState();
-        setHidden("state-forbidden", true);
-      } catch (error) {
-        handleLoadError(error, {
-          hasData: false,
-          hideContent: function () {
-            setHidden("users-container", true);
-          }
-        });
-      }
-    }
-
-    if (createForm) {
-      createForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
-        clearFieldErrors(createForm);
-        showFormMessage(createError, "");
-        const usernameInput = byId("new-username");
-        const passwordInputCreate = byId("new-password");
-        const roleSelect = byId("new-role");
-        const username = usernameInput.value.trim();
-        const password = passwordInputCreate.value;
-        const role = roleSelect.value;
-        let valid = true;
-        if (!/^[A-Za-z0-9_.-]{3,32}$/.test(username)) {
-          setFieldError(
-            createForm,
-            "username",
-            "Логин: 3–32 символа (латинские буквы, цифры, точка, дефис, подчёркивание)"
-          );
-          valid = false;
-        }
-        if (password.length < 8 || password.length > 128) {
-          setFieldError(createForm, "password", "Пароль должен содержать от 8 до 128 символов");
-          valid = false;
-        }
-        if (role !== "admin" && role !== "viewer") {
-          setFieldError(createForm, "role", "Выберите роль");
-          valid = false;
-        }
-        if (!valid) {
-          return;
-        }
-        if (requestButton) {
-          requestButton.disabled = true;
-        }
-        try {
-          await api.request("POST", "/api/users", {
-            body: { username: username, password: password, role: role }
-          });
-          createForm.reset();
-          clearFieldErrors(createForm);
-          await loadUsers();
-        } catch (error) {
-          if (error.status === 400 && error.field) {
-            setFieldError(createForm, error.field, error.message || "Неверное значение");
-          } else if (error.status === 409) {
-            setFieldError(
-              createForm,
-              "username",
-              error.message || "Пользователь с таким именем уже существует"
-            );
-          } else if (error.status === 403) {
-            showFormMessage(createError, error.message || TEXT_FORBIDDEN);
-          } else if (error.status === 401) {
-            // Перенаправление выполнено в api.js.
-          } else if (!error.status || error.network) {
-            showFormMessage(createError, TEXT_NETWORK);
-          } else {
-            showFormMessage(createError, error.message || "Не удалось создать пользователя");
-          }
-        } finally {
-          if (requestButton) {
-            requestButton.disabled = false;
-          }
-        }
-      });
-    }
-
-    if (passwordForm) {
-      passwordForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
-        clearFieldErrors(passwordForm);
-        showFormMessage(passwordError, "");
-        setHidden(passwordOk, true);
-        const userId = passwordSelect.value;
-        const newPassword = passwordInput.value;
-        let valid = true;
-        if (!userId) {
-          showFormMessage(passwordError, "Выберите пользователя");
-          valid = false;
-        }
-        if (newPassword.length < 8 || newPassword.length > 128) {
-          setFieldError(
-            passwordForm,
-            "new_password",
-            "Пароль должен содержать от 8 до 128 символов"
-          );
-          valid = false;
-        }
-        if (!valid) {
-          return;
-        }
-        try {
-          await api.request("POST", "/api/users/" + encodeURIComponent(userId) + "/password", {
-            body: { new_password: newPassword }
-          });
-          passwordInput.value = "";
-          setHidden(passwordOk, false);
-        } catch (error) {
-          if (error.status === 400 && error.field) {
-            setFieldError(passwordForm, error.field, error.message || "Неверное значение");
-          } else if (error.status === 404) {
-            showFormMessage(passwordError, error.message || "Пользователь не найден");
-          } else if (error.status === 403) {
-            showFormMessage(passwordError, error.message || TEXT_FORBIDDEN);
-          } else if (error.status === 401) {
-            // Перенаправление выполнено в api.js.
-          } else if (!error.status || error.network) {
-            showFormMessage(passwordError, TEXT_NETWORK);
-          } else {
-            showFormMessage(passwordError, error.message || "Не удалось сменить пароль");
-          }
-        }
-      });
-    }
-
-    loadUsers();
-  }
-
-  // ------------------------------------------------------------------
   // Запуск по типу страницы
   // ------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", function () {
-    bindLogout();
     const page = document.body ? document.body.dataset.page || "" : "";
-    if (page === "login") {
-      initLoginPage();
-    } else if (page === "summary") {
+    if (page === "summary") {
       initSummaryPage();
     } else if (page === "target") {
       initTargetPage();
@@ -1470,8 +1075,6 @@ const REFRESH_INTERVAL_MS = 5000;
       initTargetFormPage();
     } else if (page === "incidents") {
       initIncidentsPage();
-    } else if (page === "users") {
-      initUsersPage();
     }
   });
 })();

@@ -44,8 +44,6 @@ INTERVAL_S = 30
 REPEATS = 12
 LIMIT_MS = 1000.0
 PROBES_PER_RUN = 3
-ADMIN_USERNAME = "measure_admin"
-ADMIN_PASSWORD = "Measure-Ui-Pass-123"
 
 
 def _physical_cores() -> int | None:
@@ -304,31 +302,12 @@ def main() -> int:
                     enabled=False,
                 )
             )
-            service.create_user(ADMIN_USERNAME, ADMIN_PASSWORD, "admin")
             end_dt = datetime.now(timezone.utc).replace(microsecond=0)
             data_info = _generate_data(Path(cfg.database.path), target.id, end_dt)
             db_size = Path(cfg.database.path).stat().st_size
             web = WebServer(service, cfg, host="127.0.0.1", port=0)
             web.start()
             port = int(web.port)
-
-            # Вход администратора по HTTP с CSRF.
-            csrf_resp = _http(port, "GET", "/api/auth/csrf")
-            assert csrf_resp.status == 200, csrf_resp.text
-            pre_token = csrf_resp.json()["csrf_token"]
-            pre_cookie = csrf_resp.cookies().get("monitor_csrf", pre_token)
-            login_resp = _http(
-                port,
-                "POST",
-                "/api/auth/login",
-                json_body={"username": ADMIN_USERNAME, "password": ADMIN_PASSWORD},
-                headers={"X-CSRF-Token": pre_token},
-                cookies={"monitor_csrf": pre_cookie},
-            )
-            assert login_resp.status == 200, login_resp.text
-            session_cookie = login_resp.cookies()["monitor_session"]
-            csrf_token = login_resp.json()["csrf_token"]
-            cookies = {"monitor_session": session_cookie, "monitor_csrf": csrf_token}
 
             to_iso = format_utc(end_dt)
             from_24h_iso = format_utc(end_dt - timedelta(hours=24))
@@ -361,7 +340,7 @@ def main() -> int:
 
             def timed_get(path: str) -> tuple[float, _Resp]:
                 began = time.perf_counter()
-                resp = _http(port, "GET", path, cookies=cookies, timeout=10.0)
+                resp = _http(port, "GET", path, timeout=10.0)
                 elapsed_ms = (time.perf_counter() - began) * 1000.0
                 return elapsed_ms, resp
 
@@ -484,7 +463,7 @@ def main() -> int:
             "expected_chart_total": expected_chart_total,
             "history_payload_ok": bool(history_ok),
             "chart_payload_ok": bool(chart_ok),
-            "auth": "HTTP GET с cookie сессии администратора (вход POST /api/auth/login с CSRF)",
+            "auth": "без входа (анонимный локальный доступ)",
             "database": "временный каталог %TEMP%/monitor_measure_ui_* (данные подготовлены прямым INSERT)",
             "ports": "эфемерный (0): WebServer",
             "measurement_definition": (

@@ -1,28 +1,11 @@
 "use strict";
 
 /*
- * Обёртка над fetch для REST API: добавляет X-CSRF-Token к изменяющим
- * запросам, разбирает JSON-ошибки и предоставляет функции форматирования.
+ * Обёртка над fetch для REST API: разбирает JSON-ошибки и предоставляет
+ * функции форматирования. Вход в систему не требуется.
  */
 (function () {
-  const CSRF_HEADER = "X-CSRF-Token";
   const NETWORK_ERROR_TEXT = "Нет связи с сервером. Повторная попытка…";
-
-  function getMeta(name) {
-    const element = document.querySelector('meta[name="' + name + '"]');
-    return element ? element.getAttribute("content") || "" : "";
-  }
-
-  function getCsrfToken() {
-    return getMeta("csrf-token");
-  }
-
-  function setCsrfToken(token) {
-    const element = document.querySelector('meta[name="csrf-token"]');
-    if (element && token) {
-      element.setAttribute("content", String(token));
-    }
-  }
 
   class ApiError extends Error {
     constructor(status, payload, rawText) {
@@ -47,19 +30,13 @@
     if (hasBody) {
       headers["Content-Type"] = "application/json";
     }
-    if (upper !== "GET" && upper !== "HEAD") {
-      const token = getCsrfToken();
-      if (token) {
-        headers[CSRF_HEADER] = token;
-      }
-    }
     let response;
     try {
       response = await fetch(url, {
         method: upper,
         headers: headers,
         body: hasBody ? JSON.stringify(opts.body) : undefined,
-        credentials: "same-origin",
+        credentials: "omit",
         cache: "no-store"
       });
     } catch (networkFailure) {
@@ -87,11 +64,6 @@
     }
     if (!response.ok) {
       const error = new ApiError(response.status, payload, rawText);
-      if (response.status === 401 && opts.redirectOn401 !== false) {
-        if (window.location.pathname !== "/login") {
-          window.location.assign("/login");
-        }
-      }
       throw error;
     }
     return {
@@ -209,10 +181,6 @@
     return kind || "—";
   }
 
-  function roleLabel(role) {
-    return role === "admin" ? "Администратор" : "Наблюдатель";
-  }
-
   function probeStatusLabel(status) {
     if (status === "success") {
       return "успех";
@@ -286,9 +254,6 @@
     NETWORK_ERROR_TEXT: NETWORK_ERROR_TEXT,
     request: request,
     json: json,
-    getCsrfToken: getCsrfToken,
-    setCsrfToken: setCsrfToken,
-    getMeta: getMeta,
     formatTime: formatTime,
     toUtcIso: toUtcIso,
     utcIsoDaysAgo: utcIsoDaysAgo,
@@ -297,7 +262,6 @@
     stateLabel: stateLabel,
     stateClass: stateClass,
     kindLabel: kindLabel,
-    roleLabel: roleLabel,
     probeStatusLabel: probeStatusLabel,
     formatNumber: formatNumber,
     formatPercent: formatPercent,

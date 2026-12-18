@@ -30,7 +30,6 @@ EXE_NAME = "Monitor.exe"
 HIDDEN_IMPORTS = (
     "monitor.web.server",
     "monitor.web.api",
-    "monitor.web.auth",
     "monitor.web.compat",
     "monitor.web.pages",
     "monitor.web.router",

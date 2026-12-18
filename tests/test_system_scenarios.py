@@ -32,13 +32,6 @@ class SystemScenariosTest(unittest.TestCase):
         self.addCleanup(h.close)
         return h
 
-    def started_harness_with_admin(self, **kwargs):
-        h = self.harness(auto_start=False)
-        h.create_admin()
-        h.create_viewer()
-        h.start()
-        return h
-
     # ------------------------------------------------------------------
     # S-01 — цель доступна
     # ------------------------------------------------------------------
@@ -382,7 +375,7 @@ class SystemScenariosTest(unittest.TestCase):
     # S-08 — перезапуск монитора при открытом инциденте
     # ------------------------------------------------------------------
     def test_s08_restart_keeps_single_open_incident(self):
-        h = self.started_harness_with_admin()
+        h = self.harness()
         h.stand.set_mode({"mode": "error", "error_code": 503})
         target = h.create_target(interval_s=0.25, timeout_s=0.5, failure_threshold=3)
         h.wait_for(
@@ -393,7 +386,6 @@ class SystemScenariosTest(unittest.TestCase):
         open_before = h.service.list_incidents(target_id=target.id, status="open")
         self.assertEqual(open_before.total, 1)
         incident_id = open_before.items[0].id
-        session = h.login_session(sup.ADMIN_USERNAME, sup.ADMIN_PASSWORD)
         runs_before = int(
             h.scalar("SELECT COUNT(*) FROM runs WHERE target_id = ?", (target.id,)) or 0
         )
@@ -439,8 +431,8 @@ class SystemScenariosTest(unittest.TestCase):
             or 0
         )
         self.assertEqual(open_count, 1)
-        # Веб-сервер после перезапуска обслуживает прежнюю сессию из БД.
-        api = h.request("GET", "/api/targets", cookies=session["cookies"])
+        # Веб-сервер после перезапуска доступен без входа и отдаёт данные из БД.
+        api = h.request("GET", "/api/targets")
         self.assertEqual(api.status, 200, api.text)
         items = api.json()["items"]
         self.assertEqual(len(items), 1)
@@ -448,169 +440,155 @@ class SystemScenariosTest(unittest.TestCase):
         self.assertEqual(items[0]["state"], "DOWN")
 
     # ------------------------------------------------------------------
-    # S-09 — вход с верными и неверными данными
+    # S-09 — вход и управление пользователями удалены
     # ------------------------------------------------------------------
-    def test_s09_login_valid_and_invalid_credentials(self):
-        h = self.started_harness_with_admin()
-        good = h.login_response(sup.ADMIN_USERNAME, sup.ADMIN_PASSWORD)
-        self.assertEqual(good.status, 200, good.text)
-        payload = good.json()
-        self.assertEqual(payload["user"]["username"], sup.ADMIN_USERNAME)
-        self.assertEqual(payload["user"]["role"], "admin")
-        self.assertRegex(payload["csrf_token"], r"^[0-9a-f]{64}$")
-        session_cookie = good.cookies().get("monitor_session")
-        self.assertIsNotNone(session_cookie)
-        self.assertGreaterEqual(len(session_cookie or ""), 43)
-        self.assertNotIn(session_cookie, good.text)
-        set_cookie = [v for v in good.headers_all("Set-Cookie") if v.startswith("monitor_session=")][0]
-        self.assertIn("HttpOnly", set_cookie)
-        self.assertIn("SameSite=Strict", set_cookie)
-        self.assertIn("Path=/", set_cookie)
-        cookies = {"monitor_session": session_cookie, "monitor_csrf": payload["csrf_token"]}
-        current = h.request("GET", "/api/auth/session", cookies=cookies)
-        self.assertEqual(current.status, 200, current.text)
-        self.assertEqual(current.json()["user"]["username"], sup.ADMIN_USERNAME)
-        self.assertEqual(current.json()["csrf_token"], payload["csrf_token"])
-
-        wrong_password = h.login_response(sup.ADMIN_USERNAME, "wrong-password-123")
-        self.assertEqual(wrong_password.status, 401)
-        error = wrong_password.json()["error"]
-        self.assertEqual(error["code"], "invalid_credentials")
-        self.assertEqual(error["message"], "Неверный логин или пароль")
-        self.assertNotIn("monitor_session", wrong_password.cookies())
-        unknown_login = h.login_response("nosuchuser", "whatever-password")
-        self.assertEqual(unknown_login.status, 401)
-        self.assertEqual(unknown_login.json()["error"]["code"], "invalid_credentials")
-        self.assertEqual(
-            unknown_login.json()["error"]["message"], error["message"]
-        )
-        self.assertNotIn("monitor_session", unknown_login.cookies())
-
-    # ------------------------------------------------------------------
-    # S-10 — запрос API без входа: 401
-    # ------------------------------------------------------------------
-    def test_s10_api_without_session_returns_401(self):
-        h = self.harness(auto_start=False)
-        target = h.create_target(interval_s=5.0, timeout_s=0.5)
-        h.create_admin()
-        h.start()
-        checks = [
-            ("GET", "/api/targets", None),
-            ("GET", f"/api/targets/{target.id}", None),
-            ("GET", f"/api/targets/{target.id}/history", None),
-            ("GET", f"/api/targets/{target.id}/availability", None),
-            ("GET", f"/api/targets/{target.id}/chart", None),
-            ("GET", f"/api/targets/{target.id}/history.csv", None),
-            ("GET", "/api/incidents", None),
-            ("GET", "/api/users", None),
-            ("GET", "/api/auth/session", None),
-            (
-                "POST",
-                "/api/targets",
-                {
-                    "name": "Без входа",
-                    "address": "127.0.0.1",
-                    "checks": ["http"],
-                    "interval_s": 30,
-                    "timeout_s": 5,
-                },
-            ),
-            ("DELETE", f"/api/targets/{target.id}", None),
-            ("POST", f"/api/targets/{target.id}/disable", None),
+    def test_s09_removed_login_and_users_endpoints_return_404(self):
+        h = self.harness()
+        for path in ("/login", "/users"):
+            page = h.request("GET", path)
+            self.assertEqual(page.status, 404, page.text)
+            self.assertEqual(page.header("Content-Type"), "text/html; charset=utf-8")
+            self.assertEqual(page.headers_all("Set-Cookie"), [])
+        api_cases = [
+            ("GET", "/api/auth/csrf"),
+            ("POST", "/api/auth/login"),
+            ("POST", "/api/auth/logout"),
+            ("GET", "/api/auth/session"),
+            ("GET", "/api/users"),
+            ("POST", "/api/users"),
+            ("POST", "/api/users/1/password"),
+            ("DELETE", "/api/users/1"),
         ]
-        for method, path, body in checks:
+        for method, path in api_cases:
             with self.subTest(method=method, path=path):
-                response = h.request(method, path, json_body=body)
-                self.assertEqual(response.status, 401, response.text)
+                response = h.request(method, path)
+                self.assertEqual(response.status, 404, response.text)
                 self.assertEqual(
                     response.header("Content-Type"), "application/json; charset=utf-8"
                 )
-                payload = response.json()
-                self.assertEqual(payload["error"]["code"], "authentication_required")
-                self.assertTrue(payload["error"]["message"])
-        # Защищённая HTML-страница без входа также даёт 401.
-        page = h.request("GET", "/summary")
-        self.assertEqual(page.status, 401)
-        self.assertIn("Требуется вход", page.text)
-        # Данные не изменились: цель по-прежнему одна и включена.
-        self.assertEqual(len(h.service.list_targets()), 1)
-        self.assertTrue(h.service.get_target(target.id).enabled)
+                self.assertEqual(response.json()["error"]["code"], "not_found")
+                self.assertEqual(response.headers_all("Set-Cookie"), [])
+        summary = h.request("GET", "/summary")
+        self.assertEqual(summary.status, 200, summary.text)
+        self.assertEqual(summary.headers_all("Set-Cookie"), [])
+        for forbidden in ("Войти", "Выйти", "Пользователи", "/login", "/users"):
+            self.assertNotIn(forbidden, summary.text)
 
     # ------------------------------------------------------------------
-    # S-11 — изменяющий запрос без CSRF-токена: 403, данные не изменены
+    # S-10 — API и страницы анонимны при пустой таблице пользователей
     # ------------------------------------------------------------------
-    def test_s11_mutating_request_without_csrf_forbidden_and_no_changes(self):
-        h = self.started_harness_with_admin()
-        admin = h.login_session(sup.ADMIN_USERNAME, sup.ADMIN_PASSWORD)
+    def test_s10_api_anonymous_with_empty_users_table(self):
+        h = self.harness()
+        self.assertEqual(int(h.scalar("SELECT COUNT(*) FROM users") or 0), 0)
         body = {
-            "name": "Цель для CSRF",
+            "name": "Цель S-10",
             "address": f"http://127.0.0.1:{h.stand.port}/health",
             "port": h.stand.port,
             "checks": ["http"],
-            "interval_s": 0.5,
+            "interval_s": 5.0,
             "timeout_s": 0.5,
             "failure_threshold": 3,
             "recovery_threshold": 2,
             "expected_substring": "OK",
         }
-        created = h.auth_request(admin, "POST", "/api/targets", json_body=body)
+        created = h.request("POST", "/api/targets", json_body=body)
         self.assertEqual(created.status, 201, created.text)
+        self.assertEqual(created.headers_all("Set-Cookie"), [])
         target_id = created.json()["id"]
-
-        # POST без заголовка X-CSRF-Token.
-        no_csrf_body = dict(body, name="Цель без CSRF")
-        denied_create = h.auth_request(
-            admin, "POST", "/api/targets", json_body=no_csrf_body, include_csrf=False
+        for path in (
+            "/api/targets",
+            f"/api/targets/{target_id}",
+            f"/api/targets/{target_id}/history",
+            f"/api/targets/{target_id}/availability",
+            f"/api/targets/{target_id}/chart",
+            f"/api/targets/{target_id}/history.csv",
+            "/api/incidents",
+            "/summary",
+            f"/targets/{target_id}",
+            "/targets/new",
+            f"/targets/{target_id}/edit",
+            "/incidents",
+        ):
+            with self.subTest(path=path):
+                response = h.request("GET", path)
+                self.assertEqual(response.status, 200, path + " -> " + response.text[:200])
+                self.assertEqual(response.headers_all("Set-Cookie"), [], path)
+        updated = h.request(
+            "PUT", f"/api/targets/{target_id}", json_body=dict(body, name="Цель S-10 изменена")
         )
-        self.assertEqual(denied_create.status, 403, denied_create.text)
-        self.assertEqual(denied_create.json()["error"]["code"], "csrf_failed")
+        self.assertEqual(updated.status, 200, updated.text)
+        disabled = h.request("POST", f"/api/targets/{target_id}/disable")
+        self.assertEqual(disabled.status, 200, disabled.text)
+        self.assertFalse(disabled.json()["enabled"])
+        enabled = h.request("POST", f"/api/targets/{target_id}/enable")
+        self.assertEqual(enabled.status, 200, enabled.text)
+        self.assertTrue(enabled.json()["enabled"])
+        deleted = h.request("DELETE", f"/api/targets/{target_id}")
+        self.assertEqual(deleted.status, 204, deleted.text)
         self.assertEqual(
-            int(h.scalar("SELECT COUNT(*) FROM targets") or 0), 1,
-            "цель без CSRF не должна создаваться",
+            int(h.scalar("SELECT COUNT(*) FROM targets WHERE id = ?", (target_id,)) or 0),
+            0,
         )
 
-        # PUT с неверным токеном: имя не меняется.
-        wrong_token = h.auth_request(
-            admin,
+    # ------------------------------------------------------------------
+    # S-11 — CSRF-заголовок и cookie не требуются для изменений
+    # ------------------------------------------------------------------
+    def test_s11_csrf_header_and_cookies_are_not_required(self):
+        h = self.harness()
+        body = {
+            "name": "Цель S-11",
+            "address": f"http://127.0.0.1:{h.stand.port}/health",
+            "port": h.stand.port,
+            "checks": ["http"],
+            "interval_s": 5.0,
+            "timeout_s": 0.5,
+            "failure_threshold": 3,
+            "recovery_threshold": 2,
+            "expected_substring": "OK",
+        }
+        forged = {"monitor_session": "forged-session", "monitor_csrf": "0" * 64}
+        created = h.request(
+            "POST",
+            "/api/targets",
+            json_body=body,
+            headers={"X-CSRF-Token": "1" * 64},
+            cookies=forged,
+        )
+        self.assertEqual(created.status, 201, created.text)
+        self.assertEqual(created.headers_all("Set-Cookie"), [])
+        target_id = created.json()["id"]
+        self.assertEqual(
+            h.scalar("SELECT name FROM targets WHERE id = ?", (target_id,)), body["name"]
+        )
+        updated = h.request(
             "PUT",
             f"/api/targets/{target_id}",
-            json_body=dict(body, name="Изменено неверным токеном"),
-            headers={"X-CSRF-Token": "0" * 64},
-            include_csrf=False,
+            json_body=dict(body, name="Изменено без CSRF"),
+            headers={"X-CSRF-Token": "wrong"},
+            cookies=forged,
         )
-        self.assertEqual(wrong_token.status, 403)
-        self.assertEqual(wrong_token.json()["error"]["code"], "csrf_failed")
+        self.assertEqual(updated.status, 200, updated.text)
         self.assertEqual(
             h.scalar("SELECT name FROM targets WHERE id = ?", (target_id,)),
-            "Цель для CSRF",
+            "Изменено без CSRF",
         )
-
-        # PUT/DELETE/disable без токена: данные и включённость не меняются.
-        for method, path, payload in [
-            ("PUT", f"/api/targets/{target_id}", dict(body, name="Изменено без CSRF")),
-            ("POST", f"/api/targets/{target_id}/disable", None),
-            ("DELETE", f"/api/targets/{target_id}", None),
-        ]:
-            with self.subTest(method=method, path=path):
-                response = h.auth_request(
-                    admin, method, path, json_body=payload, include_csrf=False
-                )
-                self.assertEqual(response.status, 403, response.text)
-                self.assertEqual(response.json()["error"]["code"], "csrf_failed")
-        row = h.query(
-            "SELECT id, name, enabled FROM targets WHERE id = ?", (target_id,)
+        disabled = h.request("POST", f"/api/targets/{target_id}/disable", cookies=forged)
+        self.assertEqual(disabled.status, 200, disabled.text)
+        self.assertEqual(
+            int(h.scalar("SELECT enabled FROM targets WHERE id = ?", (target_id,))), 0
         )
-        self.assertEqual(len(row), 1, "цель не должна быть удалена без CSRF")
-        self.assertEqual(row[0]["name"], "Цель для CSRF")
-        self.assertEqual(int(row[0]["enabled"]), 1)
-        self.assertEqual(int(h.scalar("SELECT COUNT(*) FROM targets") or 0), 1)
+        deleted = h.request("DELETE", f"/api/targets/{target_id}", cookies=forged)
+        self.assertEqual(deleted.status, 204, deleted.text)
+        self.assertEqual(
+            int(h.scalar("SELECT COUNT(*) FROM targets WHERE id = ?", (target_id,)) or 0),
+            0,
+        )
 
     # ------------------------------------------------------------------
     # S-12 — XSS-строка в имени цели: хранится буквально, в HTML не исполняется
     # ------------------------------------------------------------------
     def test_s12_xss_name_stored_literally_and_not_embedded_in_html(self):
-        h = self.started_harness_with_admin()
-        admin = h.login_session(sup.ADMIN_USERNAME, sup.ADMIN_PASSWORD)
+        h = self.harness()
         payload_name = '<script>alert("xss")</script>'
         body = {
             "name": payload_name,
@@ -623,7 +601,7 @@ class SystemScenariosTest(unittest.TestCase):
             "recovery_threshold": 2,
             "expected_substring": "OK",
         }
-        created = h.auth_request(admin, "POST", "/api/targets", json_body=body)
+        created = h.request("POST", "/api/targets", json_body=body)
         self.assertEqual(created.status, 201, created.text)
         target_id = created.json()["id"]
         self.assertEqual(created.json()["name"], payload_name)
@@ -632,16 +610,16 @@ class SystemScenariosTest(unittest.TestCase):
             payload_name,
             "имя цели должно храниться в БД буквально",
         )
-        fetched = h.auth_request(admin, "GET", f"/api/targets/{target_id}")
+        fetched = h.request("GET", f"/api/targets/{target_id}")
         self.assertEqual(fetched.status, 200)
         self.assertEqual(fetched.json()["name"], payload_name)
-        listing = h.auth_request(admin, "GET", "/api/targets")
+        listing = h.request("GET", "/api/targets")
         self.assertEqual(listing.status, 200)
         self.assertEqual(listing.json()["items"][0]["name"], payload_name)
 
         for path in ("/summary", f"/targets/{target_id}", f"/targets/{target_id}/edit"):
             with self.subTest(path=path):
-                page = h.request("GET", path, cookies=admin["cookies"])
+                page = h.request("GET", path)
                 self.assertEqual(page.status, 200, page.text)
                 html = page.text
                 self.assertNotIn("<script>alert", html)
@@ -664,8 +642,7 @@ class SystemScenariosTest(unittest.TestCase):
     # S-13 — SQL-строка в поле формы: хранится буквально, БД не повреждена
     # ------------------------------------------------------------------
     def test_s13_sql_injection_string_stored_literally_and_db_intact(self):
-        h = self.started_harness_with_admin()
-        admin = h.login_session(sup.ADMIN_USERNAME, sup.ADMIN_PASSWORD)
+        h = self.harness()
         payload_name = "Robert'); DROP TABLE targets;--"
         payload_sub = "'; DELETE FROM users; --"
         body = {
@@ -679,7 +656,7 @@ class SystemScenariosTest(unittest.TestCase):
             "recovery_threshold": 2,
             "expected_substring": payload_sub,
         }
-        created = h.auth_request(admin, "POST", "/api/targets", json_body=body)
+        created = h.request("POST", "/api/targets", json_body=body)
         self.assertEqual(created.status, 201, created.text)
         target_id = created.json()["id"]
         self.assertEqual(created.json()["name"], payload_name)
@@ -707,16 +684,8 @@ class SystemScenariosTest(unittest.TestCase):
         ):
             self.assertIn(required, tables, f"таблица {required} должна существовать")
         self.assertEqual(h.scalar("PRAGMA integrity_check"), "ok")
-        self.assertEqual(
-            int(h.scalar("SELECT COUNT(*) FROM users WHERE role = 'admin'") or 0), 1
-        )
-        # SQL-подобный логин не обходит аутентификацию.
-        bad_login = h.login_response("admin' OR '1'='1", "any-password")
-        self.assertEqual(bad_login.status, 401, bad_login.text)
-        self.assertEqual(bad_login.json()["error"]["code"], "invalid_credentials")
-        self.assertNotIn("monitor_session", bad_login.cookies())
-        self.assertEqual(h.scalar("PRAGMA integrity_check"), "ok")
-        listing = h.auth_request(admin, "GET", "/api/targets")
+        self.assertEqual(int(h.scalar("SELECT COUNT(*) FROM users") or 0), 0)
+        listing = h.request("GET", "/api/targets")
         self.assertEqual(listing.status, 200)
         self.assertEqual(listing.json()["items"][0]["name"], payload_name)
         self.assertEqual(int(h.scalar("SELECT COUNT(*) FROM targets") or 0), 1)
@@ -725,8 +694,7 @@ class SystemScenariosTest(unittest.TestCase):
     # S-14 — ошибки ввода: 400 validation_error с указанием поля
     # ------------------------------------------------------------------
     def test_s14_validation_errors_return_400_with_field(self):
-        h = self.started_harness_with_admin()
-        admin = h.login_session(sup.ADMIN_USERNAME, sup.ADMIN_PASSWORD)
+        h = self.harness()
         base = {
             "name": "Корректная цель",
             "address": f"http://127.0.0.1:{h.stand.port}/health",
@@ -753,7 +721,7 @@ class SystemScenariosTest(unittest.TestCase):
             with self.subTest(label=label):
                 body = dict(base, name=name)
                 body[field] = value
-                response = h.auth_request(admin, "POST", "/api/targets", json_body=body)
+                response = h.request("POST", "/api/targets", json_body=body)
                 self.assertEqual(response.status, 400, response.text)
                 payload = response.json()
                 self.assertEqual(payload["error"]["code"], "validation_error")
@@ -773,7 +741,7 @@ class SystemScenariosTest(unittest.TestCase):
     # S-15 — экспорт истории в CSV: число строк = числу прогонов, заголовок верный
     # ------------------------------------------------------------------
     def test_s15_csv_export_row_count_and_header(self):
-        h = self.started_harness_with_admin()
+        h = self.harness()
         target = h.create_target(
             interval_s=0.25,
             timeout_s=0.5,
@@ -802,13 +770,10 @@ class SystemScenariosTest(unittest.TestCase):
         )
         self.assertEqual(count1, count2)
         self.assertGreaterEqual(count1, 3)
-        admin = h.login_session(sup.ADMIN_USERNAME, sup.ADMIN_PASSWORD)
         now = datetime.now(timezone.utc)
         from_s = (now - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
         to_s = (now + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        response = h.auth_request(
-            admin,
-            "GET",
+        response = h.request("GET",
             f"/api/targets/{target.id}/history.csv?from={from_s}&to={to_s}",
         )
         self.assertEqual(response.status, 200, response.text)
@@ -847,9 +812,7 @@ class SystemScenariosTest(unittest.TestCase):
             self.assertEqual(row[8], "")
             self.assertEqual(row[9], "success")
             self.assertEqual(row[10], "success")
-        history = h.auth_request(
-            admin,
-            "GET",
+        history = h.request("GET",
             f"/api/targets/{target.id}/history?from={from_s}&to={to_s}&limit=1000",
         )
         self.assertEqual(history.status, 200)
@@ -859,7 +822,7 @@ class SystemScenariosTest(unittest.TestCase):
     # S-16 — очистка устаревших данных и построение часовых сводок
     # ------------------------------------------------------------------
     def test_s16_maintenance_deletes_old_runs_and_builds_hourly_summaries(self):
-        h = self.started_harness_with_admin()
+        h = self.harness()
         target = h.create_target(
             name="Цель S-16", enabled=False, interval_s=5.0, timeout_s=0.5
         )
@@ -982,7 +945,7 @@ class SystemScenariosTest(unittest.TestCase):
         self.assertIn("runs_deleted", cleanup_events[0]["details_json"])
         self.assertEqual(h.scalar("PRAGMA integrity_check"), "ok")
         # Сервис продолжает работать после обслуживания.
-        page = h.request("GET", "/login")
+        page = h.request("GET", "/summary")
         self.assertEqual(page.status, 200)
 
     # ------------------------------------------------------------------

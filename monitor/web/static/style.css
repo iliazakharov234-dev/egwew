@@ -91,17 +91,6 @@ h3 {
   flex: 1 1 auto;
 }
 
-.topbar .userbox {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.topbar .current-user {
-  font-weight: 600;
-  color: #e2e8f0;
-}
-
 .content {
   max-width: 1180px;
   margin: 0 auto;
@@ -222,13 +211,6 @@ h3 {
   background: var(--down-bg);
   border-color: #efb4b4;
   color: var(--down-text);
-  font-weight: 600;
-}
-
-.state-forbidden {
-  background: var(--warn-bg);
-  border-color: var(--warn-border);
-  color: #6b4a00;
   font-weight: 600;
 }
 
@@ -421,20 +403,6 @@ h3 {
   fill: #475569;
   font-size: 11px;
   font-family: "Segoe UI", Roboto, Arial, sans-serif;
-}
-
-.login-body {
-  background: linear-gradient(160deg, #eef2f8 0%, #dfe7f2 100%);
-  min-height: 100vh;
-}
-
-.login-page {
-  max-width: 420px;
-  padding-top: 8vh;
-}
-
-.login-card {
-  padding: 1.5rem 1.6rem;
 }
 
 .form-row {

@@ -112,7 +112,7 @@ if (-not $NoConfirm) {
     }
 }
 
-Write-Host 'Подготовка базы данных, учётных записей и целей измерения...'
+Write-Host 'Подготовка базы данных и целей измерения...'
 $bootstrapScript = Join-Path $projectRoot 'scripts\bootstrap_demo.py'
 & $python $bootstrapScript --config $configPath --mode measurement --report-meta $reportMetaPath
 if ($LASTEXITCODE -ne 0) {
@@ -125,7 +125,7 @@ $plannedEndUtc = $startUtc.AddHours($Hours)
 Write-Host ''
 Write-Host ("Начало (UTC): {0:yyyy-MM-ddTHH:mm:ssZ}" -f $startUtc)
 Write-Host ("Окончание (UTC): {0:yyyy-MM-ddTHH:mm:ssZ}" -f $plannedEndUtc)
-Write-Host 'Веб-интерфейс: http://127.0.0.1:8080 (логин admin, пароль напечатан выше).'
+Write-Host 'Веб-интерфейс: http://127.0.0.1:8080'
 Write-Host 'Для досрочной остановки нажмите Ctrl+C.'
 Write-Host ''
 

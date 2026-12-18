@@ -39,11 +39,6 @@ from monitor.web.server import WebServer  # noqa: E402
 ROOT = Path(_ROOT_DIR)
 DEMO_SCRIPT = ROOT / "demo" / "target_app.py"
 
-ADMIN_USERNAME = "sysadmin"
-ADMIN_PASSWORD = "SystemTest-Pass-123"
-VIEWER_USERNAME = "sysviewer"
-VIEWER_PASSWORD = "ViewerTest-Pass-456"
-
 
 # ---------------------------------------------------------------------------
 # Порты, время, конфигурация
@@ -358,15 +353,6 @@ class HttpResult:
         target = name.lower()
         return [value for key, value in self.headers if key.lower() == target]
 
-    def cookies(self) -> dict[str, str]:
-        result: dict[str, str] = {}
-        for value in self.headers_all("Set-Cookie"):
-            first = value.split(";", 1)[0]
-            if "=" in first:
-                key, val = first.split("=", 1)
-                result[key.strip()] = val.strip()
-        return result
-
 
 class SystemHarness:
     """Настоящая система во временном каталоге: стенд, MonitorService, WebServer."""
@@ -503,71 +489,6 @@ class SystemHarness:
             method, path, body=body, headers=request_headers, timeout=timeout
         )
 
-    # --- аутентификация ---
-    def preauth_csrf(self) -> tuple[str, str]:
-        response = self.request("GET", "/api/auth/csrf")
-        if response.status != 200:
-            raise AssertionError(f"GET /api/auth/csrf -> {response.status}: {response.text}")
-        token = response.json()["csrf_token"]
-        cookie = response.cookies().get("monitor_csrf", token)
-        return token, cookie
-
-    def login_response(self, username: str, password: str) -> HttpResult:
-        token, cookie = self.preauth_csrf()
-        return self.request(
-            "POST",
-            "/api/auth/login",
-            json_body={"username": username, "password": password},
-            headers={"X-CSRF-Token": token},
-            cookies={"monitor_csrf": cookie},
-        )
-
-    def login_session(self, username: str, password: str) -> dict[str, Any]:
-        response = self.login_response(username, password)
-        if response.status != 200:
-            raise AssertionError(
-                f"вход {username} не удался: {response.status} {response.text}"
-            )
-        payload = response.json()
-        token = response.cookies()["monitor_session"]
-        csrf = payload["csrf_token"]
-        return {
-            "session": token,
-            "csrf": csrf,
-            "cookies": {"monitor_session": token, "monitor_csrf": csrf},
-            "user": payload["user"],
-        }
-
-    def auth_request(
-        self,
-        session: dict[str, Any] | None,
-        method: str,
-        path: str,
-        *,
-        json_body: Any = None,
-        data: bytes | str | None = None,
-        headers: dict[str, str] | None = None,
-        cookies: dict[str, str] | None = None,
-        include_csrf: bool = True,
-        timeout: float = 10.0,
-    ) -> HttpResult:
-        request_headers = dict(headers or {})
-        cookie_map = dict(session["cookies"]) if session else {}
-        if cookies:
-            cookie_map.update(cookies)
-        upper = method.upper()
-        if include_csrf and session and upper not in ("GET", "HEAD"):
-            request_headers.setdefault("X-CSRF-Token", session["csrf"])
-        return self.request(
-            method,
-            path,
-            json_body=json_body,
-            data=data,
-            headers=request_headers,
-            cookies=cookie_map,
-            timeout=timeout,
-        )
-
     # --- предметная область ---
     def target_input(self, **overrides: Any) -> TargetInput:
         if self.stand is None:
@@ -590,14 +511,6 @@ class SystemHarness:
 
     def create_target(self, **overrides: Any) -> Any:
         return self.service.create_target(self.target_input(**overrides))
-
-    def create_admin(self, username: str = ADMIN_USERNAME,
-                     password: str = ADMIN_PASSWORD) -> Any:
-        return self.service.create_user(username, password, "admin")
-
-    def create_viewer(self, username: str = VIEWER_USERNAME,
-                      password: str = VIEWER_PASSWORD) -> Any:
-        return self.service.create_user(username, password, "viewer")
 
     # --- база данных ---
     def query(self, sql: str, params: tuple[Any, ...] = ()) -> list[sqlite3.Row]:

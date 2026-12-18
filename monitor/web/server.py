@@ -15,10 +15,17 @@ from typing import Any
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import api, auth, pages
+from . import api, pages
 from .router import ApiError, MethodNotAllowed, PageError, PathNotFound, Response, Router
 
 logger = logging.getLogger(__name__)
+
+SECURITY_HEADERS: tuple[tuple[str, str], ...] = (
+    ("Content-Security-Policy", "default-src 'self'"),
+    ("X-Content-Type-Options", "nosniff"),
+    ("X-Frame-Options", "DENY"),
+    ("Referrer-Policy", "no-referrer"),
+)
 
 STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 
@@ -96,11 +103,10 @@ def serve_static(ctx: Any, params: dict[str, str]) -> Response:
 class _App:
     """Общие объекты приложения внутри запущенного сервера."""
 
-    def __init__(self, service: Any, config: Any, router: Router, limiter: auth.LoginAttemptLimiter) -> None:
+    def __init__(self, service: Any, config: Any, router: Router) -> None:
         self.service = service
         self.config = config
         self.router = router
-        self.limiter = limiter
 
 
 class RequestContext:
@@ -118,7 +124,6 @@ class RequestContext:
         self.app = app
         self.service = app.service
         self.config = app.config
-        self.limiter = app.limiter
         self.method = method
         self.path = path
         self.query_string = query_string
@@ -245,7 +250,7 @@ class _MonitorHandler(BaseHTTPRequestHandler):
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
-            for name, value in auth.SECURITY_HEADERS:
+            for name, value in SECURITY_HEADERS:
                 self.send_header(name, value)
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
@@ -327,7 +332,7 @@ class _MonitorHandler(BaseHTTPRequestHandler):
                 self.send_header("Content-Type", response.content_type)
             for name, value in response.headers:
                 self.send_header(name, value)
-            for name, value in auth.SECURITY_HEADERS:
+            for name, value in SECURITY_HEADERS:
                 self.send_header(name, value)
             self.send_header("Cache-Control", response.cache_control or "no-store")
             if response.status != 204:
@@ -370,10 +375,6 @@ class WebServer:
         self._httpd: _MonitorHTTPServer | None = None
         self._thread: threading.Thread | None = None
         self._lock = threading.Lock()
-        self._limiter = auth.LoginAttemptLimiter(
-            int(getattr(server_cfg, "login_max_attempts", 5)),
-            float(getattr(server_cfg, "login_window_s", 300.0)),
-        )
 
     @property
     def host(self) -> str:
@@ -407,7 +408,6 @@ class WebServer:
                 service=self._service,
                 config=self._config,
                 router=router,
-                limiter=self._limiter,
             )
             try:
                 httpd = _MonitorHTTPServer(

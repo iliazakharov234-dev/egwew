@@ -142,14 +142,15 @@ class StaticFilesTest(WebClientMixin, unittest.TestCase):
         self.assertIn("Нет данных", charts_js)
         self.assertIn("svg", charts_js)
 
-    def test_ui_assets_have_required_state_texts(self):
+    def test_ui_assets_have_required_state_texts_and_no_auth_code(self):
         with open(os.path.join(STATIC_DIR, "pages.js"), "r", encoding="utf-8") as handle:
             pages_js = handle.read()
         with open(os.path.join(STATIC_DIR, "api.js"), "r", encoding="utf-8") as handle:
             api_js = handle.read()
+        with open(os.path.join(STATIC_DIR, "style.css"), "r", encoding="utf-8") as handle:
+            style_css = handle.read()
         for text in (
             "Загрузка…",
-            "Недостаточно прав",
             "Нет данных",
             "Целей пока нет",
             "Инцидентов не найдено",
@@ -163,7 +164,22 @@ class StaticFilesTest(WebClientMixin, unittest.TestCase):
             self.assertIn(text, api_js, msg=text)
         self.assertIn("Intl.DateTimeFormat", api_js)
         self.assertIn('"ru-RU"', api_js)
-        self.assertIn("X-CSRF-Token", api_js)
+        for text in (
+            "csrf",
+            "CSRF",
+            "/api/auth",
+            "/api/users",
+            "/login",
+            "logout",
+            "data-admin-only",
+            "Недостаточно прав",
+            "roleLabel",
+            "users-body",
+        ):
+            self.assertNotIn(text, api_js, msg="api.js: " + text)
+            self.assertNotIn(text, pages_js, msg="pages.js: " + text)
+        for text in ("login-body", "login-page", "login-card", "userbox", "current-user", "state-forbidden"):
+            self.assertNotIn(text, style_css, msg="style.css: " + text)
 
     def test_html_shell_sources_contain_no_inline_scripts_or_styles(self):
         with open(os.path.join(WEB_DIR, "pages.py"), "r", encoding="utf-8") as handle:

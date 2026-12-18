@@ -3,11 +3,9 @@
 from __future__ import annotations
 
 import argparse
-import getpass
 import json
 import math
 import os
-import secrets
 import shutil
 import signal
 import subprocess
@@ -24,17 +22,14 @@ from .config import configure_logging, load_config
 from .models import (
     AppConfig,
     ConfigError,
-    ConflictError,
     MonitorError,
     NotFoundError,
     TargetInput,
-    ValidationError,
 )
 from .service import MonitorService
 
 
 INTERNAL_DEMO_FLAG = "--internal-demo-stand"
-_DEMO_PASSWORD_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"
 _DEMO_WAIT_TIMEOUT_S = 5.0
 _FROZEN_DEMO_WAIT_TIMEOUT_S = 20.0
 
@@ -140,26 +135,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_init = sub.add_parser("init", help="инициализировать базу и создать администратора")
-    p_init.add_argument("--admin-username", metavar="NAME", default="admin")
-
-    p_admin = sub.add_parser("admin", help="управление пользователями")
-    admin_sub = p_admin.add_subparsers(dest="admin_command", required=True)
-
-    p_create = admin_sub.add_parser("create", help="создать пользователя")
-    p_create.add_argument("--username", metavar="NAME", required=True)
-    p_create.add_argument(
-        "--role", choices=("admin", "viewer"), default="viewer"
-    )
-
-    p_passwd = admin_sub.add_parser("passwd", help="сменить пароль пользователя")
-    p_passwd.add_argument("--username", metavar="NAME", required=True)
-
-    admin_sub.add_parser("list", help="список пользователей")
-
-    p_delete = admin_sub.add_parser("delete", help="удалить пользователя")
-    p_delete.add_argument("--username", metavar="NAME", required=True)
-
     p_once = sub.add_parser("once", help="разовая проверка целей")
     p_once.add_argument(
         "--target-id",
@@ -179,7 +154,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_quick = sub.add_parser(
         "quickstart",
-        help="быстрый запуск: демо-пользователи, стенд, монитор, веб-интерфейс и браузер",
+        help="быстрый запуск: демо-стенд, монитор, веб-интерфейс и браузер",
     )
     p_quick.add_argument("--auto-stop-hours", metavar="HOURS", type=float, default=None)
     p_quick.add_argument(
@@ -198,111 +173,6 @@ def _resolve_config_path(value: str | None) -> Path:
     if preferred.exists():
         return preferred
     return Path("config") / "config.example.json"
-
-
-def _prompt_password_twice() -> str | None:
-    try:
-        first = getpass.getpass("Пароль: ")
-        second = getpass.getpass("Повторите пароль: ")
-    except (EOFError, KeyboardInterrupt):
-        print("Ввод пароля отменён.", file=sys.stderr)
-        return None
-    if first != second:
-        print("Пароли не совпадают.", file=sys.stderr)
-        return None
-    if len(first) < 8:
-        print("Пароль должен быть не короче 8 символов.", file=sys.stderr)
-        return None
-    if len(first) > 128:
-        print("Пароль должен быть не длиннее 128 символов.", file=sys.stderr)
-        return None
-    return first
-
-
-def _find_user_by_name(service: MonitorService, username: str):
-    lowered = username.lower()
-    for user in service.list_users():
-        if user.username.lower() == lowered:
-            return user
-    return None
-
-
-def _cmd_init(config: AppConfig, username: str) -> int:
-    service = MonitorService(config)
-    users = service.list_users()
-    if any(u.username.lower() == username.lower() for u in users):
-        print(f'Пользователь "{username}" уже существует; изменений нет.')
-        return 0
-    password = _prompt_password_twice()
-    if password is None:
-        return 1
-    try:
-        service.create_user(username, password, "admin")
-    except ValidationError as exc:
-        print(f"Ошибка: {exc}", file=sys.stderr)
-        return 2
-    except ConflictError as exc:
-        print(f"Ошибка: {exc}", file=sys.stderr)
-        return 1
-    print(f'База данных инициализирована. Администратор "{username}" создан.')
-    return 0
-
-
-def _cmd_admin(config: AppConfig, args: argparse.Namespace) -> int:
-    service = MonitorService(config)
-    command = args.admin_command
-    if command == "list":
-        users = service.list_users()
-        print("ID  LOGIN  ROLE  CREATED_AT")
-        for user in users:
-            print(f"{user.id}  {user.username}  {user.role}  {user.created_at}")
-        return 0
-    if command == "create":
-        password = _prompt_password_twice()
-        if password is None:
-            return 1
-        try:
-            user = service.create_user(args.username, password, args.role)
-        except ValidationError as exc:
-            print(f"Ошибка: {exc}", file=sys.stderr)
-            return 2
-        except ConflictError as exc:
-            print(f"Ошибка: {exc}", file=sys.stderr)
-            return 1
-        print(f'Пользователь "{user.username}" создан (роль {user.role}).')
-        return 0
-    if command == "passwd":
-        user = _find_user_by_name(service, args.username)
-        if user is None:
-            print(f'Пользователь "{args.username}" не найден.', file=sys.stderr)
-            return 1
-        password = _prompt_password_twice()
-        if password is None:
-            return 1
-        try:
-            service.change_password(user.id, password)
-        except ValidationError as exc:
-            print(f"Ошибка: {exc}", file=sys.stderr)
-            return 2
-        except NotFoundError as exc:
-            print(f"Ошибка: {exc}", file=sys.stderr)
-            return 1
-        print(f'Пароль пользователя "{user.username}" изменён.')
-        return 0
-    if command == "delete":
-        user = _find_user_by_name(service, args.username)
-        if user is None:
-            print(f'Пользователь "{args.username}" не найден.', file=sys.stderr)
-            return 1
-        try:
-            service.delete_user(user.id)
-        except (ConflictError, NotFoundError) as exc:
-            print(f"Ошибка: {exc}", file=sys.stderr)
-            return 1
-        print(f'Пользователь "{user.username}" удалён.')
-        return 0
-    print("Неизвестная команда.", file=sys.stderr)
-    return 2
 
 
 def _cmd_once(config: AppConfig, target_ids: list[int] | None) -> int:
@@ -372,7 +242,7 @@ def _run_until_stop(
         deadline = time.monotonic() + auto_stop_hours * 3600.0
 
     print(f"Монитор запущен: {web.base_url}")
-    print("Откройте веб-интерфейс и войдите под учётной записью администратора.")
+    print("Для остановки нажмите Ctrl+C.")
 
     try:
         while not stop_event.is_set():
@@ -515,41 +385,14 @@ def _stop_demo_stand(proc: subprocess.Popen, host: str, control_port: int) -> No
         pass
 
 
-def _new_demo_password(length: int = 12) -> str:
-    return "".join(secrets.choice(_DEMO_PASSWORD_ALPHABET) for _ in range(length))
-
-
-def _ensure_demo_user(
-    service: MonitorService, username: str, role: str, password: str
-) -> None:
-    lowered = username.lower()
-    existing = None
-    for user in service.list_users():
-        if user.username.lower() == lowered:
-            existing = user
-            break
-    if existing is None:
-        service.create_user(username, password, role)
-        print(f"Создана учётная запись {username} (роль {role}).")
-        return
-    if existing.role != role:
-        raise MonitorError(
-            f"учётная запись {username} уже существует с ролью {existing.role}, "
-            f"требуется роль {role}"
-        )
-    service.change_password(existing.id, password)
-    print(f"Пароль учётной записи {username} обновлён (роль {role}).")
-
-
-def _open_browser_when_ready(
-    base_url: str, login_url: str, timeout_s: float = 40.0
-) -> None:
-    """Ждёт готовности /login и открывает браузер по умолчанию (фоновый поток)."""
+def _open_browser_when_ready(base_url: str, timeout_s: float = 40.0) -> None:
+    """Ждёт готовности веб-интерфейса и открывает браузер по умолчанию (фоновый поток)."""
+    ready_url = f"{base_url}/summary"
     deadline = time.monotonic() + timeout_s
     ready = False
     while time.monotonic() < deadline:
         try:
-            with urllib.request.urlopen(login_url, timeout=0.5) as response:
+            with urllib.request.urlopen(ready_url, timeout=0.5) as response:
                 code = int(getattr(response, "status", 200))
                 response.read(1024)
             if 200 <= code < 400:
@@ -561,7 +404,7 @@ def _open_browser_when_ready(
                 exc.close()
             except Exception:
                 pass
-            if code in (301, 302, 303, 307, 308, 401, 403):
+            if code in (301, 302, 303, 307, 308):
                 ready = True
                 break
         except Exception:
@@ -595,20 +438,6 @@ def _cmd_demo(
     if not script.exists():
         print(f"Демонстрационный стенд не найден: {script}", file=sys.stderr)
         return 1
-    if quickstart:
-        bootstrap_service = MonitorService(config)
-        admin_password = _new_demo_password(12)
-        viewer_password = _new_demo_password(12)
-        _ensure_demo_user(bootstrap_service, "admin", "admin", admin_password)
-        _ensure_demo_user(bootstrap_service, "viewer", "viewer", viewer_password)
-        print("LOGIN_ADMIN=admin")
-        print(f"PASSWORD_ADMIN={admin_password}")
-        print("LOGIN_VIEWER=viewer")
-        print(f"PASSWORD_VIEWER={viewer_password}")
-        try:
-            sys.stdout.flush()
-        except Exception:
-            pass
     host = config.demo.bind_host
     control_port = int(config.demo.control_port)
     absolute_config = Path(config_path).resolve()
@@ -638,14 +467,6 @@ def _cmd_demo(
             print("Демонстрационный стенд не запустился.", file=sys.stderr)
             return 1
         service = MonitorService(config)
-        users = service.list_users()
-        if not any(u.role == "admin" for u in users):
-            hint = "Monitor.exe init" if frozen else "python -m monitor init"
-            print(
-                f"Сначала выполните {hint}",
-                file=sys.stderr,
-            )
-            return 1
         targets = service.list_targets(include_disabled=True)
         if not any(t.name == "Демо-стенд" for t in targets):
             demo_address = f"http://127.0.0.1:{int(config.demo.port)}/health"
@@ -669,7 +490,7 @@ def _cmd_demo(
         web = _load_web_server(config, service)
         web.start()
         if quickstart:
-            print(f"Веб-интерфейс: {web.base_url}")
+            print(f"Монитор запущен: {web.base_url}")
             print("Для остановки нажмите Ctrl+C.")
             try:
                 sys.stdout.flush()
@@ -678,7 +499,7 @@ def _cmd_demo(
             if not no_browser:
                 opener = threading.Thread(
                     target=_open_browser_when_ready,
-                    args=(web.base_url, f"{web.base_url}/login"),
+                    args=(web.base_url,),
                     name="monitor-open-browser",
                     daemon=True,
                 )
@@ -733,10 +554,6 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     try:
-        if args.command == "init":
-            return _cmd_init(config, args.admin_username)
-        if args.command == "admin":
-            return _cmd_admin(config, args)
         if args.command == "once":
             return _cmd_once(config, args.target_ids)
         if args.command == "run":
@@ -761,7 +578,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Ошибка: {exc}", file=sys.stderr)
         return 1
     except KeyboardInterrupt:
-        print("Остановлено пользователем.", file=sys.stderr)
+        print("Остановлено по запросу.", file=sys.stderr)
         return 0
     return 2
 

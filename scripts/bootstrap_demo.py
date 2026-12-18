@@ -2,15 +2,14 @@
 # -*- coding: utf-8 -*-
 """Подготовка демонстрации и длительного измерения (этап 4).
 
-Скрипт создаёт (или обновляет) демонстрационные учётные записи со случайными
-паролями и цели для адресов из docs/report_meta.json. Пароли печатаются в
-консоль один раз и не записываются в журнал.
+Скрипт подготавливает базу данных и создаёт (или обновляет) цели для адресов
+из docs/report_meta.json в режиме измерения. Учётные записи, вход и пароли
+не используются: система локальная и однопользовательская.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import secrets
 import sys
 from pathlib import Path
 from typing import Any, Iterable
@@ -28,37 +27,6 @@ from monitor.models import (  # noqa: E402
     ValidationError,
 )
 from monitor.service import MonitorService  # noqa: E402
-
-_PASSWORD_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"
-
-
-def _new_password(length: int = 12) -> str:
-    return "".join(secrets.choice(_PASSWORD_ALPHABET) for _ in range(length))
-
-
-def _find_user(service: MonitorService, username: str):
-    lowered = username.lower()
-    for user in service.list_users():
-        if user.username.lower() == lowered:
-            return user
-    return None
-
-
-def _ensure_user(
-    service: MonitorService, username: str, role: str, password: str
-) -> None:
-    user = _find_user(service, username)
-    if user is None:
-        service.create_user(username, password, role)
-        print(f"Создана учётная запись {username} (роль {role}).")
-        return
-    if user.role != role:
-        raise MonitorError(
-            f"учётная запись {username} уже существует с ролью {user.role}, "
-            f"требуется роль {role}"
-        )
-    service.change_password(user.id, password)
-    print(f"Пароль учётной записи {username} обновлён (роль {role}).")
 
 
 def _ensure_target(
@@ -164,7 +132,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--mode",
         choices=("demo", "measurement"),
         default="demo",
-        help="demo — только учётные записи; measurement — ещё и внешние цели",
+        help="demo — только подготовка базы; measurement — ещё и внешние цели",
     )
     parser.add_argument(
         "--report-meta",
@@ -179,10 +147,6 @@ def main(argv: Iterable[str] | None = None) -> int:
     try:
         config = load_config(Path(args.config))
         service = MonitorService(config)
-        admin_password = _new_password(12)
-        viewer_password = _new_password(12)
-        _ensure_user(service, "admin", "admin", admin_password)
-        _ensure_user(service, "viewer", "viewer", viewer_password)
         if args.mode == "measurement":
             desires = _external_desires(
                 Path(args.report_meta),
@@ -196,10 +160,9 @@ def main(argv: Iterable[str] | None = None) -> int:
                 )
             for desired in desires:
                 _ensure_target(service, desired)
-        print("LOGIN_ADMIN=admin")
-        print(f"PASSWORD_ADMIN={admin_password}")
-        print("LOGIN_VIEWER=viewer")
-        print(f"PASSWORD_VIEWER={viewer_password}")
+        else:
+            service.list_targets(include_disabled=True)
+            print("База данных готова к работе.")
         return 0
     except ConfigError as exc:
         print(f"Ошибка конфигурации: {exc}", file=sys.stderr)

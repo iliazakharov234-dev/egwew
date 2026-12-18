@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Тесты REST API: цели, история, показатели, график, CSV, инциденты, пользователи."""
+"""Тесты REST API: цели, история, показатели, график, CSV, инциденты (без входа)."""
 from __future__ import annotations
 
 import csv
@@ -14,7 +14,6 @@ _TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
 if _TESTS_DIR not in sys.path:
     sys.path.insert(0, _TESTS_DIR)
 
-import fakes  # noqa: E402
 from test_web_base import WebClientMixin  # noqa: E402
 
 BUCKET_SIZES = {60, 300, 900, 1800, 3600, 7200, 21600, 43200, 86400, 604800}
@@ -49,55 +48,30 @@ VALID_TARGET = {
 
 
 class TargetApiTest(WebClientMixin, unittest.TestCase):
-    def setUp(self):
-        super().setUp()
-        self.admin = self.admin_session()
-        self.viewer = self.viewer_session()
-
-    def test_viewer_can_read_all_endpoints(self):
+    def test_anonymous_can_read_all_endpoints_without_cookies(self):
         from_24, to = period(1)
-        checks = [
-            ("/api/targets", None),
-            ("/api/targets/1", None),
-            ("/api/targets/1/history?from=" + quote(from_24) + "&to=" + quote(to), None),
-            ("/api/targets/1/availability?from=" + quote(from_24) + "&to=" + quote(to), None),
-            ("/api/targets/1/chart?from=" + quote(from_24) + "&to=" + quote(to), None),
-            ("/api/incidents", None),
-            ("/api/auth/session", None),
+        paths = [
+            "/api/targets",
+            "/api/targets/1",
+            "/api/targets/1/history?from=" + quote(from_24) + "&to=" + quote(to),
+            "/api/targets/1/availability?from=" + quote(from_24) + "&to=" + quote(to),
+            "/api/targets/1/chart?from=" + quote(from_24) + "&to=" + quote(to),
+            "/api/targets/1/history.csv?from=" + quote(from_24) + "&to=" + quote(to),
+            "/api/incidents",
         ]
-        for path, _ in checks:
-            response = self.auth_request("GET", path, self.viewer)
+        for path in paths:
+            response = self.request("GET", path)
             self.assertEqual(response.status, 200, msg=path + " -> " + response.text)
-            self.assertIsInstance(response.json(), dict)
-        targets = self.auth_request("GET", "/api/targets", self.viewer).json()
+            self.assertEqual(response.headers_all("Set-Cookie"), [], msg=path)
+        targets = self.request("GET", "/api/targets").json()
         self.assertEqual(targets["total"], 3)
         self.assertEqual([item["id"] for item in targets["items"]], [1, 2, 3])
         self.assertEqual(
             [item["state"] for item in targets["items"]], ["UP", "DOWN", "UNKNOWN"]
         )
 
-    def test_viewer_mutations_forbidden(self):
-        requests = [
-            ("POST", "/api/targets", VALID_TARGET),
-            ("PUT", "/api/targets/1", VALID_TARGET),
-            ("DELETE", "/api/targets/1", None),
-            ("POST", "/api/targets/1/disable", None),
-            ("POST", "/api/targets/1/enable", None),
-            ("POST", "/api/users", {"username": "newuser", "password": "password-123", "role": "viewer"}),
-            ("POST", "/api/users/2/password", {"new_password": "password-456"}),
-            ("DELETE", "/api/users/3", None),
-        ]
-        for method, path, body in requests:
-            response = self.auth_request(method, path, self.viewer, json_body=body)
-            self.assertEqual(response.status, 403, msg=f"{method} {path}: {response.text}")
-            self.assertEqual(response.json()["error"]["code"], "forbidden")
-        users = self.auth_request("GET", "/api/users", self.viewer)
-        self.assertEqual(users.status, 403)
-        self.assertEqual(users.json()["error"]["code"], "forbidden")
-        self.assertEqual(len(self.fake.list_targets()), 3)
-
     def test_target_status_json_shape(self):
-        response = self.auth_request("GET", "/api/targets/1", self.admin)
+        response = self.request("GET", "/api/targets/1")
         self.assertEqual(response.status, 200)
         item = response.json()
         expected_keys = {
@@ -112,19 +86,19 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         self.assertEqual(item["checks"], ["tcp", "http"])
         self.assertTrue(item["last_run_success"])
         self.assertIsNone(item["last_failure"])
-        down = self.auth_request("GET", "/api/targets/2", self.admin).json()
+        down = self.request("GET", "/api/targets/2").json()
         self.assertEqual(down["state"], "DOWN")
         self.assertEqual(down["open_incident_id"], 1)
         self.assertEqual(down["last_failure"], {"kind": "http", "status": "http_error"})
-        unknown = self.auth_request("GET", "/api/targets/3", self.admin).json()
+        unknown = self.request("GET", "/api/targets/3").json()
         self.assertEqual(unknown["state"], "UNKNOWN")
         self.assertIsNone(unknown["last_run_at"])
         self.assertIsNone(unknown["last_run_success"])
         self.assertIsNone(unknown["last_response_ms"])
         self.assertIsNone(unknown["last_failure"])
 
-    def test_admin_target_crud_flow(self):
-        created = self.auth_request("POST", "/api/targets", self.admin, json_body=VALID_TARGET)
+    def test_target_crud_flow(self):
+        created = self.request("POST", "/api/targets", json_body=VALID_TARGET)
         self.assertEqual(created.status, 201, created.text)
         self.assertEqual(created.header("Location"), "/api/targets/4")
         item = created.json()
@@ -134,7 +108,7 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         self.assertEqual(item["state"], "UNKNOWN")
         self.assertIsNone(item["last_run_at"])
 
-        fetched = self.auth_request("GET", "/api/targets/4", self.admin)
+        fetched = self.request("GET", "/api/targets/4")
         self.assertEqual(fetched.status, 200)
         self.assertEqual(fetched.json()["id"], 4)
 
@@ -154,7 +128,7 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
                 "enabled": False,
             }
         )
-        updated = self.auth_request("PUT", "/api/targets/4", self.admin, json_body=updated_body)
+        updated = self.request("PUT", "/api/targets/4", json_body=updated_body)
         self.assertEqual(updated.status, 200, updated.text)
         updated_item = updated.json()
         self.assertEqual(updated_item["name"], "Изменённая цель")
@@ -163,36 +137,35 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         self.assertEqual(updated_item["created_at"], item["created_at"])
         self.assertEqual(updated_item["state"], "UNKNOWN")
 
-        enabled = self.auth_request("POST", "/api/targets/4/enable", self.admin, json_body={})
+        enabled = self.request("POST", "/api/targets/4/enable", json_body={})
         self.assertEqual(enabled.status, 200, enabled.text)
         self.assertTrue(enabled.json()["enabled"])
-        enabled_again = self.auth_request("POST", "/api/targets/4/enable", self.admin)
+        enabled_again = self.request("POST", "/api/targets/4/enable")
         self.assertEqual(enabled_again.status, 200)
         self.assertTrue(enabled_again.json()["enabled"])
 
-        disabled = self.auth_request("POST", "/api/targets/4/disable", self.admin, json_body={})
+        disabled = self.request("POST", "/api/targets/4/disable", json_body={})
         self.assertEqual(disabled.status, 200)
         self.assertFalse(disabled.json()["enabled"])
-        disabled_again = self.auth_request("POST", "/api/targets/4/disable", self.admin)
+        disabled_again = self.request("POST", "/api/targets/4/disable")
         self.assertEqual(disabled_again.status, 200)
         self.assertFalse(disabled_again.json()["enabled"])
 
-        deleted = self.auth_request("DELETE", "/api/targets/4", self.admin)
+        deleted = self.request("DELETE", "/api/targets/4")
         self.assertEqual(deleted.status, 204)
         self.assertEqual(deleted.body, b"")
         self.assertIsNone(deleted.header("Content-Type"))
         self.assertIn(deleted.header("Cache-Control"), ("no-store", None))
-        after = self.auth_request("GET", "/api/targets/4", self.admin)
+        after = self.request("GET", "/api/targets/4")
         self.assertEqual(after.status, 404)
         self.assertEqual(after.json()["error"]["code"], "not_found")
-        again = self.auth_request("DELETE", "/api/targets/4", self.admin)
+        again = self.request("DELETE", "/api/targets/4")
         self.assertEqual(again.status, 404)
 
     def test_target_defaults_when_only_name_and_address(self):
-        response = self.auth_request(
+        response = self.request(
             "POST",
             "/api/targets",
-            self.admin,
             json_body={"name": "Только имя и адрес", "address": "127.0.0.1"},
         )
         self.assertEqual(response.status, 201, response.text)
@@ -213,7 +186,7 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         def send(overrides):
             body = dict(base)
             body.update(overrides)
-            return self.auth_request("POST", "/api/targets", self.admin, json_body=body)
+            return self.request("POST", "/api/targets", json_body=body)
 
         cases = [
             ({"name": ""}, "name"),
@@ -292,12 +265,12 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         ]
         for body in variants:
             with self.subTest(body=body):
-                response = self.auth_request("POST", "/api/targets", self.admin, json_body=body)
+                response = self.request("POST", "/api/targets", json_body=body)
                 self.assertEqual(response.status, 201, response.text)
 
     def test_target_checks_canonical_order(self):
         body = {"name": "Порядок", "address": "127.0.0.1", "checks": ["http", "dns", "tcp"]}
-        response = self.auth_request("POST", "/api/targets", self.admin, json_body=body)
+        response = self.request("POST", "/api/targets", json_body=body)
         self.assertEqual(response.status, 201, response.text)
         self.assertEqual(response.json()["checks"], ["dns", "tcp", "http"])
 
@@ -308,15 +281,15 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
             "address": "127.0.0.1",
             "expected_substring": "'; DELETE FROM users; --",
         }
-        created = self.auth_request("POST", "/api/targets", self.admin, json_body=body)
+        created = self.request("POST", "/api/targets", json_body=body)
         self.assertEqual(created.status, 201, created.text)
         target_id = created.json()["id"]
         self.assertEqual(created.json()["name"], payload)
-        fetched = self.auth_request("GET", f"/api/targets/{target_id}", self.admin)
+        fetched = self.request("GET", f"/api/targets/{target_id}")
         self.assertEqual(fetched.status, 200)
         self.assertEqual(fetched.json()["name"], payload)
         self.assertEqual(fetched.json()["expected_substring"], "'; DELETE FROM users; --")
-        listing = self.auth_request("GET", "/api/targets", self.admin).json()
+        listing = self.request("GET", "/api/targets").json()
         self.assertIn(payload, [item["name"] for item in listing["items"]])
         self.assertEqual(len(self.fake.list_targets()), 4)
 
@@ -330,7 +303,7 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
             "/api/targets/9999/chart",
             "/api/targets/9999/history.csv",
         ):
-            response = self.auth_request("GET", path, self.admin)
+            response = self.request("GET", path)
             self.assertEqual(response.status, 404, msg=path + " -> " + response.text)
             self.assertEqual(response.json()["error"]["code"], "not_found")
         for method, path, body in (
@@ -339,41 +312,40 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
             ("POST", "/api/targets/9999/enable", None),
             ("POST", "/api/targets/9999/disable", None),
         ):
-            response = self.auth_request(method, path, self.admin, json_body=body)
+            response = self.request(method, path, json_body=body)
             self.assertEqual(response.status, 404, msg=f"{method} {path}")
 
     def test_validation_happens_before_lookup_on_update(self):
-        response = self.auth_request(
-            "PUT", "/api/targets/9999", self.admin, json_body={"name": "", "address": "127.0.0.1"}
+        response = self.request(
+            "PUT", "/api/targets/9999", json_body={"name": "", "address": "127.0.0.1"}
         )
         self.assertEqual(response.status, 400)
         self.assertEqual(response.json()["error"]["field"], "name")
 
     def test_include_disabled_filter_and_invalid_value(self):
-        disable = self.auth_request("POST", "/api/targets/1/disable", self.admin)
+        disable = self.request("POST", "/api/targets/1/disable")
         self.assertEqual(disable.status, 200)
-        default = self.auth_request("GET", "/api/targets", self.admin).json()
+        default = self.request("GET", "/api/targets").json()
         self.assertIn(1, [item["id"] for item in default["items"]])
         disabled_item = [item for item in default["items"] if item["id"] == 1][0]
         self.assertFalse(disabled_item["enabled"])
         self.assertEqual(disabled_item["state"], "UP")
 
-        only_enabled = self.auth_request("GET", "/api/targets?include_disabled=false", self.admin)
+        only_enabled = self.request("GET", "/api/targets?include_disabled=false")
         self.assertEqual(only_enabled.status, 200)
         ids = [item["id"] for item in only_enabled.json()["items"]]
         self.assertNotIn(1, ids)
         self.assertEqual(ids, [2, 3])
 
-        invalid = self.auth_request("GET", "/api/targets?include_disabled=maybe", self.admin)
+        invalid = self.request("GET", "/api/targets?include_disabled=maybe")
         self.assertEqual(invalid.status, 400)
         self.assertEqual(invalid.json()["error"]["field"], "include_disabled")
 
     def test_history_pagination_sorting_and_keys(self):
         from_24, to = period(1)
-        response = self.auth_request(
+        response = self.request(
             "GET",
             f"/api/targets/1/history?from={quote(from_24)}&to={quote(to)}&limit=5&offset=2",
-            self.admin,
         )
         self.assertEqual(response.status, 200, response.text)
         payload = response.json()
@@ -398,7 +370,7 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         self.assertIn("kind", run["probes"][0])
         self.assertEqual([probe["kind"] for probe in run["probes"]], ["tcp", "http"])
 
-        defaults = self.auth_request("GET", "/api/targets/1/history", self.admin)
+        defaults = self.request("GET", "/api/targets/1/history")
         self.assertEqual(defaults.status, 200)
         self.assertEqual(defaults.json()["limit"], 100)
         self.assertEqual(defaults.json()["offset"], 0)
@@ -419,28 +391,27 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         ]
         for query, field in cases:
             with self.subTest(query=query):
-                response = self.auth_request("GET", f"/api/targets/1/history?{query}", self.admin)
+                response = self.request("GET", f"/api/targets/1/history?{query}")
                 self.assertEqual(response.status, 400, response.text)
                 self.assertEqual(response.json()["error"]["code"], "validation_error")
                 self.assertEqual(response.json()["error"].get("field"), field, response.text)
-        too_long = self.auth_request(
-            "GET", "/api/targets/1/history?from=2025-01-01T00:00:00Z&to=2026-12-17T00:00:00Z", self.admin
+        too_long = self.request(
+            "GET", "/api/targets/1/history?from=2025-01-01T00:00:00Z&to=2026-12-17T00:00:00Z"
         )
         self.assertIn("период", too_long.json()["error"]["message"])
 
-        only_from = self.auth_request(
-            "GET", f"/api/targets/1/history?from={quote(from_24)}", self.admin
+        only_from = self.request(
+            "GET", f"/api/targets/1/history?from={quote(from_24)}"
         )
         self.assertEqual(only_from.status, 200)
-        only_to = self.auth_request("GET", f"/api/targets/1/history?to={quote(to)}", self.admin)
+        only_to = self.request("GET", f"/api/targets/1/history?to={quote(to)}")
         self.assertEqual(only_to.status, 200)
 
     def test_availability_shape_values_and_kind(self):
         from_24, to = period(1)
-        response = self.auth_request(
+        response = self.request(
             "GET",
             f"/api/targets/1/availability?from={quote(from_24)}&to={quote(to)}",
-            self.admin,
         )
         self.assertEqual(response.status, 200, response.text)
         payload = response.json()
@@ -464,26 +435,24 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         self.assertEqual(payload["slo_target_pct"], 99.0)
         self.assertFalse(payload["meets_slo"])
 
-        dns_kind = self.auth_request(
+        dns_kind = self.request(
             "GET",
             f"/api/targets/1/availability?from={quote(from_24)}&to={quote(to)}&kind=dns",
-            self.admin,
         )
         self.assertEqual(dns_kind.status, 200)
         self.assertEqual(dns_kind.json()["kind_used"], "dns")
         self.assertEqual(dns_kind.json()["response_time"]["count"], 0)
         self.assertIsNone(dns_kind.json()["response_time"]["avg_ms"])
 
-        bad_kind = self.auth_request("GET", "/api/targets/1/availability?kind=quic", self.admin)
+        bad_kind = self.request("GET", "/api/targets/1/availability?kind=quic")
         self.assertEqual(bad_kind.status, 400)
         self.assertEqual(bad_kind.json()["error"]["field"], "kind")
 
     def test_availability_no_data_for_unknown_target_and_old_period(self):
         from_24, to = period(1)
-        response = self.auth_request(
+        response = self.request(
             "GET",
             f"/api/targets/3/availability?from={quote(from_24)}&to={quote(to)}",
-            self.admin,
         )
         self.assertEqual(response.status, 200)
         payload = response.json()
@@ -503,10 +472,9 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
             datetime.strptime(old_from, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
             - timedelta(days=35)
         )
-        empty = self.auth_request(
+        empty = self.request(
             "GET",
             f"/api/targets/1/availability?from={quote(old_from)}&to={quote(old_to)}",
-            self.admin,
         )
         self.assertEqual(empty.status, 200)
         self.assertIsNone(empty.json()["availability_pct"])
@@ -514,10 +482,9 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
 
     def test_chart_series_and_validation(self):
         from_30, to = period(30)
-        response = self.auth_request(
+        response = self.request(
             "GET",
             f"/api/targets/1/chart?from={quote(from_30)}&to={quote(to)}",
-            self.admin,
         )
         self.assertEqual(response.status, 200, response.text)
         payload = response.json()
@@ -536,31 +503,29 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         self.assertEqual(total, 30)
         self.assertTrue(any(point["total_runs"] > 0 for point in payload["points"]))
 
-        limited = self.auth_request(
+        limited = self.request(
             "GET",
             f"/api/targets/1/chart?from={quote(from_30)}&to={quote(to)}&points=10",
-            self.admin,
         )
         self.assertEqual(limited.status, 200)
         self.assertLessEqual(len(limited.json()["points"]), 10)
 
         for bad in ("points=5", "points=2001", "points=abc", "points="):
-            invalid = self.auth_request(
-                "GET", f"/api/targets/1/chart?from={quote(from_30)}&to={quote(to)}&{bad}", self.admin
+            invalid = self.request(
+                "GET", f"/api/targets/1/chart?from={quote(from_30)}&to={quote(to)}&{bad}"
             )
             self.assertEqual(invalid.status, 400, msg=bad)
             self.assertEqual(invalid.json()["error"].get("field"), "points", msg=bad)
 
-        bad_date = self.auth_request("GET", "/api/targets/1/chart?from=bad&to=" + quote(to), self.admin)
+        bad_date = self.request("GET", "/api/targets/1/chart?from=bad&to=" + quote(to))
         self.assertEqual(bad_date.status, 400)
         self.assertEqual(bad_date.json()["error"]["field"], "from")
 
     def test_csv_export_headers_and_rows(self):
         from_24, to = period(1)
-        response = self.auth_request(
+        response = self.request(
             "GET",
             f"/api/targets/1/history.csv?from={quote(from_24)}&to={quote(to)}",
-            self.admin,
         )
         self.assertEqual(response.status, 200, response.text)
         self.assertEqual(response.header("Content-Type"), "text/csv; charset=utf-8")
@@ -605,10 +570,9 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         )
         from_ = utc_iso(now - timedelta(seconds=60))
         to_ = utc_iso(now + timedelta(seconds=60))
-        response = self.auth_request(
+        response = self.request(
             "GET",
             f"/api/targets/1/history.csv?from={quote(from_)}&to={quote(to_)}",
-            self.admin,
         )
         self.assertEqual(response.status, 200)
         self.assertIn('"http,""custom"""', response.text)
@@ -620,13 +584,13 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         self.assertEqual(rows[1][3], "5.012")
         self.assertEqual(rows[1][4], "0")
 
-        no_target = self.auth_request("GET", "/api/targets/999/history.csv", self.admin)
+        no_target = self.request("GET", "/api/targets/999/history.csv")
         self.assertEqual(no_target.status, 404)
 
     def test_incidents_filters_sorting_pagination_and_errors(self):
         from_24, to = period(1)
         base = f"from={quote(from_24)}&to={quote(to)}"
-        response = self.auth_request("GET", f"/api/incidents?{base}", self.admin)
+        response = self.request("GET", f"/api/incidents?{base}")
         self.assertEqual(response.status, 200, response.text)
         payload = response.json()
         self.assertEqual(payload["total"], 2)
@@ -646,28 +610,28 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         self.assertEqual(closed_item["duration_s"], 300.0)
         self.assertIsNotNone(closed_item["closed_at"])
 
-        default = self.auth_request("GET", "/api/incidents", self.admin)
+        default = self.request("GET", "/api/incidents")
         self.assertEqual(default.status, 200)
         self.assertEqual(default.json()["total"], 2)
 
-        open_only = self.auth_request("GET", "/api/incidents?status=open", self.admin).json()
+        open_only = self.request("GET", "/api/incidents?status=open").json()
         self.assertEqual(open_only["total"], 1)
         self.assertTrue(open_only["items"][0]["is_open"])
-        closed_only = self.auth_request("GET", "/api/incidents?status=closed", self.admin).json()
+        closed_only = self.request("GET", "/api/incidents?status=closed").json()
         self.assertEqual(closed_only["total"], 1)
         self.assertFalse(closed_only["items"][0]["is_open"])
 
-        by_target = self.auth_request("GET", "/api/incidents?target_id=2", self.admin).json()
+        by_target = self.request("GET", "/api/incidents?target_id=2").json()
         self.assertEqual(by_target["total"], 1)
-        empty_target = self.auth_request("GET", "/api/incidents?target_id=999", self.admin)
+        empty_target = self.request("GET", "/api/incidents?target_id=999")
         self.assertEqual(empty_target.status, 200)
         self.assertEqual(empty_target.json()["total"], 0)
         self.assertEqual(empty_target.json()["items"], [])
-        unknown_created = self.auth_request("GET", "/api/incidents?target_id=3", self.admin)
+        unknown_created = self.request("GET", "/api/incidents?target_id=3")
         self.assertEqual(unknown_created.status, 200)
         self.assertEqual(unknown_created.json()["total"], 0)
 
-        page = self.auth_request("GET", "/api/incidents?limit=1&offset=1", self.admin).json()
+        page = self.request("GET", "/api/incidents?limit=1&offset=1").json()
         self.assertEqual(page["total"], 2)
         self.assertEqual(len(page["items"]), 1)
         self.assertEqual(page["items"][0]["id"], 2)
@@ -685,128 +649,10 @@ class TargetApiTest(WebClientMixin, unittest.TestCase):
         ]
         for query, field in error_cases:
             with self.subTest(query=query):
-                bad = self.auth_request("GET", f"/api/incidents?{query}", self.admin)
+                bad = self.request("GET", f"/api/incidents?{query}")
                 self.assertEqual(bad.status, 400, msg=query + " -> " + bad.text)
                 self.assertEqual(bad.json()["error"]["code"], "validation_error")
                 self.assertEqual(bad.json()["error"].get("field"), field, msg=query)
-
-    def test_users_list_create_duplicates_and_validation(self):
-        listed = self.auth_request("GET", "/api/users", self.admin)
-        self.assertEqual(listed.status, 200)
-        payload = listed.json()
-        self.assertEqual(payload["total"], 2)
-        self.assertEqual([item["id"] for item in payload["items"]], [1, 2])
-        self.assertEqual([item["username"] for item in payload["items"]], ["admin", "viewer"])
-        for item in payload["items"]:
-            self.assertEqual(set(item.keys()), {"id", "username", "role", "created_at"})
-            self.assertNotIn("password", item)
-            self.assertNotIn("password_hash", item)
-
-        created = self.auth_request(
-            "POST",
-            "/api/users",
-            self.admin,
-            json_body={"username": "operator", "password": "strong-pass-1", "role": "viewer"},
-        )
-        self.assertEqual(created.status, 201, created.text)
-        self.assertEqual(created.header("Location"), "/api/users/3")
-        user = created.json()
-        self.assertEqual(user["id"], 3)
-        self.assertEqual(user["username"], "operator")
-        self.assertEqual(user["role"], "viewer")
-        self.assertEqual(set(user.keys()), {"id", "username", "role", "created_at"})
-        self.assertEqual(self.auth_request("GET", "/api/users", self.admin).json()["total"], 3)
-
-        duplicate = self.auth_request(
-            "POST",
-            "/api/users",
-            self.admin,
-            json_body={"username": "Operator", "password": "strong-pass-1", "role": "viewer"},
-        )
-        self.assertEqual(duplicate.status, 409)
-        self.assertEqual(duplicate.json()["error"]["code"], "conflict")
-        self.assertEqual(
-            duplicate.json()["error"]["message"],
-            "Пользователь с таким именем уже существует",
-        )
-
-        invalid_cases = [
-            ({"username": "ab", "password": "strong-pass-1", "role": "viewer"}, "username"),
-            ({"username": "a b c", "password": "strong-pass-1", "role": "viewer"}, "username"),
-            ({"username": "goodname", "password": "short", "role": "viewer"}, "password"),
-            ({"username": "goodname", "password": "x" * 129, "role": "viewer"}, "password"),
-            ({"username": "goodname", "password": "strong-pass-1", "role": "root"}, "role"),
-            ({"username": "goodname", "password": "strong-pass-1", "role": None}, "role"),
-        ]
-        for body, field in invalid_cases:
-            with self.subTest(body=body):
-                response = self.auth_request("POST", "/api/users", self.admin, json_body=body)
-                self.assertEqual(response.status, 400, response.text)
-                self.assertEqual(response.json()["error"]["code"], "validation_error")
-                self.assertEqual(response.json()["error"].get("field"), field)
-
-    def test_user_password_change_validates_and_revokes_sessions(self):
-        viewer = self.viewer_session()
-        viewer_id = 2
-
-        short = self.auth_request(
-            "POST", f"/api/users/{viewer_id}/password", self.admin, json_body={"new_password": "short"}
-        )
-        self.assertEqual(short.status, 400)
-        self.assertEqual(short.json()["error"]["field"], "new_password")
-
-        missing = self.auth_request(
-            "POST", "/api/users/999/password", self.admin, json_body={"new_password": "valid-password"}
-        )
-        self.assertEqual(missing.status, 404)
-        self.assertEqual(missing.json()["error"]["code"], "not_found")
-
-        changed = self.auth_request(
-            "POST",
-            f"/api/users/{viewer_id}/password",
-            self.admin,
-            json_body={"new_password": "new-viewer-pass"},
-        )
-        self.assertEqual(changed.status, 200, changed.text)
-        self.assertEqual(changed.json(), {"status": "ok"})
-
-        old_session = self.auth_request("GET", "/api/auth/session", viewer)
-        self.assertEqual(old_session.status, 401)
-        old_login = self.login(fakes.VIEWER_USERNAME, fakes.VIEWER_PASSWORD)
-        self.assertEqual(old_login.status, 401)
-        new_login = self.login(fakes.VIEWER_USERNAME, "new-viewer-pass")
-        self.assertEqual(new_login.status, 200, new_login.text)
-
-    def test_user_delete_and_last_admin_protection(self):
-        viewer = self.viewer_session()
-        deleted = self.auth_request("DELETE", "/api/users/2", self.admin)
-        self.assertEqual(deleted.status, 204)
-        self.assertEqual(deleted.body, b"")
-        self.assertEqual(self.auth_request("GET", "/api/auth/session", viewer).status, 401)
-        missing = self.auth_request("DELETE", "/api/users/2", self.admin)
-        self.assertEqual(missing.status, 404)
-        self.assertEqual(missing.json()["error"]["code"], "not_found")
-
-        last_admin = self.auth_request("DELETE", "/api/users/1", self.admin)
-        self.assertEqual(last_admin.status, 409)
-        self.assertEqual(last_admin.json()["error"]["code"], "conflict")
-        self.assertEqual(
-            last_admin.json()["error"]["message"],
-            "Нельзя удалить последнего администратора",
-        )
-
-        second_admin = self.auth_request(
-            "POST",
-            "/api/users",
-            self.admin,
-            json_body={"username": "admin2", "password": "admin2-pass-123", "role": "admin"},
-        )
-        self.assertEqual(second_admin.status, 201, second_admin.text)
-        delete_first = self.auth_request("DELETE", "/api/users/1", self.admin)
-        self.assertEqual(delete_first.status, 204)
-        remaining = self.fake.list_users()
-        self.assertEqual([user.username for user in remaining], ["admin2"])
-
 
 if __name__ == "__main__":
     unittest.main()

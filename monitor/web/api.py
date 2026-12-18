@@ -2,8 +2,8 @@
 """Обработчики REST API по контракту docs/api.md.
 
 Все ответы — JSON в UTF-8; ошибки — {"error": {"code", "message", "field?"}}.
-Порядок проверок: маршрут/метод -> аутентификация -> CSRF -> роль ->
-размер/тип тела -> JSON и валидация -> поиск объекта -> выполнение.
+Система локальная, без входа и ролей. Порядок проверок:
+маршрут/метод -> размер/тип тела -> JSON и валидация -> поиск объекта -> выполнение.
 """
 from __future__ import annotations
 
@@ -16,7 +16,6 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 from urllib.parse import parse_qsl, urlsplit
 
-from . import auth
 from .compat import TargetInput, service_error_kind
 from .router import ApiError, Response, Router
 
@@ -26,7 +25,6 @@ CANONICAL_KINDS: tuple[str, ...] = ("dns", "icmp", "tcp", "http")
 
 _UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 _INT_RE = re.compile(r"^-?\d+$")
-_USERNAME_RE = re.compile(r"^[A-Za-z0-9_.-]{3,32}$")
 
 _EMPTY_STATS = {"count": 0, "min_ms": None, "avg_ms": None, "max_ms": None, "p95_ms": None}
 
@@ -225,21 +223,14 @@ def call_service(
                 resource = getattr(exc, "resource", None)
                 message = {
                     "target": "Цель не найдена",
-                    "user": "Пользователь не найден",
                     "incident": "Инцидент не найден",
                 }.get(resource, "Ресурс не найден")
             raise ApiError(404, "not_found", message) from exc
-        if kind == "AuthenticationError":
-            raise ApiError(401, "invalid_credentials", "Неверный логин или пароль") from exc
         if kind == "ConflictError":
             message = conflict_message
             if not message:
                 raw_reason = getattr(exc, "reason", None) or getattr(exc, "message", None)
-                message = {
-                    "username_taken": "Пользователь с таким именем уже существует",
-                    "user_exists": "Пользователь с таким именем уже существует",
-                    "last_admin": "Нельзя удалить последнего администратора",
-                }.get(str(raw_reason), str(raw_reason) if raw_reason else "Конфликт данных")
+                message = str(raw_reason) if raw_reason else "Конфликт данных"
             raise ApiError(409, "conflict", message) from exc
         raise
 
@@ -395,23 +386,6 @@ def validate_target_input(payload: dict[str, Any], config: Any) -> Any:
 # ---------------------------------------------------------------------------
 # Сериализация объектов API
 # ---------------------------------------------------------------------------
-def user_to_json(user: Any) -> dict[str, Any]:
-    return {
-        "id": getattr(user, "id", None),
-        "username": getattr(user, "username", None),
-        "role": getattr(user, "role", None),
-        "created_at": getattr(user, "created_at", None),
-    }
-
-
-def session_response(session: Any) -> dict[str, Any]:
-    return {
-        "user": user_to_json(getattr(session, "user", None)),
-        "csrf_token": getattr(session, "csrf_token", None),
-        "expires_at": getattr(session, "expires_at", None),
-    }
-
-
 def target_status_to_json(status: Any) -> dict[str, Any]:
     target = getattr(status, "target", None)
     checks_src = list(getattr(target, "checks", ()) or ())
@@ -575,98 +549,9 @@ def chart_to_json(series: Any) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Аутентификация и сессии
-# ---------------------------------------------------------------------------
-def api_auth_csrf(ctx: Any) -> Response:
-    token, created = auth.get_or_create_preauth_csrf(ctx)
-    headers = [("Set-Cookie", auth.csrf_cookie_header(token))] if created else []
-    return json_response(200, {"csrf_token": token}, headers=headers)
-
-
-def api_auth_login(ctx: Any) -> Response:
-    # 1. CSRF до входа: заголовок равен cookie monitor_csrf.
-    if not auth.verify_login_csrf(ctx):
-        logger.warning("Login CSRF validation failed from %s", ctx.client_ip)
-        raise ApiError(403, "csrf_failed", "Неверный или отсутствующий CSRF-токен")
-
-    # 2. Тело: размер/тип (413/415), JSON (400).
-    payload = read_json_object(ctx)
-    username = payload.get("username")
-    if not isinstance(username, str):
-        raise _validation_error("username", "ожидается строка")
-
-    # 3. Ограничение попыток до проверки пароля (429 до 400/401).
-    key = auth.LoginAttemptLimiter.make_key(username, ctx.client_ip)
-    retry_after = ctx.limiter.retry_after(key)
-    if retry_after is not None:
-        logger.warning(
-            "Login rate limit exceeded for user %s from %s",
-            auth.safe_log(username),
-            ctx.client_ip,
-        )
-        raise ApiError(
-            429,
-            "too_many_attempts",
-            "Слишком много неудачных попыток входа. Повторите попытку позже.",
-            headers=[("Retry-After", str(retry_after))],
-        )
-
-    password = payload.get("password")
-    if not isinstance(password, str):
-        raise _validation_error("password", "ожидается строка")
-
-    # 4. Проверка учётных данных.
-    try:
-        session = ctx.service.login(
-            username, password, ttl_s=int(ctx.config.server.session_ttl_s)
-        )
-    except Exception as exc:
-        kind = service_error_kind(exc)
-        if kind == "AuthenticationError":
-            ctx.limiter.record_failure(key)
-            logger.warning(
-                "Login failed for user %s from %s", auth.safe_log(username), ctx.client_ip
-            )
-            raise ApiError(401, "invalid_credentials", "Неверный логин или пароль") from exc
-        if kind == "ValidationError":
-            field = getattr(exc, "field", None)
-            message = getattr(exc, "message", None) or str(exc)
-            raise ApiError(400, "validation_error", str(message), field=field) from exc
-        raise
-
-    ctx.limiter.reset(key)
-    logger.info("Login succeeded for user %s from %s", auth.safe_log(username), ctx.client_ip)
-    max_age = int(ctx.config.server.session_ttl_s)
-    headers = [
-        ("Set-Cookie", auth.session_cookie_header(session.token, max_age)),
-        ("Set-Cookie", auth.csrf_cookie_header(session.csrf_token)),
-    ]
-    return json_response(200, session_response(session), headers=headers)
-
-
-def api_auth_logout(ctx: Any) -> Response:
-    session, token = auth.require_api_session(ctx)
-    auth.require_csrf(ctx, session)
-    call_service(ctx.service.logout, token)
-    username = getattr(getattr(session, "user", None), "username", "?")
-    logger.info("Logout for user %s", auth.safe_log(username))
-    headers = [
-        ("Set-Cookie", auth.clear_session_cookie_header()),
-        ("Set-Cookie", auth.clear_csrf_cookie_header()),
-    ]
-    return json_response(200, {"status": "ok"}, headers=headers)
-
-
-def api_auth_session(ctx: Any) -> Response:
-    session, _token = auth.require_api_session(ctx)
-    return json_response(200, session_response(session))
-
-
-# ---------------------------------------------------------------------------
 # Цели
 # ---------------------------------------------------------------------------
 def api_targets_list(ctx: Any) -> Response:
-    auth.require_api_session(ctx)
     params = query_params(ctx)
     include_disabled = True
     if "include_disabled" in params:
@@ -685,18 +570,11 @@ def api_targets_list(ctx: Any) -> Response:
 
 
 def api_target_create(ctx: Any) -> Response:
-    session, _token = auth.require_api_session(ctx)
-    auth.require_csrf(ctx, session)
-    auth.require_admin(session)
     payload = read_json_object(ctx)
     data = validate_target_input(payload, ctx.config)
     created = call_service(ctx.service.create_target, data)
     status = call_service(ctx.service.get_status, created.id)
-    logger.info(
-        "Target %s created by user %s",
-        getattr(created, "id", "?"),
-        auth.safe_log(getattr(getattr(session, "user", None), "username", "?")),
-    )
+    logger.info("Target %s created", getattr(created, "id", "?"))
     return json_response(
         201,
         target_status_to_json(status),
@@ -705,57 +583,34 @@ def api_target_create(ctx: Any) -> Response:
 
 
 def api_target_get(ctx: Any, params: dict[str, str]) -> Response:
-    auth.require_api_session(ctx)
     target_id = int(params["id"])
     status = call_service(ctx.service.get_status, target_id)
     return json_response(200, target_status_to_json(status))
 
 
 def api_target_update(ctx: Any, params: dict[str, str]) -> Response:
-    session, _token = auth.require_api_session(ctx)
-    auth.require_csrf(ctx, session)
-    auth.require_admin(session)
     target_id = int(params["id"])
     payload = read_json_object(ctx)
     data = validate_target_input(payload, ctx.config)
     updated = call_service(ctx.service.update_target, target_id, data)
     status = call_service(ctx.service.get_status, updated.id)
-    logger.info(
-        "Target %s updated by user %s",
-        target_id,
-        auth.safe_log(getattr(getattr(session, "user", None), "username", "?")),
-    )
+    logger.info("Target %s updated", target_id)
     return json_response(200, target_status_to_json(status))
 
 
 def api_target_delete(ctx: Any, params: dict[str, str]) -> Response:
-    session, _token = auth.require_api_session(ctx)
-    auth.require_csrf(ctx, session)
-    auth.require_admin(session)
     target_id = int(params["id"])
     call_service(ctx.service.delete_target, target_id)
-    logger.info(
-        "Target %s deleted by user %s",
-        target_id,
-        auth.safe_log(getattr(getattr(session, "user", None), "username", "?")),
-    )
+    logger.info("Target %s deleted", target_id)
     return Response(status=204, body=b"", content_type=None, cache_control="no-store")
 
 
 def _api_target_set_enabled(ctx: Any, params: dict[str, str], enabled: bool) -> Response:
-    session, _token = auth.require_api_session(ctx)
-    auth.require_csrf(ctx, session)
-    auth.require_admin(session)
     target_id = int(params["id"])
     read_json_object(ctx, allow_empty=True)
     updated = call_service(ctx.service.set_target_enabled, target_id, enabled)
     status = call_service(ctx.service.get_status, updated.id)
-    logger.info(
-        "Target %s %s by user %s",
-        target_id,
-        "enabled" if enabled else "disabled",
-        auth.safe_log(getattr(getattr(session, "user", None), "username", "?")),
-    )
+    logger.info("Target %s %s", target_id, "enabled" if enabled else "disabled")
     return json_response(200, target_status_to_json(status))
 
 
@@ -771,7 +626,6 @@ def api_target_disable(ctx: Any, params: dict[str, str]) -> Response:
 # История, доступность, график, CSV
 # ---------------------------------------------------------------------------
 def api_target_history(ctx: Any, params: dict[str, str]) -> Response:
-    auth.require_api_session(ctx)
     target_id = int(params["id"])
     query = query_params(ctx)
     from_utc, to_utc = resolve_period(query, ctx.config)
@@ -805,7 +659,6 @@ def api_target_history(ctx: Any, params: dict[str, str]) -> Response:
 
 
 def api_target_availability(ctx: Any, params: dict[str, str]) -> Response:
-    auth.require_api_session(ctx)
     target_id = int(params["id"])
     query = query_params(ctx)
     from_utc, to_utc = resolve_period(query, ctx.config)
@@ -823,7 +676,6 @@ def api_target_availability(ctx: Any, params: dict[str, str]) -> Response:
 
 
 def api_target_chart(ctx: Any, params: dict[str, str]) -> Response:
-    auth.require_api_session(ctx)
     target_id = int(params["id"])
     query = query_params(ctx)
     from_utc, to_utc = resolve_period(query, ctx.config)
@@ -840,7 +692,6 @@ def api_target_chart(ctx: Any, params: dict[str, str]) -> Response:
 
 
 def api_target_history_csv(ctx: Any, params: dict[str, str]) -> Response:
-    auth.require_api_session(ctx)
     target_id = int(params["id"])
     query = query_params(ctx)
     from_utc, to_utc = resolve_period(query, ctx.config)
@@ -864,7 +715,6 @@ def api_target_history_csv(ctx: Any, params: dict[str, str]) -> Response:
 # Инциденты
 # ---------------------------------------------------------------------------
 def api_incidents(ctx: Any) -> Response:
-    auth.require_api_session(ctx)
     query = query_params(ctx)
     target_id: int | None = None
     if "target_id" in query:
@@ -902,105 +752,10 @@ def api_incidents(ctx: Any) -> Response:
 
 
 # ---------------------------------------------------------------------------
-# Пользователи
-# ---------------------------------------------------------------------------
-def api_users_list(ctx: Any) -> Response:
-    session, _token = auth.require_api_session(ctx)
-    auth.require_admin(session)
-    users = call_service(ctx.service.list_users)
-    items = sorted(users, key=lambda user: getattr(user, "id", 0))
-    return json_response(
-        200, {"items": [user_to_json(user) for user in items], "total": len(items)}
-    )
-
-
-def _validate_username(value: Any) -> str:
-    if not isinstance(value, str) or not _USERNAME_RE.match(value):
-        raise _validation_error(
-            "username", "логин должен содержать 3–32 символа A-Z, a-z, 0-9, «_», «.», «-»"
-        )
-    return value
-
-
-def _validate_password(value: Any, field: str) -> str:
-    if not isinstance(value, str) or not (8 <= len(value) <= 128):
-        raise _validation_error(field, "пароль должен содержать от 8 до 128 символов")
-    return value
-
-
-def api_users_create(ctx: Any) -> Response:
-    session, _token = auth.require_api_session(ctx)
-    auth.require_csrf(ctx, session)
-    auth.require_admin(session)
-    payload = read_json_object(ctx)
-    username = _validate_username(payload.get("username"))
-    password = _validate_password(payload.get("password"), "password")
-    role = payload.get("role", "viewer")
-    if role not in ("admin", "viewer"):
-        raise _validation_error("role", "допустимые роли: admin, viewer")
-    user = call_service(
-        ctx.service.create_user,
-        username,
-        password,
-        role,
-        conflict_message="Пользователь с таким именем уже существует",
-    )
-    logger.info(
-        "User %s created by user %s",
-        auth.safe_log(username),
-        auth.safe_log(getattr(getattr(session, "user", None), "username", "?")),
-    )
-    return json_response(
-        201,
-        user_to_json(user),
-        headers=[("Location", f"/api/users/{user.id}")],
-    )
-
-
-def api_user_password(ctx: Any, params: dict[str, str]) -> Response:
-    session, _token = auth.require_api_session(ctx)
-    auth.require_csrf(ctx, session)
-    auth.require_admin(session)
-    user_id = int(params["id"])
-    payload = read_json_object(ctx)
-    new_password = _validate_password(payload.get("new_password"), "new_password")
-    call_service(ctx.service.change_password, user_id, new_password)
-    logger.info(
-        "Password changed for user id %s by user %s",
-        user_id,
-        auth.safe_log(getattr(getattr(session, "user", None), "username", "?")),
-    )
-    return json_response(200, {"status": "ok"})
-
-
-def api_user_delete(ctx: Any, params: dict[str, str]) -> Response:
-    session, _token = auth.require_api_session(ctx)
-    auth.require_csrf(ctx, session)
-    auth.require_admin(session)
-    user_id = int(params["id"])
-    call_service(
-        ctx.service.delete_user,
-        user_id,
-        conflict_message="Нельзя удалить последнего администратора",
-    )
-    logger.info(
-        "User id %s deleted by user %s",
-        user_id,
-        auth.safe_log(getattr(getattr(session, "user", None), "username", "?")),
-    )
-    return Response(status=204, body=b"", content_type=None, cache_control="no-store")
-
-
-# ---------------------------------------------------------------------------
 # Регистрация маршрутов
 # ---------------------------------------------------------------------------
 def register_routes(router: Router) -> None:
     id_pattern = r"[1-9][0-9]*"
-
-    router.add("GET", "/api/auth/csrf", api_auth_csrf)
-    router.add("POST", "/api/auth/login", api_auth_login)
-    router.add("POST", "/api/auth/logout", api_auth_logout)
-    router.add("GET", "/api/auth/session", api_auth_session)
 
     router.add("GET", "/api/targets", api_targets_list)
     router.add("POST", "/api/targets", api_target_create)
@@ -1015,8 +770,3 @@ def register_routes(router: Router) -> None:
     router.add("GET", f"/api/targets/{{id:{id_pattern}}}/history.csv", api_target_history_csv)
 
     router.add("GET", "/api/incidents", api_incidents)
-
-    router.add("GET", "/api/users", api_users_list)
-    router.add("POST", "/api/users", api_users_create)
-    router.add("POST", f"/api/users/{{id:{id_pattern}}}/password", api_user_password)
-    router.add("DELETE", f"/api/users/{{id:{id_pattern}}}", api_user_delete)

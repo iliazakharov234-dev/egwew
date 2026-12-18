@@ -4,8 +4,7 @@
 
 Что делает сценарий:
   1) готовит config/config.json из config/config.example.json, если его нет;
-  2) создаёт (обновляет) демонстрационные учётные записи admin и viewer
-     со случайными паролями и печатает их в консоль;
+  2) подготавливает базу данных и цели (без входа и учётных записей);
   3) запускает `python -m monitor demo`: демонстрационный стенд на
      127.0.0.1:8081, базу SQLite и веб-интерфейс на http://127.0.0.1:8080;
   4) после готовности веб-сервера открывает браузер (если не указан -NoBrowser).
@@ -47,7 +46,7 @@ if (-not (Test-Path -LiteralPath $configPath)) {
     Write-Host 'Создан файл настроек config\config.json из config\config.example.json.'
 }
 
-Write-Host 'Подготовка демонстрации (учётные записи и база данных)...'
+Write-Host 'Подготовка демонстрации (база данных)...'
 $bootstrapScript = Join-Path $projectRoot 'scripts\bootstrap_demo.py'
 & $python $bootstrapScript --config $configPath --mode demo
 if ($LASTEXITCODE -ne 0) {
@@ -56,8 +55,6 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host ''
-Write-Host 'Логин администратора: admin (пароль напечатан выше в строке PASSWORD_ADMIN).'
-Write-Host 'Логин наблюдателя:   viewer (пароль напечатан выше в строке PASSWORD_VIEWER).'
 Write-Host 'Веб-интерфейс:       http://127.0.0.1:8080'
 Write-Host 'Для остановки нажмите Ctrl+C.'
 Write-Host ''
@@ -68,7 +65,7 @@ if (-not $NoBrowser) {
         $deadline = (Get-Date).AddSeconds(40)
         while ((Get-Date) -lt $deadline) {
             try {
-                $request = [System.Net.HttpWebRequest]::Create('http://127.0.0.1:8080/login')
+                $request = [System.Net.HttpWebRequest]::Create('http://127.0.0.1:8080/summary')
                 $request.Timeout = 500
                 $request.ReadWriteTimeout = 500
                 $request.AllowAutoRedirect = $false

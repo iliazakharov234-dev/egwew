@@ -2,8 +2,8 @@
 """HTML-страницы веб-интерфейса (оболочки) и страницы ошибок.
 
 Страницы — только оболочки: пользовательские данные загружает JavaScript из
-REST API. В разметке нет пользовательских строк, кроме экранированного имени
-пользователя и meta csrf-token; нет встроенных сценариев и стилей.
+REST API. Система локальная, однопользовательская: входа, сессий и ролей нет.
+В разметке нет пользовательских строк и встроенных сценариев/стилей.
 """
 from __future__ import annotations
 
@@ -11,7 +11,6 @@ import html
 import logging
 from typing import Any
 
-from . import auth
 from .compat import service_error_kind
 from .router import PageError, Response, Router
 
@@ -90,17 +89,11 @@ def internal_error_page() -> Response:
 def _render_shell(
     page: str,
     title: str,
-    session: Any,
     body_html: str,
     *,
     scripts: tuple[str, ...] = ("api.js", "pages.js"),
     body_attributes: str = "",
 ) -> str:
-    user = getattr(session, "user", None)
-    username = getattr(user, "username", "")
-    role = getattr(user, "role", "")
-    csrf_token = getattr(session, "csrf_token", "")
-    users_link = '<a href="/users">Пользователи</a>' if role == "admin" else ""
     script_tags = "\n".join(
         f'<script src="/static/{_esc(name)}" defer></script>' for name in scripts
     )
@@ -110,7 +103,6 @@ def _render_shell(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="csrf-token" content="{_esc(csrf_token)}">
 <title>{_esc(title)} — Мониторинг доступности</title>
 <link rel="stylesheet" href="/static/style.css">
 {script_tags}
@@ -121,12 +113,7 @@ def _render_shell(
 <nav class="nav">
 <a href="/summary">Сводка</a>
 <a href="/incidents">Инциденты</a>
-{users_link}
 </nav>
-<div class="userbox">
-<span class="current-user" title="Текущий пользователь">{_esc(username)}</span>
-<button type="button" id="logout-button" class="btn btn-secondary">Выйти</button>
-</div>
 </header>
 <main class="content">
 {body_html}
@@ -147,52 +134,8 @@ def _state_block(empty_text: str | None = None) -> str:
     return (
         '<div id="state-loading" class="state state-loading">Загрузка…</div>\n'
         f"{empty}"
-        '<div id="state-forbidden" class="state state-forbidden" hidden>Недостаточно прав</div>\n'
         '<div id="state-error" class="state state-error" role="alert" hidden></div>'
     )
-
-
-# ---------------------------------------------------------------------------
-# Страница входа
-# ---------------------------------------------------------------------------
-LOGIN_BODY = """<section class="card login-card">
-<h1>Вход в систему</h1>
-<form id="login-form" novalidate>
-<div class="form-row">
-<label for="username">Логин</label>
-<input id="username" name="username" type="text" autocomplete="username" maxlength="128" autofocus>
-<p class="field-error" data-error-for="username"></p>
-</div>
-<div class="form-row">
-<label for="password">Пароль</label>
-<input id="password" name="password" type="password" autocomplete="current-password" maxlength="256">
-<p class="field-error" data-error-for="password"></p>
-</div>
-<p id="form-error" class="form-error" role="alert" hidden></p>
-<button type="submit" id="login-button" class="btn">Войти</button>
-</form>
-</section>"""
-
-
-def render_login_page(csrf_token: str) -> str:
-    return f"""<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="csrf-token" content="{_esc(csrf_token)}">
-<title>Вход — Мониторинг доступности</title>
-<link rel="stylesheet" href="/static/style.css">
-<script src="/static/api.js" defer></script>
-<script src="/static/pages.js" defer></script>
-</head>
-<body data-page="login" class="login-body">
-<main class="content login-page">
-{LOGIN_BODY}
-</main>
-</body>
-</html>
-"""
 
 
 # ---------------------------------------------------------------------------
@@ -201,7 +144,7 @@ def render_login_page(csrf_token: str) -> str:
 SUMMARY_BODY = f"""<h1>Сводка состояний</h1>
 {_BANNER}
 <div class="toolbar">
-{{admin_add}}
+<a class="btn" href="/targets/new">Добавить цель</a>
 </div>
 {_state_block("Целей пока нет")}
 <div id="targets-container" data-live-region hidden>
@@ -216,29 +159,19 @@ SUMMARY_BODY = f"""<h1>Сводка состояний</h1>
 </div>"""
 
 
-def _summary_body(is_admin: bool) -> str:
-    add_button = (
-        '<a class="btn" href="/targets/new" data-admin-only>Добавить цель</a>'
-        if is_admin
-        else ""
-    )
-    return SUMMARY_BODY.replace("{admin_add}", add_button)
-
-
 # ---------------------------------------------------------------------------
 # Страница цели
 # ---------------------------------------------------------------------------
 TARGET_BODY = f"""<h1 id="target-title">Цель мониторинга</h1>
 {_BANNER}
 <div id="state-loading" class="state state-loading">Загрузка…</div>
-<div id="state-forbidden" class="state state-forbidden" hidden>Недостаточно прав</div>
 <div id="state-error" class="state state-error" role="alert" hidden></div>
 <div id="target-content" data-live-region hidden>
 <section class="card">
 <h2>Параметры и состояние</h2>
 <div id="action-error" class="form-error" role="alert" hidden></div>
 <div class="toolbar" id="target-actions">
-{{admin_actions}}
+{{actions}}
 </div>
 <dl id="target-details" class="details"></dl>
 </section>
@@ -277,17 +210,14 @@ TARGET_BODY = f"""<h1 id="target-title">Цель мониторинга</h1>
 </div>"""
 
 
-def _target_body(target_id: int, is_admin: bool) -> str:
-    if is_admin:
-        actions = (
-            f'<a class="btn" id="edit-link" href="/targets/{target_id}/edit" data-admin-only>Изменить</a>\n'
-            '<button type="button" class="btn" id="toggle-enabled" data-admin-only>Отключить</button>\n'
-            '<button type="button" class="btn btn-danger" id="delete-target" data-admin-only>Удалить</button>\n'
-            f'<a class="btn" id="export-csv" href="/api/targets/{target_id}/history.csv" data-admin-only>Экспорт CSV</a>'
-        )
-    else:
-        actions = ""
-    return TARGET_BODY.replace("{admin_actions}", actions)
+def _target_body(target_id: int) -> str:
+    actions = (
+        f'<a class="btn" id="edit-link" href="/targets/{target_id}/edit">Изменить</a>\n'
+        '<button type="button" class="btn" id="toggle-enabled">Отключить</button>\n'
+        '<button type="button" class="btn btn-danger" id="delete-target">Удалить</button>\n'
+        f'<a class="btn" id="export-csv" href="/api/targets/{target_id}/history.csv">Экспорт CSV</a>'
+    )
+    return TARGET_BODY.replace("{actions}", actions)
 
 
 # ---------------------------------------------------------------------------
@@ -296,7 +226,6 @@ def _target_body(target_id: int, is_admin: bool) -> str:
 TARGET_FORM_BODY = """<h1>{form_title}</h1>
 <div id="banner" class="banner" role="status" hidden></div>
 <div id="state-loading" class="state state-loading">Загрузка…</div>
-<div id="state-forbidden" class="state state-forbidden" hidden>Недостаточно прав</div>
 <div id="state-error" class="state state-error" role="alert" hidden></div>
 <form id="target-form" class="card target-form" novalidate hidden>
 <div class="form-row">
@@ -421,99 +350,8 @@ INCIDENTS_BODY = f"""<h1>Журнал инцидентов</h1>
 
 
 # ---------------------------------------------------------------------------
-# Пользователи
-# ---------------------------------------------------------------------------
-USERS_BODY = f"""<h1>Пользователи</h1>
-{_BANNER}
-<div id="state-loading" class="state state-loading">Загрузка…</div>
-<div id="state-forbidden" class="state state-forbidden" hidden>Недостаточно прав</div>
-<div id="state-error" class="state state-error" role="alert" hidden></div>
-<p id="users-error" class="form-error" role="alert" hidden></p>
-<div id="users-container" data-live-region hidden>
-<div class="table-wrap">
-<table class="table">
-<thead><tr><th>ID</th><th>Логин</th><th>Роль</th><th>Создан</th><th>Действия</th></tr></thead>
-<tbody id="users-body"></tbody>
-</table>
-</div>
-<div id="users-empty" class="state state-empty" hidden>Пользователей нет</div>
-</div>
-<section class="card">
-<h2>Создать пользователя</h2>
-<form id="create-user-form" novalidate>
-<div class="form-row">
-<label for="new-username">Логин</label>
-<input id="new-username" name="username" type="text" maxlength="32" autocomplete="off">
-<p class="field-error" data-error-for="username"></p>
-</div>
-<div class="form-row">
-<label for="new-password">Пароль</label>
-<input id="new-password" name="password" type="password" maxlength="128" autocomplete="new-password">
-<p class="field-error" data-error-for="password"></p>
-</div>
-<div class="form-row">
-<label for="new-role">Роль</label>
-<select id="new-role" name="role">
-<option value="viewer">Наблюдатель</option>
-<option value="admin">Администратор</option>
-</select>
-<p class="field-error" data-error-for="role"></p>
-</div>
-<p id="create-user-error" class="form-error" role="alert" hidden></p>
-<button type="submit" class="btn">Создать</button>
-</form>
-</section>
-<section class="card">
-<h2>Сменить пароль</h2>
-<form id="change-password-form" novalidate>
-<div class="form-row">
-<label for="password-user">Пользователь</label>
-<select id="password-user" name="user_id"></select>
-</div>
-<div class="form-row">
-<label for="new-password-value">Новый пароль</label>
-<input id="new-password-value" name="new_password" type="password" maxlength="128" autocomplete="new-password">
-<p class="field-error" data-error-for="new_password"></p>
-</div>
-<p id="change-password-error" class="form-error" role="alert" hidden></p>
-<p id="change-password-ok" class="form-ok" role="status" hidden>Пароль изменён</p>
-<button type="submit" class="btn">Сменить пароль</button>
-</form>
-</section>"""
-
-
-# ---------------------------------------------------------------------------
 # Обработчики страниц
 # ---------------------------------------------------------------------------
-def _lookup_session(ctx: Any) -> Any | None:
-    return auth.get_request_session(ctx)
-
-
-def _require_page_session(ctx: Any) -> Any:
-    session = _lookup_session(ctx)
-    if session is None:
-        raise PageError(
-            401,
-            "Требуется вход",
-            "Для доступа к странице требуется вход в систему.",
-            link="/login",
-            link_text="Перейти ко входу",
-        )
-    return session
-
-
-def _require_page_admin(session: Any) -> None:
-    user = getattr(session, "user", None)
-    if getattr(user, "role", None) != "admin":
-        raise PageError(
-            403,
-            "Недостаточно прав",
-            "У вас недостаточно прав для просмотра этой страницы.",
-            link="/summary",
-            link_text="К сводке",
-        )
-
-
 def _require_target_exists(ctx: Any, target_id: int) -> None:
     try:
         ctx.service.get_target(target_id)
@@ -530,41 +368,24 @@ def _require_target_exists(ctx: Any, target_id: int) -> None:
 
 
 def page_root(ctx: Any) -> Response:
-    session = _lookup_session(ctx)
-    location = "/summary" if session is not None else "/login"
-    return Response(status=302, headers=[("Location", location)], cache_control="no-store")
-
-
-def page_login(ctx: Any) -> Response:
-    session = _lookup_session(ctx)
-    if session is not None:
-        return Response(status=302, headers=[("Location", "/summary")], cache_control="no-store")
-    token, created = auth.get_or_create_preauth_csrf(ctx)
-    headers = [("Set-Cookie", auth.csrf_cookie_header(token))] if created else []
-    return html_response(200, render_login_page(token), headers=headers)
+    return Response(status=302, headers=[("Location", "/summary")], cache_control="no-store")
 
 
 def page_summary(ctx: Any) -> Response:
-    session = _require_page_session(ctx)
-    is_admin = getattr(getattr(session, "user", None), "role", None) == "admin"
     return html_response(
-        200, _render_shell("summary", "Сводка состояний", session, _summary_body(is_admin))
+        200, _render_shell("summary", "Сводка состояний", SUMMARY_BODY)
     )
 
 
 def page_target(ctx: Any, params: dict[str, str]) -> Response:
-    session = _require_page_session(ctx)
     target_id = int(params["id"])
     _require_target_exists(ctx, target_id)
-    is_admin = getattr(getattr(session, "user", None), "role", None) == "admin"
-    body = _target_body(target_id, is_admin)
     return html_response(
         200,
         _render_shell(
             "target",
             "Цель мониторинга",
-            session,
-            body,
+            _target_body(target_id),
             scripts=("api.js", "charts.js", "pages.js"),
             body_attributes=f'data-target-id="{target_id}"',
         ),
@@ -572,14 +393,11 @@ def page_target(ctx: Any, params: dict[str, str]) -> Response:
 
 
 def page_target_new(ctx: Any) -> Response:
-    session = _require_page_session(ctx)
-    _require_page_admin(session)
     return html_response(
         200,
         _render_shell(
             "target-form",
             "Новая цель",
-            session,
             _target_form_body("new", None),
             body_attributes='data-mode="new"',
         ),
@@ -587,8 +405,6 @@ def page_target_new(ctx: Any) -> Response:
 
 
 def page_target_edit(ctx: Any, params: dict[str, str]) -> Response:
-    session = _require_page_session(ctx)
-    _require_page_admin(session)
     target_id = int(params["id"])
     _require_target_exists(ctx, target_id)
     return html_response(
@@ -596,7 +412,6 @@ def page_target_edit(ctx: Any, params: dict[str, str]) -> Response:
         _render_shell(
             "target-form",
             "Редактирование цели",
-            session,
             _target_form_body("edit", target_id),
             body_attributes=f'data-mode="edit" data-target-id="{target_id}"',
         ),
@@ -604,25 +419,16 @@ def page_target_edit(ctx: Any, params: dict[str, str]) -> Response:
 
 
 def page_incidents(ctx: Any) -> Response:
-    session = _require_page_session(ctx)
     return html_response(
-        200, _render_shell("incidents", "Журнал инцидентов", session, INCIDENTS_BODY)
+        200, _render_shell("incidents", "Журнал инцидентов", INCIDENTS_BODY)
     )
-
-
-def page_users(ctx: Any) -> Response:
-    session = _require_page_session(ctx)
-    _require_page_admin(session)
-    return html_response(200, _render_shell("users", "Пользователи", session, USERS_BODY))
 
 
 def register_routes(router: Router) -> None:
     id_pattern = r"[1-9][0-9]*"
     router.add("GET", "/", page_root)
-    router.add("GET", "/login", page_login)
     router.add("GET", "/summary", page_summary)
     router.add("GET", "/incidents", page_incidents)
-    router.add("GET", "/users", page_users)
     router.add("GET", "/targets/new", page_target_new)
     router.add("GET", f"/targets/{{id:{id_pattern}}}/edit", page_target_edit)
     router.add("GET", f"/targets/{{id:{id_pattern}}}", page_target)

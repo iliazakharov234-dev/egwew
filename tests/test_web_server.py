@@ -29,17 +29,11 @@ class RoutingAndErrorsTest(WebClientMixin, unittest.TestCase):
         if cache_control is not None:
             self.assertEqual(response.header("Cache-Control"), cache_control)
 
-    def test_root_redirects_to_login_without_session(self):
+    def test_root_redirects_to_summary_without_session(self):
         response = self.request("GET", "/")
         self.assertEqual(response.status, 302)
-        self.assertEqual(response.header("Location"), "/login")
-        self.assert_security_headers(response)
-
-    def test_root_redirects_to_summary_with_session(self):
-        session = self.admin_session()
-        response = self.request("GET", "/", cookies=session["cookies"])
-        self.assertEqual(response.status, 302)
         self.assertEqual(response.header("Location"), "/summary")
+        self.assertEqual(response.headers_all("Set-Cookie"), [])
         self.assert_security_headers(response)
 
     def test_unknown_api_path_returns_json_404(self):
@@ -68,7 +62,7 @@ class RoutingAndErrorsTest(WebClientMixin, unittest.TestCase):
         self.assert_security_headers(response)
 
     def test_known_page_wrong_method_returns_405_html(self):
-        response = self.request("POST", "/login")
+        response = self.request("POST", "/summary")
         self.assertEqual(response.status, 405)
         self.assertEqual(response.header("Content-Type"), "text/html; charset=utf-8")
         self.assertIn("Метод не поддерживается", response.text)
@@ -76,11 +70,9 @@ class RoutingAndErrorsTest(WebClientMixin, unittest.TestCase):
         self.assert_security_headers(response)
 
     def test_malformed_json_returns_400_validation_error(self):
-        session = self.admin_session()
-        response = self.auth_request(
+        response = self.request(
             "POST",
             "/api/targets",
-            session,
             data=b"{not a json",
             headers={"Content-Type": "application/json"},
         )
@@ -92,12 +84,10 @@ class RoutingAndErrorsTest(WebClientMixin, unittest.TestCase):
         self.assert_security_headers(response)
 
     def test_non_object_json_returns_400(self):
-        session = self.admin_session()
         for body in (b"[]", b'"text"', b"42", b"null"):
-            response = self.auth_request(
+            response = self.request(
                 "POST",
                 "/api/targets",
-                session,
                 data=body,
                 headers={"Content-Type": "application/json"},
             )
@@ -106,11 +96,9 @@ class RoutingAndErrorsTest(WebClientMixin, unittest.TestCase):
             self.assertEqual(response.json()["error"]["message"], "Некорректный JSON в теле запроса")
 
     def test_unsupported_media_type_returns_415(self):
-        session = self.admin_session()
-        response = self.auth_request(
+        response = self.request(
             "POST",
             "/api/targets",
-            session,
             data=b'{"name":"x","address":"127.0.0.1"}',
             headers={"Content-Type": "text/plain"},
         )
@@ -119,19 +107,15 @@ class RoutingAndErrorsTest(WebClientMixin, unittest.TestCase):
         self.assert_security_headers(response)
 
     def test_json_content_type_parameters_allowed(self):
-        session = self.admin_session()
-        response = self.auth_request(
+        response = self.request(
             "POST",
             "/api/targets",
-            session,
             data=b'{"name":"media type","address":"127.0.0.1"}',
             headers={"Content-Type": "application/json; charset=utf-8"},
         )
         self.assertEqual(response.status, 201, response.text)
 
     def test_internal_error_returns_generic_500_and_logs_details(self):
-        session = self.admin_session()
-
         def boom(*args, **kwargs):
             raise RuntimeError("secret-detail-marker")
 
@@ -149,7 +133,7 @@ class RoutingAndErrorsTest(WebClientMixin, unittest.TestCase):
         old_level = logger.level
         logger.setLevel(logging.ERROR)
         try:
-            response = self.auth_request("GET", "/api/targets", session)
+            response = self.request("GET", "/api/targets")
         finally:
             logger.removeHandler(handler)
             logger.setLevel(old_level)
@@ -165,17 +149,17 @@ class RoutingAndErrorsTest(WebClientMixin, unittest.TestCase):
         self.assertIn("Traceback", joined)
 
     def test_security_headers_and_cache_control_on_all_kinds(self):
-        csrf_response = self.request("GET", "/api/auth/csrf")
-        self.assert_security_headers(csrf_response, "no-store")
-        login_page = self.request("GET", "/login")
-        self.assert_security_headers(login_page, "no-store")
+        summary = self.request("GET", "/summary")
+        self.assert_security_headers(summary, "no-store")
+        api_response = self.request("GET", "/api/targets")
+        self.assert_security_headers(api_response, "no-store")
         static_response = self.request("GET", "/static/style.css")
         self.assert_security_headers(static_response, "no-cache")
         error_response = self.request("GET", "/api/unknown")
         self.assert_security_headers(error_response, "no-store")
 
     def test_server_header_hides_python_version(self):
-        for path in ("/login", "/api/auth/csrf", "/static/style.css"):
+        for path in ("/summary", "/api/targets", "/static/style.css"):
             response = self.request("GET", path)
             server_header = response.header("Server") or ""
             self.assertEqual(server_header.strip(), "MonitorWeb", msg=path)
@@ -183,11 +167,16 @@ class RoutingAndErrorsTest(WebClientMixin, unittest.TestCase):
             self.assertNotIn("BaseHTTP", server_header)
 
     def test_json_error_utf8_and_russian_message(self):
-        response = self.request("POST", "/api/auth/login", json_body={"username": "a", "password": "b"})
-        self.assertEqual(response.status, 403)
+        response = self.request(
+            "POST",
+            "/api/targets",
+            data=b"{bad",
+            headers={"Content-Type": "application/json"},
+        )
+        self.assertEqual(response.status, 400)
         self.assertEqual(response.header("Content-Type"), "application/json; charset=utf-8")
         payload = json.loads(response.body.decode("utf-8"))
-        self.assertEqual(payload["error"]["code"], "csrf_failed")
+        self.assertEqual(payload["error"]["code"], "validation_error")
         self.assertTrue(any("а" <= ch <= "я" or ch == "ё" for ch in payload["error"]["message"]))
 
     def test_patch_unknown_path_returns_404(self):
@@ -206,15 +195,13 @@ class PayloadTooLargeTest(WebClientMixin, unittest.TestCase):
     server_overrides = {"max_body_bytes": 1024}
 
     def test_payload_too_large_returns_413(self):
-        session = self.admin_session()
         big_body = json.dumps(
             {"name": "x" * 2000, "address": "127.0.0.1"}
         ).encode("utf-8")
         self.assertGreater(len(big_body), 1024)
-        response = self.auth_request(
+        response = self.request(
             "POST",
             "/api/targets",
-            session,
             data=big_body,
             headers={"Content-Type": "application/json"},
         )
