@@ -1,0 +1,306 @@
+{
+  "measurement": "measure_jitter",
+  "title": "Отклонение фактического момента запуска проверки от запланированного",
+  "timestamp_utc": "2026-12-18T04:23:44Z",
+  "machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "windows_version": "10.0.26200",
+    "processor": "AMD Ryzen 5 3600 6-Core Processor",
+    "cpu_physical_cores": 6,
+    "cpu_logical_processors": 12,
+    "memory_total_gb": 15.93,
+    "python_version": "3.13.15"
+  },
+  "parameters": {
+    "interval_s": 1.0,
+    "runs_planned": 25,
+    "runs_measured": 25,
+    "runs_in_db": 25,
+    "target_checks": [
+      "http"
+    ],
+    "target_timeout_s": 0.5,
+    "scheduler_tick_s": 0.1,
+    "workers": 10,
+    "database": "временный каталог %TEMP%/monitor_measure_jitter_*",
+    "ports": "эпизодические (0): DemoStand",
+    "measurement_definition": "Момент планирования — первый вызов clock.monotonic() при refresh_targets в MonitorService.start(); фактический запуск — вход в probes.run_run (инструментированная обёртка в скрипте измерения, код системы не изменялся). Плановый момент k-го прогона = t0 + k × интервал; отклонение = факт − план.",
+    "note": "Числовой порог отклонения в требованиях не задан; принят критерий: все 25 прогонов выполнены, наложений нет, |отклонение| меньше интервала. Квантование периода диспетчера равно scheduler_tick_s."
+  },
+  "raw": {
+    "samples": [
+      {
+        "index": 0,
+        "planned_offset_s": 0.0,
+        "actual_offset_s": 0.0005,
+        "deviation_ms": 0.526,
+        "actual_interval_s": null,
+        "interval_error_ms": null
+      },
+      {
+        "index": 1,
+        "planned_offset_s": 1.0,
+        "actual_offset_s": 1.0897,
+        "deviation_ms": 89.722,
+        "actual_interval_s": 1.0892,
+        "interval_error_ms": 89.196
+      },
+      {
+        "index": 2,
+        "planned_offset_s": 2.0,
+        "actual_offset_s": 2.0812,
+        "deviation_ms": 81.163,
+        "actual_interval_s": 0.9914,
+        "interval_error_ms": -8.559
+      },
+      {
+        "index": 3,
+        "planned_offset_s": 3.0,
+        "actual_offset_s": 3.0692,
+        "deviation_ms": 69.204,
+        "actual_interval_s": 0.988,
+        "interval_error_ms": -11.959
+      },
+      {
+        "index": 4,
+        "planned_offset_s": 4.0,
+        "actual_offset_s": 4.0635,
+        "deviation_ms": 63.48,
+        "actual_interval_s": 0.9943,
+        "interval_error_ms": -5.724
+      },
+      {
+        "index": 5,
+        "planned_offset_s": 5.0,
+        "actual_offset_s": 5.0532,
+        "deviation_ms": 53.22,
+        "actual_interval_s": 0.9897,
+        "interval_error_ms": -10.259
+      },
+      {
+        "index": 6,
+        "planned_offset_s": 6.0,
+        "actual_offset_s": 6.0445,
+        "deviation_ms": 44.509,
+        "actual_interval_s": 0.9913,
+        "interval_error_ms": -8.711
+      },
+      {
+        "index": 7,
+        "planned_offset_s": 7.0,
+        "actual_offset_s": 7.0345,
+        "deviation_ms": 34.476,
+        "actual_interval_s": 0.99,
+        "interval_error_ms": -10.033
+      },
+      {
+        "index": 8,
+        "planned_offset_s": 8.0,
+        "actual_offset_s": 8.0275,
+        "deviation_ms": 27.54,
+        "actual_interval_s": 0.9931,
+        "interval_error_ms": -6.936
+      },
+      {
+        "index": 9,
+        "planned_offset_s": 9.0,
+        "actual_offset_s": 9.0182,
+        "deviation_ms": 18.193,
+        "actual_interval_s": 0.9907,
+        "interval_error_ms": -9.347
+      },
+      {
+        "index": 10,
+        "planned_offset_s": 10.0,
+        "actual_offset_s": 10.0127,
+        "deviation_ms": 12.712,
+        "actual_interval_s": 0.9945,
+        "interval_error_ms": -5.481
+      },
+      {
+        "index": 11,
+        "planned_offset_s": 11.0,
+        "actual_offset_s": 11.0024,
+        "deviation_ms": 2.442,
+        "actual_interval_s": 0.9897,
+        "interval_error_ms": -10.27
+      },
+      {
+        "index": 12,
+        "planned_offset_s": 12.0,
+        "actual_offset_s": 12.1049,
+        "deviation_ms": 104.866,
+        "actual_interval_s": 1.1024,
+        "interval_error_ms": 102.423
+      },
+      {
+        "index": 13,
+        "planned_offset_s": 13.0,
+        "actual_offset_s": 13.0983,
+        "deviation_ms": 98.309,
+        "actual_interval_s": 0.9934,
+        "interval_error_ms": -6.557
+      },
+      {
+        "index": 14,
+        "planned_offset_s": 14.0,
+        "actual_offset_s": 14.0944,
+        "deviation_ms": 94.397,
+        "actual_interval_s": 0.9961,
+        "interval_error_ms": -3.912
+      },
+      {
+        "index": 15,
+        "planned_offset_s": 15.0,
+        "actual_offset_s": 15.0883,
+        "deviation_ms": 88.308,
+        "actual_interval_s": 0.9939,
+        "interval_error_ms": -6.089
+      },
+      {
+        "index": 16,
+        "planned_offset_s": 16.0,
+        "actual_offset_s": 16.0846,
+        "deviation_ms": 84.609,
+        "actual_interval_s": 0.9963,
+        "interval_error_ms": -3.698
+      },
+      {
+        "index": 17,
+        "planned_offset_s": 17.0,
+        "actual_offset_s": 17.0762,
+        "deviation_ms": 76.162,
+        "actual_interval_s": 0.9916,
+        "interval_error_ms": -8.448
+      },
+      {
+        "index": 18,
+        "planned_offset_s": 18.0,
+        "actual_offset_s": 18.0693,
+        "deviation_ms": 69.347,
+        "actual_interval_s": 0.9932,
+        "interval_error_ms": -6.815
+      },
+      {
+        "index": 19,
+        "planned_offset_s": 19.0,
+        "actual_offset_s": 19.0616,
+        "deviation_ms": 61.591,
+        "actual_interval_s": 0.9922,
+        "interval_error_ms": -7.756
+      },
+      {
+        "index": 20,
+        "planned_offset_s": 20.0,
+        "actual_offset_s": 20.0529,
+        "deviation_ms": 52.896,
+        "actual_interval_s": 0.9913,
+        "interval_error_ms": -8.695
+      },
+      {
+        "index": 21,
+        "planned_offset_s": 21.0,
+        "actual_offset_s": 21.0469,
+        "deviation_ms": 46.898,
+        "actual_interval_s": 0.994,
+        "interval_error_ms": -5.998
+      },
+      {
+        "index": 22,
+        "planned_offset_s": 22.0,
+        "actual_offset_s": 22.0361,
+        "deviation_ms": 36.076,
+        "actual_interval_s": 0.9892,
+        "interval_error_ms": -10.822
+      },
+      {
+        "index": 23,
+        "planned_offset_s": 23.0,
+        "actual_offset_s": 23.0245,
+        "deviation_ms": 24.47,
+        "actual_interval_s": 0.9884,
+        "interval_error_ms": -11.606
+      },
+      {
+        "index": 24,
+        "planned_offset_s": 24.0,
+        "actual_offset_s": 24.0193,
+        "deviation_ms": 19.275,
+        "actual_interval_s": 0.9948,
+        "interval_error_ms": -5.195
+      }
+    ],
+    "deviation_ms": {
+      "min": 0.526,
+      "avg": 54.176,
+      "max": 104.866,
+      "p95_abs": 98.309
+    },
+    "actual_interval_s": {
+      "min": 0.988,
+      "avg": 1.0008,
+      "max": 1.1024
+    },
+    "interval_error_ms": {
+      "min": -11.959,
+      "avg": 0.781,
+      "max": 102.423
+    },
+    "failed_runs": 0
+  },
+  "metrics": {
+    "deviation_min_ms": {
+      "name": "Минимальное отклонение запуска от планового момента",
+      "value": 0.526,
+      "unit": "мс",
+      "requirement": "FR-15",
+      "threshold": "|отклонение| < 1000 мс (интервал)",
+      "status": "соответствует"
+    },
+    "deviation_avg_ms": {
+      "name": "Среднее отклонение запуска",
+      "value": 54.176,
+      "unit": "мс",
+      "requirement": "FR-15",
+      "threshold": "|отклонение| < 1000 мс",
+      "status": "соответствует"
+    },
+    "deviation_max_ms": {
+      "name": "Максимальное отклонение запуска",
+      "value": 104.866,
+      "unit": "мс",
+      "requirement": "FR-15",
+      "threshold": "|отклонение| < 1000 мс",
+      "status": "соответствует"
+    },
+    "deviation_p95_abs_ms": {
+      "name": "95-й перцентиль модуля отклонения запуска",
+      "value": 98.309,
+      "unit": "мс",
+      "requirement": "FR-15",
+      "threshold": "|отклонение| < 1000 мс",
+      "status": "соответствует"
+    },
+    "missed_runs": {
+      "name": "Пропущенные прогоны за окно измерения",
+      "value": 0,
+      "unit": "прогон",
+      "requirement": "FR-15",
+      "threshold": "0",
+      "status": "соответствует"
+    },
+    "overlaps": {
+      "name": "Наложения прогонов одной цели",
+      "value": 0,
+      "unit": "шт.",
+      "requirement": "FR-16",
+      "threshold": "0",
+      "status": "соответствует"
+    }
+  },
+  "requirements": [
+    "FR-15",
+    "FR-16"
+  ],
+  "status": "соответствует"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "long_measurement",
+  "status": "interrupted",
+  "planned_hours": 12,
+  "started_utc": "2026-12-17T08:08:02Z",
+  "planned_end_utc": "2026-12-17T20:08:02Z",
+  "finished_utc": null,
+  "actual_interval_start_utc": "2026-12-17T08:08:03Z",
+  "last_heartbeat_utc": "2026-12-17T17:59:50Z",
+  "actual_interval_end_utc": "2026-12-17T17:59:50Z",
+  "last_run_utc": "2026-12-17T17:59:53Z",
+  "actual_interval_duration_seconds": 35507,
+  "actual_interval_duration_hours": 9.8631,
+  "recorded_runs_span_seconds": 35510,
+  "recorded_runs_span_hours": 9.8639,
+  "planned_remaining_seconds": 7690,
+  "exit_code": null,
+  "targets": [
+    "Интернет: ya.ru",
+    "Интернет: habr.com",
+    "Интернет: rbc.ru",
+    "Демо-стенд"
+  ],
+  "target_addresses": [
+    "https://ya.ru/",
+    "https://habr.com/ru/",
+    "https://www.rbc.ru/",
+    "http://127.0.0.1:8081/health"
+  ],
+  "database": "data/monitor.db",
+  "log": "data/logs/monitor.log",
+  "summary_file": "docs/test_results/long_measurement_summary.json",
+  "interruption_reason": "Фоновый сценарий измерения отменён перезапуском сервера; монитор перестал работать после 17:59:53 UTC. Открытый интервал монитора закрыт по последнему heartbeat (17:59:50 UTC) при финализации; подтверждённые SQLite WAL данные не потеряны.",
+  "reconstructed": true,
+  "note": "Файл восстановлен главным агентом по данным data/monitor.db и data/logs/monitor.log после отмены фонового сценария перезапуском сервера; start_measurement.ps1 не успел записать его сам. Открытый интервал monitor_intervals закрыт по последнему heartbeat (как close_dangling_intervals). Данные не потеряны, 17 760 результатов проверок сохранены."
+}

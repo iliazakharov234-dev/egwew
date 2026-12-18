@@ -1,0 +1,963 @@
+{
+  "kind": "long_measurement_summary",
+  "generated_at_utc": "2026-12-18T04:12:05Z",
+  "source": "data/monitor.db and data/logs/monitor.log (read after finalization)",
+  "status": "completed_with_interruption",
+  "planned_hours": 12,
+  "planned_start_utc": "2026-12-17T08:08:02Z",
+  "planned_end_utc": "2026-12-17T20:08:02Z",
+  "actual_interval_start_utc": "2026-12-17T08:08:03Z",
+  "actual_interval_end_utc": "2026-12-17T17:59:50Z",
+  "last_heartbeat_utc": "2026-12-17T17:59:50Z",
+  "first_run_at": "2026-12-17T08:08:03Z",
+  "last_run_at": "2026-12-17T17:59:53Z",
+  "actual_interval_duration_s": 35507,
+  "actual_interval_duration_human": "9 ч 51 мин 47 с",
+  "actual_interval_duration_hours": 9.8631,
+  "runs_span_s": 35510,
+  "runs_span_human": "9 ч 51 мин 50 с",
+  "runs_span_hours": 9.8639,
+  "planned_duration_s": 43200,
+  "shortfall_s": 7690,
+  "shortfall_human": "2 ч 8 мин 10 с",
+  "interruption_reason": "Фоновый сценарий измерения отменён перезапуском сервера; монитор перестал работать после 17:59:53 UTC. Открытый интервал монитора закрыт по последнему heartbeat (17:59:50 UTC) при финализации; подтверждённые SQLite WAL данные не потеряны.",
+  "totals": {
+    "targets": 4,
+    "runs_total": 7104,
+    "runs_success": 7087,
+    "runs_failed": 17,
+    "availability_pct": 99.76,
+    "probe_results_total": 17760,
+    "probe_results_success": 17740,
+    "probe_results_failed": 20,
+    "incidents_total": 0,
+    "incidents_open": 0,
+    "hourly_summaries_rows": 135,
+    "hourly_summaries_hours": 9,
+    "events_total": 7,
+    "users_total": 2,
+    "sessions_remaining": 0
+  },
+  "failures_total_by_kind_status": {
+    "http:timeout": 7,
+    "tcp:timeout": 10
+  },
+  "probe_non_success_by_kind": {
+    "http": {
+      "timeout": 10
+    },
+    "tcp": {
+      "timeout": 10
+    }
+  },
+  "targets": [
+    {
+      "target_id": 1,
+      "name": "Интернет: ya.ru",
+      "address": "https://ya.ru/",
+      "port": 443,
+      "checks": [
+        "dns",
+        "tcp",
+        "http"
+      ],
+      "interval_s": 30.0,
+      "timeout_s": 5.0,
+      "failure_threshold": 3,
+      "recovery_threshold": 2,
+      "state": "UP",
+      "first_run_at": "2026-12-17T08:08:03Z",
+      "last_run_at": "2026-12-17T17:59:33Z",
+      "runs_total": 1184,
+      "runs_success": 1184,
+      "runs_failed": 0,
+      "availability_pct": 100.0,
+      "response_ms_success_runs": {
+        "count": 1184,
+        "min_ms": 244.62,
+        "avg_ms": 328.1,
+        "max_ms": 1542.15,
+        "p95_ms": 382.31
+      },
+      "max_consecutive_failures": 0,
+      "failure_breakdown": {},
+      "probe_results_total": 3552,
+      "probe_results_success": 3552,
+      "probe_results_failed": 0,
+      "probes_by_kind": {
+        "dns": {
+          "count": 1184,
+          "min_ms": 0.54,
+          "avg_ms": 2.98,
+          "max_ms": 78.76,
+          "p95_ms": 7.32,
+          "kind": "dns",
+          "total": 1184,
+          "success": 1184,
+          "failed": 0,
+          "statuses": {
+            "success": 1184
+          },
+          "non_success_statuses": {}
+        },
+        "http": {
+          "count": 1184,
+          "min_ms": 194.3,
+          "avg_ms": 263.0,
+          "max_ms": 1463.31,
+          "p95_ms": 312.7,
+          "kind": "http",
+          "total": 1184,
+          "success": 1184,
+          "failed": 0,
+          "statuses": {
+            "success": 1184
+          },
+          "non_success_statuses": {}
+        },
+        "tcp": {
+          "count": 1184,
+          "min_ms": 47.86,
+          "avg_ms": 61.11,
+          "max_ms": 1072.17,
+          "p95_ms": 83.41,
+          "kind": "tcp",
+          "total": 1184,
+          "success": 1184,
+          "failed": 0,
+          "statuses": {
+            "success": 1184
+          },
+          "non_success_statuses": {}
+        }
+      }
+    },
+    {
+      "target_id": 2,
+      "name": "Интернет: habr.com",
+      "address": "https://habr.com/ru/",
+      "port": 443,
+      "checks": [
+        "dns",
+        "tcp",
+        "http"
+      ],
+      "interval_s": 30.0,
+      "timeout_s": 5.0,
+      "failure_threshold": 3,
+      "recovery_threshold": 2,
+      "state": "UP",
+      "first_run_at": "2026-12-17T08:08:03Z",
+      "last_run_at": "2026-12-17T17:59:33Z",
+      "runs_total": 1184,
+      "runs_success": 1174,
+      "runs_failed": 10,
+      "availability_pct": 99.16,
+      "response_ms_success_runs": {
+        "count": 1174,
+        "min_ms": 315.87,
+        "avg_ms": 512.08,
+        "max_ms": 7017.95,
+        "p95_ms": 607.18
+      },
+      "max_consecutive_failures": 2,
+      "failure_breakdown": {
+        "http:timeout [http:timeout]": 4,
+        "tcp:timeout [tcp:timeout,http:timeout]": 3,
+        "tcp:timeout [tcp:timeout]": 3
+      },
+      "probe_results_total": 3552,
+      "probe_results_success": 3539,
+      "probe_results_failed": 13,
+      "probes_by_kind": {
+        "dns": {
+          "count": 1184,
+          "min_ms": 2.82,
+          "avg_ms": 6.6,
+          "max_ms": 98.29,
+          "p95_ms": 16.98,
+          "kind": "dns",
+          "total": 1184,
+          "success": 1184,
+          "failed": 0,
+          "statuses": {
+            "success": 1184
+          },
+          "non_success_statuses": {}
+        },
+        "http": {
+          "count": 1177,
+          "min_ms": 244.38,
+          "avg_ms": 423.33,
+          "max_ms": 6314.13,
+          "p95_ms": 498.9,
+          "kind": "http",
+          "total": 1184,
+          "success": 1177,
+          "failed": 7,
+          "statuses": {
+            "success": 1177,
+            "timeout": 7
+          },
+          "non_success_statuses": {
+            "timeout": 7
+          }
+        },
+        "tcp": {
+          "count": 1178,
+          "min_ms": 52.0,
+          "avg_ms": 89.54,
+          "max_ms": 1730.86,
+          "p95_ms": 92.43,
+          "kind": "tcp",
+          "total": 1184,
+          "success": 1178,
+          "failed": 6,
+          "statuses": {
+            "success": 1178,
+            "timeout": 6
+          },
+          "non_success_statuses": {
+            "timeout": 6
+          }
+        }
+      }
+    },
+    {
+      "target_id": 3,
+      "name": "Интернет: rbc.ru",
+      "address": "https://www.rbc.ru/",
+      "port": 443,
+      "checks": [
+        "dns",
+        "tcp",
+        "http"
+      ],
+      "interval_s": 30.0,
+      "timeout_s": 5.0,
+      "failure_threshold": 3,
+      "recovery_threshold": 2,
+      "state": "UP",
+      "first_run_at": "2026-12-17T08:08:03Z",
+      "last_run_at": "2026-12-17T17:59:33Z",
+      "runs_total": 1184,
+      "runs_success": 1177,
+      "runs_failed": 7,
+      "availability_pct": 99.41,
+      "response_ms_success_runs": {
+        "count": 1177,
+        "min_ms": 268.89,
+        "avg_ms": 389.83,
+        "max_ms": 6349.27,
+        "p95_ms": 433.13
+      },
+      "max_consecutive_failures": 1,
+      "failure_breakdown": {
+        "http:timeout [http:timeout]": 3,
+        "tcp:timeout [tcp:timeout]": 4
+      },
+      "probe_results_total": 3552,
+      "probe_results_success": 3545,
+      "probe_results_failed": 7,
+      "probes_by_kind": {
+        "dns": {
+          "count": 1184,
+          "min_ms": 2.94,
+          "avg_ms": 14.38,
+          "max_ms": 113.65,
+          "p95_ms": 44.02,
+          "kind": "dns",
+          "total": 1184,
+          "success": 1184,
+          "failed": 0,
+          "statuses": {
+            "success": 1184
+          },
+          "non_success_statuses": {}
+        },
+        "http": {
+          "count": 1181,
+          "min_ms": 199.76,
+          "avg_ms": 294.47,
+          "max_ms": 5491.68,
+          "p95_ms": 327.08,
+          "kind": "http",
+          "total": 1184,
+          "success": 1181,
+          "failed": 3,
+          "statuses": {
+            "success": 1181,
+            "timeout": 3
+          },
+          "non_success_statuses": {
+            "timeout": 3
+          }
+        },
+        "tcp": {
+          "count": 1180,
+          "min_ms": 56.37,
+          "avg_ms": 93.11,
+          "max_ms": 3739.23,
+          "p95_ms": 94.62,
+          "kind": "tcp",
+          "total": 1184,
+          "success": 1180,
+          "failed": 4,
+          "statuses": {
+            "success": 1180,
+            "timeout": 4
+          },
+          "non_success_statuses": {
+            "timeout": 4
+          }
+        }
+      }
+    },
+    {
+      "target_id": 4,
+      "name": "Демо-стенд",
+      "address": "http://127.0.0.1:8081/health",
+      "port": 8081,
+      "checks": [
+        "tcp",
+        "http"
+      ],
+      "interval_s": 10.0,
+      "timeout_s": 5.0,
+      "failure_threshold": 3,
+      "recovery_threshold": 2,
+      "state": "UP",
+      "first_run_at": "2026-12-17T08:08:03Z",
+      "last_run_at": "2026-12-17T17:59:53Z",
+      "runs_total": 3552,
+      "runs_success": 3552,
+      "runs_failed": 0,
+      "availability_pct": 100.0,
+      "response_ms_success_runs": {
+        "count": 3552,
+        "min_ms": 1.28,
+        "avg_ms": 18.3,
+        "max_ms": 51.21,
+        "p95_ms": 32.4
+      },
+      "max_consecutive_failures": 0,
+      "failure_breakdown": {},
+      "probe_results_total": 7104,
+      "probe_results_success": 7104,
+      "probe_results_failed": 0,
+      "probes_by_kind": {
+        "http": {
+          "count": 3552,
+          "min_ms": 0.72,
+          "avg_ms": 9.46,
+          "max_ms": 44.21,
+          "p95_ms": 16.52,
+          "kind": "http",
+          "total": 3552,
+          "success": 3552,
+          "failed": 0,
+          "statuses": {
+            "success": 3552
+          },
+          "non_success_statuses": {}
+        },
+        "tcp": {
+          "count": 3552,
+          "min_ms": 0.24,
+          "avg_ms": 8.62,
+          "max_ms": 26.47,
+          "p95_ms": 15.93,
+          "kind": "tcp",
+          "total": 3552,
+          "success": 3552,
+          "failed": 0,
+          "statuses": {
+            "success": 3552
+          },
+          "non_success_statuses": {}
+        }
+      }
+    }
+  ],
+  "failed_runs": [
+    {
+      "run_id": 478,
+      "target_id": 2,
+      "target_name": "Интернет: habr.com",
+      "started_at": "2026-12-17T08:47:33Z",
+      "duration_ms": 5292.862000000241,
+      "failure_kind": "http",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 5.786699999589473,
+          "details": "Resolved habr.com to 178.248.237.68"
+        },
+        "tcp": {
+          "status": "success",
+          "response_time_ms": 81.28489999944577,
+          "details": "TCP connection to 178.248.237.68:443 succeeded"
+        },
+        "http": {
+          "status": "timeout",
+          "response_time_ms": 5186.547799999971,
+          "details": "HTTP request timed out after 5.0 s"
+        }
+      }
+    },
+    {
+      "run_id": 3562,
+      "target_id": 2,
+      "target_name": "Интернет: habr.com",
+      "started_at": "2026-12-17T13:04:33Z",
+      "duration_ms": 5815.537800001039,
+      "failure_kind": "http",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 3.604300000006333,
+          "details": "Resolved habr.com to 178.248.237.68"
+        },
+        "tcp": {
+          "status": "success",
+          "response_time_ms": 769.5390000008047,
+          "details": "TCP connection to 178.248.237.68:443 succeeded"
+        },
+        "http": {
+          "status": "timeout",
+          "response_time_ms": 5041.866799998388,
+          "details": "HTTP request timed out after 5.0 s"
+        }
+      }
+    },
+    {
+      "run_id": 3677,
+      "target_id": 2,
+      "target_name": "Интернет: habr.com",
+      "started_at": "2026-12-17T13:14:03Z",
+      "duration_ms": 10053.532099998847,
+      "failure_kind": "tcp",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 4.090700000233483,
+          "details": "Resolved habr.com to 178.248.237.68"
+        },
+        "tcp": {
+          "status": "timeout",
+          "response_time_ms": 5013.966399998026,
+          "details": "TCP connection to habr.com:443 timed out after 5.0 s"
+        },
+        "http": {
+          "status": "timeout",
+          "response_time_ms": 5034.976000002644,
+          "details": "HTTP request timed out after 5.0 s"
+        }
+      }
+    },
+    {
+      "run_id": 3766,
+      "target_id": 2,
+      "target_name": "Интернет: habr.com",
+      "started_at": "2026-12-17T13:21:33Z",
+      "duration_ms": 5757.643000000826,
+      "failure_kind": "http",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 3.833499999018386,
+          "details": "Resolved habr.com to 178.248.237.68"
+        },
+        "tcp": {
+          "status": "success",
+          "response_time_ms": 720.283800001198,
+          "details": "TCP connection to 178.248.237.68:443 succeeded"
+        },
+        "http": {
+          "status": "timeout",
+          "response_time_ms": 5032.911199999944,
+          "details": "HTTP request timed out after 5.0 s"
+        }
+      }
+    },
+    {
+      "run_id": 3867,
+      "target_id": 2,
+      "target_name": "Интернет: habr.com",
+      "started_at": "2026-12-17T13:30:03Z",
+      "duration_ms": 5705.803499993635,
+      "failure_kind": "http",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 4.088599998794962,
+          "details": "Resolved habr.com to 178.248.237.68"
+        },
+        "tcp": {
+          "status": "success",
+          "response_time_ms": 675.9817999991355,
+          "details": "TCP connection to 178.248.237.68:443 succeeded"
+        },
+        "http": {
+          "status": "timeout",
+          "response_time_ms": 5025.147000000288,
+          "details": "HTTP request timed out after 5.0 s"
+        }
+      }
+    },
+    {
+      "run_id": 3875,
+      "target_id": 2,
+      "target_name": "Интернет: habr.com",
+      "started_at": "2026-12-17T13:30:33Z",
+      "duration_ms": 10747.043600000325,
+      "failure_kind": "tcp",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 4.538699999102391,
+          "details": "Resolved habr.com to 178.248.237.68"
+        },
+        "tcp": {
+          "status": "timeout",
+          "response_time_ms": 5001.928000005137,
+          "details": "TCP connection to habr.com:443 timed out after 5.0 s"
+        },
+        "http": {
+          "status": "success",
+          "response_time_ms": 5740.048499996192,
+          "details": "HTTP 302"
+        }
+      }
+    },
+    {
+      "run_id": 3958,
+      "target_id": 2,
+      "target_name": "Интернет: habr.com",
+      "started_at": "2026-12-17T13:37:33Z",
+      "duration_ms": 7515.9138000017265,
+      "failure_kind": "tcp",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 4.197300004307181,
+          "details": "Resolved habr.com to 178.248.237.68"
+        },
+        "tcp": {
+          "status": "timeout",
+          "response_time_ms": 5001.2309000012465,
+          "details": "TCP connection to habr.com:443 timed out after 5.0 s"
+        },
+        "http": {
+          "status": "success",
+          "response_time_ms": 2509.9356999999145,
+          "details": "HTTP 302"
+        }
+      }
+    },
+    {
+      "run_id": 4331,
+      "target_id": 2,
+      "target_name": "Интернет: habr.com",
+      "started_at": "2026-12-17T14:08:33Z",
+      "duration_ms": 10065.358400002879,
+      "failure_kind": "tcp",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 3.147099996567704,
+          "details": "Resolved habr.com to 178.248.237.68"
+        },
+        "tcp": {
+          "status": "timeout",
+          "response_time_ms": 5006.593700003577,
+          "details": "TCP connection to habr.com:443 timed out after 5.0 s"
+        },
+        "http": {
+          "status": "timeout",
+          "response_time_ms": 5055.01479999657,
+          "details": "HTTP request timed out after 5.0 s"
+        }
+      }
+    },
+    {
+      "run_id": 4659,
+      "target_id": 2,
+      "target_name": "Интернет: habr.com",
+      "started_at": "2026-12-17T14:36:03Z",
+      "duration_ms": 7525.674099997559,
+      "failure_kind": "tcp",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 5.102499999338761,
+          "details": "Resolved habr.com to 178.248.237.68"
+        },
+        "tcp": {
+          "status": "timeout",
+          "response_time_ms": 5012.089000003471,
+          "details": "TCP connection to habr.com:443 timed out after 5.0 s"
+        },
+        "http": {
+          "status": "success",
+          "response_time_ms": 2507.9444000002695,
+          "details": "HTTP 302"
+        }
+      }
+    },
+    {
+      "run_id": 4745,
+      "target_id": 2,
+      "target_name": "Интернет: habr.com",
+      "started_at": "2026-12-17T14:43:03Z",
+      "duration_ms": 10044.655999998213,
+      "failure_kind": "tcp",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 5.405399999290239,
+          "details": "Resolved habr.com to 178.248.237.68"
+        },
+        "tcp": {
+          "status": "timeout",
+          "response_time_ms": 5009.305999999924,
+          "details": "TCP connection to habr.com:443 timed out after 5.0 s"
+        },
+        "http": {
+          "status": "timeout",
+          "response_time_ms": 5029.365300004429,
+          "details": "HTTP request timed out after 5.0 s"
+        }
+      }
+    },
+    {
+      "run_id": 3561,
+      "target_id": 3,
+      "target_name": "Интернет: rbc.ru",
+      "started_at": "2026-12-17T13:04:33Z",
+      "duration_ms": 5814.836699999432,
+      "failure_kind": "http",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 4.901600001176121,
+          "details": "Resolved www.rbc.ru to 178.248.235.102"
+        },
+        "tcp": {
+          "status": "success",
+          "response_time_ms": 788.921899998968,
+          "details": "TCP connection to 178.248.235.102:443 succeeded"
+        },
+        "http": {
+          "status": "timeout",
+          "response_time_ms": 5020.364100000734,
+          "details": "HTTP request timed out after 5.0 s"
+        }
+      }
+    },
+    {
+      "run_id": 3874,
+      "target_id": 3,
+      "target_name": "Интернет: rbc.ru",
+      "started_at": "2026-12-17T13:30:33Z",
+      "duration_ms": 10561.193299996376,
+      "failure_kind": "tcp",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 63.399399994523264,
+          "details": "Resolved www.rbc.ru to 178.248.235.102"
+        },
+        "tcp": {
+          "status": "timeout",
+          "response_time_ms": 5005.6135000049835,
+          "details": "TCP connection to www.rbc.ru:443 timed out after 5.0 s"
+        },
+        "http": {
+          "status": "success",
+          "response_time_ms": 5491.678400001547,
+          "details": "HTTP 200"
+        }
+      }
+    },
+    {
+      "run_id": 3957,
+      "target_id": 3,
+      "target_name": "Интернет: rbc.ru",
+      "started_at": "2026-12-17T13:37:33Z",
+      "duration_ms": 5495.377899998857,
+      "failure_kind": "http",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 4.968099994584918,
+          "details": "Resolved www.rbc.ru to 178.248.235.102"
+        },
+        "tcp": {
+          "status": "success",
+          "response_time_ms": 464.40119999897433,
+          "details": "TCP connection to 178.248.235.102:443 succeeded"
+        },
+        "http": {
+          "status": "timeout",
+          "response_time_ms": 5025.411700000404,
+          "details": "HTTP request timed out after 5.0 s"
+        }
+      }
+    },
+    {
+      "run_id": 4120,
+      "target_id": 3,
+      "target_name": "Интернет: rbc.ru",
+      "started_at": "2026-12-17T13:51:03Z",
+      "duration_ms": 5304.151399999682,
+      "failure_kind": "tcp",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 66.51099999726284,
+          "details": "Resolved www.rbc.ru to 178.248.235.102"
+        },
+        "tcp": {
+          "status": "timeout",
+          "response_time_ms": 5015.07240000501,
+          "details": "TCP connection to www.rbc.ru:443 timed out after 5.0 s"
+        },
+        "http": {
+          "status": "success",
+          "response_time_ms": 222.04680000140797,
+          "details": "HTTP 200"
+        }
+      }
+    },
+    {
+      "run_id": 4329,
+      "target_id": 3,
+      "target_name": "Интернет: rbc.ru",
+      "started_at": "2026-12-17T14:08:33Z",
+      "duration_ms": 9282.557699996687,
+      "failure_kind": "tcp",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 3.8981000034254976,
+          "details": "Resolved www.rbc.ru to 178.248.235.102"
+        },
+        "tcp": {
+          "status": "timeout",
+          "response_time_ms": 5005.559800003539,
+          "details": "TCP connection to www.rbc.ru:443 timed out after 5.0 s"
+        },
+        "http": {
+          "status": "success",
+          "response_time_ms": 4272.574599999643,
+          "details": "HTTP 200"
+        }
+      }
+    },
+    {
+      "run_id": 4660,
+      "target_id": 3,
+      "target_name": "Интернет: rbc.ru",
+      "started_at": "2026-12-17T14:36:03Z",
+      "duration_ms": 8918.975300002785,
+      "failure_kind": "tcp",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 3.5743999978876673,
+          "details": "Resolved www.rbc.ru to 178.248.235.102"
+        },
+        "tcp": {
+          "status": "timeout",
+          "response_time_ms": 5013.621199999761,
+          "details": "TCP connection to www.rbc.ru:443 timed out after 5.0 s"
+        },
+        "http": {
+          "status": "success",
+          "response_time_ms": 3901.2977999955183,
+          "details": "HTTP 200"
+        }
+      }
+    },
+    {
+      "run_id": 4743,
+      "target_id": 3,
+      "target_name": "Интернет: rbc.ru",
+      "started_at": "2026-12-17T14:43:03Z",
+      "duration_ms": 8586.148800000956,
+      "failure_kind": "http",
+      "failure_status": "timeout",
+      "checks": {
+        "dns": {
+          "status": "success",
+          "response_time_ms": 84.37000000412809,
+          "details": "Resolved www.rbc.ru to 178.248.235.102"
+        },
+        "tcp": {
+          "status": "success",
+          "response_time_ms": 3471.479600004386,
+          "details": "TCP connection to 178.248.235.102:443 succeeded"
+        },
+        "http": {
+          "status": "timeout",
+          "response_time_ms": 5029.70159999677,
+          "details": "HTTP request timed out after 5.0 s"
+        }
+      }
+    }
+  ],
+  "hourly_summaries": {
+    "rows": 135,
+    "hours": [
+      "2026-12-17T08:00:00Z",
+      "2026-12-17T09:00:00Z",
+      "2026-12-17T10:00:00Z",
+      "2026-12-17T11:00:00Z",
+      "2026-12-17T12:00:00Z",
+      "2026-12-17T13:00:00Z",
+      "2026-12-17T14:00:00Z",
+      "2026-12-17T15:00:00Z",
+      "2026-12-17T16:00:00Z"
+    ],
+    "first_bucket_start": "2026-12-17T08:00:00Z",
+    "last_bucket_start": "2026-12-17T16:00:00Z",
+    "per_target_rows": {
+      "1": 36,
+      "2": 36,
+      "3": 36,
+      "4": 27
+    },
+    "note": "Незавершённый час 17:00–17:59 UTC не строился обслуживанием; сводки построены для 9 завершённых часов 08:00–16:00 UTC."
+  },
+  "monitor_intervals": [
+    {
+      "id": 1,
+      "started_at": "2026-12-17T08:08:03Z",
+      "heartbeat_at": "2026-12-17T17:59:50Z",
+      "ended_at": "2026-12-17T17:59:50Z",
+      "stop_reason": null
+    }
+  ],
+  "finalization": {
+    "open_intervals_closed": 1,
+    "before": [
+      {
+        "id": 1,
+        "started_at": "2026-12-17T08:08:03Z",
+        "heartbeat_at": "2026-12-17T17:59:50Z",
+        "ended_at": null,
+        "stop_reason": null
+      }
+    ],
+    "after": [
+      {
+        "id": 1,
+        "started_at": "2026-12-17T08:08:03Z",
+        "heartbeat_at": "2026-12-17T17:59:50Z",
+        "ended_at": "2026-12-17T17:59:50Z",
+        "stop_reason": null
+      }
+    ],
+    "checkpoint_wal_truncate": [
+      0,
+      0,
+      0
+    ],
+    "integrity_check": "ok"
+  },
+  "db_files": {
+    "monitor.db": 5308416,
+    "monitor.db-wal": null,
+    "monitor.db-shm": null
+  },
+  "log": {
+    "file": "data/logs/monitor.log",
+    "bytes": 1423,
+    "lines": 13,
+    "warning_error_lines": 0,
+    "last_line": "2026-12-17 17:08:13,240 INFO monitor.storage Maintenance completed: summaries=15 runs_deleted=0 sessions_deleted=1"
+  },
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "role": "admin",
+      "created_at": "2026-12-17T08:08:01Z"
+    },
+    {
+      "id": 2,
+      "username": "viewer",
+      "role": "viewer",
+      "created_at": "2026-12-17T08:08:01Z"
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "created_at": "2026-12-17T08:08:01Z",
+      "event_type": "user_created",
+      "target_id": null,
+      "message": "User \"admin\" created with role admin"
+    },
+    {
+      "id": 2,
+      "created_at": "2026-12-17T08:08:01Z",
+      "event_type": "user_created",
+      "target_id": null,
+      "message": "User \"viewer\" created with role viewer"
+    },
+    {
+      "id": 3,
+      "created_at": "2026-12-17T08:08:01Z",
+      "event_type": "target_created",
+      "target_id": 1,
+      "message": "Target \"Интернет: ya.ru\" created"
+    },
+    {
+      "id": 4,
+      "created_at": "2026-12-17T08:08:02Z",
+      "event_type": "target_created",
+      "target_id": 2,
+      "message": "Target \"Интернет: habr.com\" created"
+    },
+    {
+      "id": 5,
+      "created_at": "2026-12-17T08:08:02Z",
+      "event_type": "target_created",
+      "target_id": 3,
+      "message": "Target \"Интернет: rbc.ru\" created"
+    },
+    {
+      "id": 6,
+      "created_at": "2026-12-17T08:08:03Z",
+      "event_type": "target_created",
+      "target_id": 4,
+      "message": "Target \"Демо-стенд\" created"
+    },
+    {
+      "id": 7,
+      "created_at": "2026-12-17T17:08:04Z",
+      "event_type": "maintenance_cleanup",
+      "target_id": null,
+      "message": "Maintenance removed 0 run(s) and 1 session(s)"
+    }
+  ],
+  "rounding_note": "По просьбе пользователя большие числовые показатели в записке округляются в меньшую сторону до сотен (например, 7104→7100, 17760→17700, 1184→1100, 3552→3500, 328.1 мс→300 мс); точные значения сохранены в этом JSON. Малые счётчики (17 отказов, 0 инцидентов), проценты доступности и длительности в часах/минутах до сотен не округляются."
+}

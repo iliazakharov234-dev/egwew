@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f1f1f"/></marker>
+<marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2e2e2e"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="46" font-size="32.4" text-anchor="middle" font-weight="bold" fill="#000000">Эскиз экрана: вход в систему</text>
+<rect x="40" y="60" width="1520" height="900" fill="#ffffff" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<rect x="40" y="60" width="1520" height="46" fill="#e6e6e6" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<rect x="40" y="90" width="1520" height="16" fill="#e6e6e6" stroke="#e6e6e6" stroke-width="0" stroke-linejoin="miter"/>
+<rect x="64" y="74" width="14" height="14" fill="#c8c8c8"/><rect x="90" y="74" width="14" height="14" fill="#8c8c8c"/><rect x="116" y="74" width="14" height="14" fill="#404040"/>
+<rect x="160" y="69" width="700" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="176" y="89" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">http://127.0.0.1:8080/login</text>
+<rect x="40" y="106" width="1520" height="854" fill="#f1f1f1" stroke="#f1f1f1" stroke-width="0" stroke-linejoin="miter"/>
+<rect x="540" y="200" width="520" height="520" fill="#ffffff" stroke="#cbcbcb" stroke-width="2" stroke-linejoin="miter"/>
+<text x="800" y="262" font-size="28.1" text-anchor="middle" font-weight="bold" fill="#000000">Вход в систему мониторинга</text>
+<text x="800" y="296" font-size="17.3" text-anchor="middle" font-weight="normal" fill="#646464">Система мониторинга сетевой доступности</text>
+<text x="590" y="356" font-size="17.3" text-anchor="start" font-weight="bold" fill="#000000">Логин</text>
+<rect x="590" y="370" width="420" height="48" fill="#ffffff" stroke="#949494" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="606" y="401" font-size="18.4" text-anchor="start" font-weight="normal" fill="#1f1f1f">admin</text>
+<text x="590" y="458" font-size="17.3" text-anchor="start" font-weight="bold" fill="#000000">Пароль</text>
+<rect x="590" y="472" width="420" height="48" fill="#ffffff" stroke="#949494" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="606" y="503" font-size="18.4" text-anchor="start" font-weight="normal" fill="#1f1f1f">••••••••••</text>
+<rect x="590" y="550" width="420" height="48" fill="#1f1f1f" stroke="#1f1f1f" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="800" y="581" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#ffffff">Войти</text>
+<rect x="590" y="626" width="420" height="54" fill="#eaeaea" stroke="#2b2b2b" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="604" y="648" font-size="15.1" text-anchor="start" font-weight="normal" fill="#2b2b2b">Ошибка (пример): Неверный логин или пароль</text>
+<text x="604" y="668" font-size="15.1" text-anchor="start" font-weight="normal" fill="#2b2b2b">или: Слишком много попыток входа. Повторите позже.</text>
+<rect x="80" y="760" width="1440" height="110" fill="#f7f7f7" stroke="#555555" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5 4"/>
+<text x="94" y="776" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">Правила экрана: пароль вводится в поле типа password и не показывается; при отправке GET /login выдаётся пре-аутентификационный CSRF-токен (meta + cookie monitor_csrf);</text>
+<text x="94" y="795" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">POST /api/auth/login уходит с заголовком X-CSRF-Token; при успехе устанавливаются cookie monitor_session (HttpOnly; SameSite=Strict) и monitor_csrf, выполняется переход на /summary;</text>
+<text x="94" y="814" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">сообщение об ошибке одинаково для несуществующего логина и неверного пароля; после server.login_max_attempts неудач — ответ 429 с Retry-After и текст «Слишком много попыток входа».</text>
+</svg>

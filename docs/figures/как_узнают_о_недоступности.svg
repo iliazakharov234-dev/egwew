@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f1f1f"/></marker>
+<marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2e2e2e"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="46" font-size="32.4" text-anchor="middle" font-weight="bold" fill="#000000">Как узнают о недоступности без системы мониторинга</text>
+<rect x="70" y="120" width="600" height="125" fill="#ffffff" stroke="#808080" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="370.0" y="167.05" font-size="24.8" text-anchor="middle" font-weight="bold" fill="#000000">Жалобы пользователей</text>
+<text x="370.0" y="193.35000000000002" font-size="18.4" text-anchor="middle" font-weight="normal" fill="#000000">«Сайт не работает», задержка</text>
+<text x="370.0" y="214.35000000000002" font-size="18.4" text-anchor="middle" font-weight="normal" fill="#000000">нет деталей и истории</text>
+<rect x="70" y="270" width="600" height="125" fill="#f4f4f4" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="370.0" y="317.05" font-size="24.8" text-anchor="middle" font-weight="bold" fill="#000000">Ручная проверка</text>
+<text x="370.0" y="343.35" font-size="18.4" text-anchor="middle" font-weight="normal" fill="#000000">браузер или ping в момент проверки</text>
+<text x="370.0" y="364.35" font-size="18.4" text-anchor="middle" font-weight="normal" fill="#000000">нерегулярно, без показателей</text>
+<rect x="70" y="420" width="600" height="125" fill="#f7f7f7" stroke="#555555" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="370.0" y="467.05" font-size="24.8" text-anchor="middle" font-weight="bold" fill="#000000">Журналы сервера и ОС</text>
+<text x="370.0" y="493.35" font-size="18.4" text-anchor="middle" font-weight="normal" fill="#000000">видны только дошедшие запросы</text>
+<text x="370.0" y="514.35" font-size="18.4" text-anchor="middle" font-weight="normal" fill="#000000">сбой DNS, сети или TLS не виден</text>
+<rect x="70" y="570" width="600" height="125" fill="#e6e6e6" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="370.0" y="617.05" font-size="24.8" text-anchor="middle" font-weight="bold" fill="#000000">Случайное обнаружение</text>
+<text x="370.0" y="643.3499999999999" font-size="18.4" text-anchor="middle" font-weight="normal" fill="#000000">внешние системы или случайность</text>
+<text x="370.0" y="664.3499999999999" font-size="18.4" text-anchor="middle" font-weight="normal" fill="#000000">нет сопоставимой истории</text>
+<line x1="675" y1="182" x2="965" y2="182" stroke="#000000" stroke-width="3.0" marker-end="url(#arrow)"/>
+<rect x="762.9" y="155.0" width="114.3" height="22" fill="#ffffff" opacity="0.92"/>
+<text x="820.0" y="167.0" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">с задержкой</text>
+<line x1="675" y1="332" x2="965" y2="332" stroke="#000000" stroke-width="3.0" marker-end="url(#arrow)"/>
+<rect x="758.2" y="305.0" width="123.6" height="22" fill="#ffffff" opacity="0.92"/>
+<text x="820.0" y="317.0" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">эпизодически</text>
+<line x1="675" y1="482" x2="965" y2="482" stroke="#000000" stroke-width="3.0" marker-end="url(#arrow)"/>
+<rect x="776.8" y="455.0" width="86.4" height="22" fill="#ffffff" opacity="0.92"/>
+<text x="820.0" y="467.0" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">частично</text>
+<line x1="675" y1="632" x2="965" y2="632" stroke="#000000" stroke-width="3.0" marker-end="url(#arrow)"/>
+<rect x="776.8" y="605.0" width="86.4" height="22" fill="#ffffff" opacity="0.92"/>
+<text x="820.0" y="617.0" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">случайно</text>
+<rect x="985" y="120" width="540" height="575" fill="#e6e6e6" stroke="#000000" stroke-width="3.0" stroke-linejoin="miter"/>
+<text x="1255" y="166" font-size="27.0" text-anchor="middle" font-weight="bold" fill="#000000">Владелец и администратор</text>
+<text x="1255" y="232" font-size="20.5" text-anchor="middle" font-weight="normal" fill="#000000">Узнают о недоступности с задержкой</text>
+<text x="1255" y="294" font-size="20.5" text-anchor="middle" font-weight="normal" fill="#000000">Нет объективной доступности за период</text>
+<text x="1255" y="356" font-size="20.5" text-anchor="middle" font-weight="normal" fill="#000000">Неясно, где сбой: DNS, сеть, порт, TLS или HTTP</text>
+<text x="1255" y="418" font-size="20.5" text-anchor="middle" font-weight="normal" fill="#000000">Кратковременный сбой неотличим от аварии</text>
+<text x="1255" y="480" font-size="20.5" text-anchor="middle" font-weight="normal" fill="#000000">Неизвестны время обнаружения и длительность</text>
+<rect x="70" y="760" width="1455" height="105" fill="#f7f7f7" stroke="#555555" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5 4"/>
+<text x="84" y="776" font-size="20.5" text-anchor="start" font-weight="normal" fill="#000000">Без автоматического мониторинга нет регулярных измерений, измеримой истории и показателей доступности:</text>
+<text x="84" y="800" font-size="20.5" text-anchor="start" font-weight="normal" fill="#000000">отказ обнаруживается по косвенным признакам, а его причина и длительность остаются неизвестными.</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f1f1f"/></marker>
+<marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2e2e2e"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="46" font-size="32.4" text-anchor="middle" font-weight="bold" fill="#000000">Архитектура: развёртывание</text>
+<rect x="40" y="70" width="1520" height="880" fill="#fafafa" stroke="#646464" stroke-width="2.5" stroke-linejoin="miter" stroke-dasharray="10 6"/>
+<text x="60" y="104" font-size="20.5" text-anchor="start" font-weight="bold" fill="#333333">Компьютер пользователя · Windows 11 Pro (без прав администратора) · Python 3.13 (совместимо с 3.10+)</text>
+<rect x="80" y="140" width="360" height="140" fill="#e6e6e6" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="260.0" y="186.35" font-size="22.7" text-anchor="middle" font-weight="bold" fill="#000000">Браузер (Edge)</text>
+<text x="260.0" y="210.65" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">http://127.0.0.1:8080</text>
+<text x="260.0" y="229.65" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">HTML, CSS, JS без сборки;</text>
+<text x="260.0" y="248.65" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">графики — SVG</text>
+<rect x="490" y="130" width="620" height="480" fill="#eeeeee" stroke="#3b3b3b" stroke-width="2.5" stroke-linejoin="miter"/>
+<text x="800" y="162" font-size="21.6" text-anchor="middle" font-weight="bold" fill="#1f1f1f">Процесс «python -m monitor run»</text>
+<rect x="520" y="185" width="560" height="110" fill="#f4f4f4" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="800.0" y="227.65" font-size="20.5" text-anchor="middle" font-weight="bold" fill="#000000">MonitorService (ядро)</text>
+<text x="800.0" y="249.15" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">диспетчер · пул рабочих потоков (10)</text>
+<text x="800.0" y="266.15" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">поток-писатель БД · поток уведомлений</text>
+<rect x="520" y="320" width="250" height="100" fill="#e6e6e6" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="645.0" y="357.65" font-size="20.5" text-anchor="middle" font-weight="bold" fill="#000000">WebServer</text>
+<text x="645.0" y="379.15" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">ThreadingHTTPServer</text>
+<text x="645.0" y="396.15" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">127.0.0.1:8080</text>
+<rect x="795" y="320" width="285" height="100" fill="#e6e6e6" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="937.5" y="357.65" font-size="20.5" text-anchor="middle" font-weight="bold" fill="#000000">REST API + страницы</text>
+<text x="937.5" y="379.15" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">cookie HttpOnly</text>
+<text x="937.5" y="396.15" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">CSRF · роли · CSP</text>
+<line x1="520" y1="365" x2="520" y2="210" stroke="#3b3b3b" stroke-width="2" marker-end="url(#arrowB)"/>
+<line x1="520" y1="300" x2="520" y2="362" stroke="#000000" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="531.6" y="308.0" width="116.8" height="20" fill="#ffffff" opacity="0.92"/>
+<text x="590.0" y="318.0" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">вызовы фасада</text>
+<rect x="520" y="455" width="560" height="120" fill="#e0e0e0" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="800.0" y="495.65" font-size="20.5" text-anchor="middle" font-weight="bold" fill="#000000">Файлы данных (каталог data\)</text>
+<text x="800.0" y="516.9499999999999" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">SQLite WAL: data\monitor.db, monitor.db-wal, monitor.db-shm</text>
+<text x="800.0" y="532.9499999999999" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">Журнал: data\logs\monitor.log (ротация 1 МБ × 5, UTF-8)</text>
+<text x="800.0" y="548.9499999999999" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">Схема: docs\db_schema.sql; настройки: config\config.json</text>
+<line x1="800" y1="555" x2="800" y2="620" stroke="#1f1f1f" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="80" y="620" width="380" height="270" fill="#ebebeb" stroke="#000000" stroke-width="2.5" stroke-linejoin="miter"/>
+<text x="270" y="652" font-size="20.5" text-anchor="middle" font-weight="bold" fill="#000000">Процесс «demo\target_app.py»</text>
+<rect x="100" y="672" width="340" height="90" fill="#f0f0f0" stroke="#222222" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="270.0" y="705.3" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#000000">Целевой сервер</text>
+<text x="270.0" y="725.8" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">127.0.0.1:8081 — цель мониторинга</text>
+<text x="270.0" y="741.8" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">режимы: normal/delay/error/down/alt.</text>
+<rect x="100" y="780" width="340" height="90" fill="#f0f0f0" stroke="#222222" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="270.0" y="813.3" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#000000">Контрольный сервер</text>
+<text x="270.0" y="833.8" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">127.0.0.1:8082 — управление</text>
+<text x="270.0" y="849.8" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">PUT /control/mode, POST /control/stop</text>
+<rect x="490" y="650" width="270" height="120" fill="#f7f7f7" stroke="#555555" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="625.0" y="688.8" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#000000">CLI (PowerShell)</text>
+<text x="625.0" y="709.5" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">python -m monitor init</text>
+<text x="625.0" y="726.5" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">python -m monitor once</text>
+<text x="625.0" y="743.5" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">python -m monitor demo</text>
+<line x1="640" y1="648" x2="640" y2="612" stroke="#000000" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="650.2" y="605.0" width="123.6" height="22" fill="#ffffff" opacity="0.92"/>
+<text x="712.0" y="617.0" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">stdin/stdout</text>
+<line x1="780" y1="690" x2="900" y2="690" stroke="#000000" stroke-width="2.8" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="900" y="650" width="200" height="120" fill="#f7f7f7" stroke="#555555" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="1000.0" y="688.8" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#000000">Пользователь</text>
+<text x="1000.0" y="709.5" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">запуск команд,</text>
+<text x="1000.0" y="726.5" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">ввод пароля</text>
+<text x="1000.0" y="743.5" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">getpass (без эха)</text>
+<text x="1190" y="132" font-size="20.5" text-anchor="middle" font-weight="bold" fill="#474747">Внешние системы</text>
+<rect x="1160" y="160" width="370" height="100" fill="#f7f7f7" stroke="#555555" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="1345.0" y="197.65" font-size="20.5" text-anchor="middle" font-weight="bold" fill="#000000">Проверяемые цели</text>
+<text x="1345.0" y="219.15" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">DNS-серверы, ICMP-узлы,</text>
+<text x="1345.0" y="236.15" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">TCP-порты, HTTP(S)-серверы</text>
+<rect x="1160" y="290" width="370" height="90" fill="#f7f7f7" stroke="#555555" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="1345.0" y="322.65" font-size="20.5" text-anchor="middle" font-weight="bold" fill="#000000">SMTP-сервер</text>
+<text x="1345.0" y="344.15" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">уведомления об инцидентах</text>
+<text x="1345.0" y="361.15" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">(если включён в настройках)</text>
+<rect x="1160" y="410" width="370" height="90" fill="#f7f7f7" stroke="#555555" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="1345.0" y="442.65" font-size="20.5" text-anchor="middle" font-weight="bold" fill="#000000">Webhook-приёмник</text>
+<text x="1345.0" y="464.15" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">POST JSON, повтор до 3 раз</text>
+<text x="1345.0" y="481.15" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">(если включён в настройках)</text>
+<line x1="442" y1="210" x2="516" y2="210" stroke="#000000" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="429.6" y="186.0" width="98.8" height="21" fill="#ffffff" opacity="0.92"/>
+<text x="479.0" y="197.0" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">HTTP :8080</text>
+<polyline points="1080,240 1120,240 1120,200 1160,200" fill="none" stroke="#000000" stroke-width="2.8" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="1110,430 1136,430 1136,335 1160,335" fill="none" stroke="#000000" stroke-width="2.8" stroke-dasharray="7 5" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="1110,470 1138,470 1138,455 1160,455" fill="none" stroke="#000000" stroke-width="2.8" stroke-dasharray="7 5" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<line x1="786" y1="295" x2="786" y2="452" stroke="#000000" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="801.5" y="424.5" width="149.0" height="20" fill="#ffffff" opacity="0.92"/>
+<text x="876.0" y="434.5" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">SQL (параметры ?)</text>
+<line x1="500" y1="710" x2="462" y2="710" stroke="#000000" stroke-width="2.8" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="434.8" y="689.0" width="76.5" height="20" fill="#ffffff" opacity="0.92"/>
+<text x="473.0" y="699.0" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">loopback</text>
+<text x="800" y="930" font-size="17.3" text-anchor="middle" font-weight="normal" fill="#474747">Все входящие соединения — только на 127.0.0.1 (порты задаются в config\config.json); внешние запросы — только к целям, SMTP и webhook.</text>
+</svg>

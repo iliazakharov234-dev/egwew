@@ -1,0 +1,615 @@
+{
+  "measurement": "measure_resources",
+  "title": "Потребление памяти и загрузка процессора при 5 целях с интервалом 30 с",
+  "timestamp_utc": "2026-12-18T04:33:19Z",
+  "machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "windows_version": "10.0.26200",
+    "processor": "AMD Ryzen 5 3600 6-Core Processor",
+    "cpu_physical_cores": 6,
+    "cpu_logical_processors": 12,
+    "memory_total_gb": 15.93,
+    "python_version": "3.13.15"
+  },
+  "parameters": {
+    "targets": 5,
+    "interval_s": 30.0,
+    "timeout_s": 5.0,
+    "duration_s": 75.0,
+    "sample_interval_s": 1.0,
+    "samples_count": 76,
+    "memory_limit_mb": 150.0,
+    "cpu_limit_pct_one_core": 5.0,
+    "process": "отдельный процесс python -m monitor run (MonitorService + WebServer)",
+    "target_checks": [
+      "tcp",
+      "http"
+    ],
+    "expected_runs_note": "При интервале 30 с за 75 с выполняются 2–3 волны прогонов на цель (первая — сразу при старте, далее через 30 и 60 с); это достаточно для оценки памяти и средней загрузки CPU.",
+    "measurement_definition": "Память — WorkingSetSize/PagefileUsage процесса через GetProcessMemoryInfo; CPU — разность GetProcessTimes (user+kernel) за окно / длительность окна × 100 % одного ядра. Окно начинается после готовности веб-сервера (GET /login → 200).",
+    "database": "временный каталог %TEMP%/monitor_measure_resources_*",
+    "ports": "эфемерный свободный порт веб-сервера; DemoStand на портах 0",
+    "window_start_utc": "2026-12-18T04:31:54Z",
+    "window_end_utc": "2026-12-18T04:33:09Z",
+    "child_exit_code": 0
+  },
+  "raw": {
+    "samples": [
+      {
+        "t_s": 0.0,
+        "working_set_mb": 30.664,
+        "private_mb": 20.258,
+        "cpu_total_s": 0.14062,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 1.0,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.14062,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 2.001,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.14062,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 3.001,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.15625,
+        "cpu_pct_window": 1.562
+      },
+      {
+        "t_s": 4.001,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.15625,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 5.002,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.1875,
+        "cpu_pct_window": 3.123
+      },
+      {
+        "t_s": 6.002,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.1875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 7.003,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.1875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 8.003,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.1875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 9.003,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.1875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 10.004,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.1875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 11.004,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.1875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 12.005,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.1875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 13.005,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.1875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 14.006,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.20312,
+        "cpu_pct_window": 1.562
+      },
+      {
+        "t_s": 15.006,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.20312,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 16.007,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.20312,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 17.007,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.20312,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 18.007,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.20312,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 19.008,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.20312,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 20.008,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.20312,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 21.009,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.20312,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 22.009,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.20312,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 23.01,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.20312,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 24.01,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.21875,
+        "cpu_pct_window": 1.562
+      },
+      {
+        "t_s": 25.01,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.21875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 26.01,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.21875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 27.011,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.21875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 28.011,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.21875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 29.012,
+        "working_set_mb": 30.723,
+        "private_mb": 20.344,
+        "cpu_total_s": 0.21875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 30.012,
+        "working_set_mb": 30.797,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.21875,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 31.012,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 3.124
+      },
+      {
+        "t_s": 32.013,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 33.013,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 34.013,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 35.014,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 36.014,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 37.015,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 38.015,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 39.016,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 40.016,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 41.017,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 42.017,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 43.018,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 44.018,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 45.019,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.25,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 46.019,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.28125,
+        "cpu_pct_window": 3.124
+      },
+      {
+        "t_s": 47.019,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.28125,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 48.019,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.29688,
+        "cpu_pct_window": 1.562
+      },
+      {
+        "t_s": 49.02,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.29688,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 50.02,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.29688,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 51.02,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.29688,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 52.02,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.29688,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 53.021,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.29688,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 54.021,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.29688,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 55.021,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.3125,
+        "cpu_pct_window": 1.562
+      },
+      {
+        "t_s": 56.021,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.3125,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 57.022,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.3125,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 58.023,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.32812,
+        "cpu_pct_window": 1.562
+      },
+      {
+        "t_s": 59.023,
+        "working_set_mb": 30.801,
+        "private_mb": 20.41,
+        "cpu_total_s": 0.32812,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 60.023,
+        "working_set_mb": 30.789,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.32812,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 61.024,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.34375,
+        "cpu_pct_window": 1.562
+      },
+      {
+        "t_s": 62.024,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.34375,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 63.025,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.34375,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 64.025,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.34375,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 65.025,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.34375,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 66.026,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.34375,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 67.026,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.34375,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 68.026,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.34375,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 69.027,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.34375,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 70.027,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.35938,
+        "cpu_pct_window": 1.562
+      },
+      {
+        "t_s": 71.028,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.35938,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 72.028,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.35938,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 73.028,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.35938,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 74.029,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.35938,
+        "cpu_pct_window": 0.0
+      },
+      {
+        "t_s": 75.001,
+        "working_set_mb": 30.797,
+        "private_mb": 20.387,
+        "cpu_total_s": 0.35938,
+        "cpu_pct_window": 0.0
+      }
+    ],
+    "window_s": 75.001,
+    "total_cpu_s": 0.2188,
+    "cpu_avg_pct_one_core": 0.2917,
+    "max_1s_window_pct": 3.124,
+    "memory_max_mb": 30.801,
+    "memory_avg_mb": 30.768,
+    "memory_private_max_mb": 20.41,
+    "peak_working_set_mb": 30.801,
+    "runs_total": 15,
+    "successful_runs": 15,
+    "non_success_probe_statuses": [],
+    "integrity_check": "ok",
+    "child_stderr_tail": ""
+  },
+  "metrics": {
+    "memory_max_mb": {
+      "name": "Максимальный рабочий набор процесса (Working Set) за окно измерения",
+      "value": 30.8,
+      "unit": "МБ",
+      "avg_mb": 30.77,
+      "peak_working_set_mb": 30.8,
+      "private_max_mb": 20.41,
+      "requirement": "NFR-08",
+      "threshold": "<= 150 МБ",
+      "status": "соответствует"
+    },
+    "cpu_avg_pct_one_core": {
+      "name": "Средняя загрузка одного ядра процессора процессом системы",
+      "value": 0.292,
+      "unit": "% одного ядра",
+      "max_1s_window_pct": 3.124,
+      "requirement": "NFR-09",
+      "threshold": "<= 5.0 % одного ядра",
+      "status": "соответствует"
+    }
+  },
+  "requirements": [
+    "NFR-08",
+    "NFR-09"
+  ],
+  "status": "соответствует",
+  "limitations": [
+    "Память измерена при 5 целях согласно таблице раздела 6 ТЗ; требование NFR-08 сформулировано для 50 целей, поэтому результат для 50 целей отдельно не измерялся."
+  ]
+}

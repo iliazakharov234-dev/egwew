@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f1f1f"/></marker>
+<marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2e2e2e"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="46" font-size="32.4" text-anchor="middle" font-weight="bold" fill="#000000">Где в сетевом стеке работают виды проверок</text>
+<rect x="70" y="120" width="880" height="180" fill="#f4f4f4" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<text x="100" y="164" font-size="24.8" text-anchor="start" font-weight="bold" fill="#111111">Прикладной уровень</text>
+<text x="100" y="202" font-size="19.4" text-anchor="start" font-weight="bold" fill="#333333">HTTP, HTTPS (TLS), DNS</text>
+<text x="100" y="240" font-size="17.3" text-anchor="start" font-weight="normal" fill="#1f1f1f">HTTP(S): код ответа, время, содержимое, сертификат; DNS: имя → IP</text>
+<rect x="70" y="315" width="880" height="180" fill="#eaeaea" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<text x="100" y="359" font-size="24.8" text-anchor="start" font-weight="bold" fill="#111111">Транспортный уровень</text>
+<text x="100" y="397" font-size="19.4" text-anchor="start" font-weight="bold" fill="#333333">TCP, UDP</text>
+<text x="100" y="435" font-size="17.3" text-anchor="start" font-weight="normal" fill="#1f1f1f">TCP: установка соединения с портом, время установления</text>
+<rect x="70" y="510" width="880" height="180" fill="#f0f0f0" stroke="#222222" stroke-width="2.2" stroke-linejoin="miter"/>
+<text x="100" y="554" font-size="24.8" text-anchor="start" font-weight="bold" fill="#111111">Межсетевой уровень</text>
+<text x="100" y="592" font-size="19.4" text-anchor="start" font-weight="bold" fill="#333333">IP, ICMP</text>
+<text x="100" y="630" font-size="17.3" text-anchor="start" font-weight="normal" fill="#1f1f1f">ICMP: эхо-запрос и эхо-ответ, время оборота, потери</text>
+<rect x="70" y="700" width="880" height="140" fill="#f7f7f7" stroke="#555555" stroke-width="2.2" stroke-linejoin="miter"/>
+<text x="100" y="744" font-size="24.8" text-anchor="start" font-weight="bold" fill="#111111">Канальный уровень</text>
+<text x="100" y="782" font-size="19.4" text-anchor="start" font-weight="bold" fill="#333333">Ethernet, Wi-Fi</text>
+<text x="100" y="820" font-size="17.3" text-anchor="start" font-weight="normal" fill="#1f1f1f">отдельной проверки нет; доступность проверяется выше</text>
+<rect x="1070" y="145" width="450" height="82" fill="#f4f4f4" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<text x="1295" y="180" font-size="22.7" text-anchor="middle" font-weight="bold" fill="#111111">DNS-проверка</text>
+<text x="1295" y="209" font-size="17.3" text-anchor="middle" font-weight="normal" fill="#333333">разрешение имени</text>
+<rect x="1070" y="240" width="450" height="82" fill="#e0e0e0" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<text x="1295" y="275" font-size="22.7" text-anchor="middle" font-weight="bold" fill="#111111">HTTP(S)-проверка</text>
+<text x="1295" y="304" font-size="17.3" text-anchor="middle" font-weight="normal" fill="#333333">GET-запрос к адресу</text>
+<rect x="1070" y="360" width="450" height="82" fill="#eaeaea" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<text x="1295" y="395" font-size="22.7" text-anchor="middle" font-weight="bold" fill="#111111">TCP-проверка</text>
+<text x="1295" y="424" font-size="17.3" text-anchor="middle" font-weight="normal" fill="#333333">соединение с портом</text>
+<rect x="1070" y="555" width="450" height="82" fill="#f0f0f0" stroke="#222222" stroke-width="2.2" stroke-linejoin="miter"/>
+<text x="1295" y="590" font-size="22.7" text-anchor="middle" font-weight="bold" fill="#111111">ICMP-проверка</text>
+<text x="1295" y="619" font-size="17.3" text-anchor="middle" font-weight="normal" fill="#333333">эхо-запрос к узлу</text>
+<rect x="1070" y="735" width="450" height="82" fill="#f7f7f7" stroke="#555555" stroke-width="2.2" stroke-linejoin="miter"/>
+<text x="1295" y="770" font-size="22.7" text-anchor="middle" font-weight="bold" fill="#111111">Без проверки</text>
+<text x="1295" y="799" font-size="17.3" text-anchor="middle" font-weight="normal" fill="#333333">канальный уровень</text>
+<line x1="1060" y1="186" x2="960" y2="210" stroke="#000000" stroke-width="3.0" marker-end="url(#arrowB)"/>
+<line x1="1060" y1="281" x2="960" y2="300" stroke="#000000" stroke-width="3.0" marker-end="url(#arrowB)"/>
+<line x1="1060" y1="401" x2="960" y2="405" stroke="#000000" stroke-width="3.0" marker-end="url(#arrowB)"/>
+<line x1="1060" y1="596" x2="960" y2="600" stroke="#000000" stroke-width="3.0" marker-end="url(#arrowB)"/>
+<line x1="1060" y1="776" x2="960" y2="760" stroke="#000000" stroke-width="3.0" marker-end="url(#arrowB)"/>
+<rect x="70" y="860" width="1450" height="85" fill="#f7f7f7" stroke="#555555" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5 4"/>
+<text x="84" y="876" font-size="19.4" text-anchor="start" font-weight="normal" fill="#000000">Проверки идут от нижнего уровня к верхнему: DNS → ICMP → TCP → HTTP(S);</text>
+<text x="84" y="899" font-size="19.4" text-anchor="start" font-weight="normal" fill="#000000">успешный прогон требует успеха всех включённых проверок, а причина отказа локализуется по первой неуспешной.</text>
+</svg>

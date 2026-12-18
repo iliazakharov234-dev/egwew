@@ -1,0 +1,11 @@
+data/
+logs/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+build/
+config/config.json
+dist/config/
+dist/data/
+~$*

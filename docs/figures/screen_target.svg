@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f1f1f"/></marker>
+<marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2e2e2e"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="46" font-size="32.4" text-anchor="middle" font-weight="bold" fill="#000000">Эскиз экрана: страница цели с графиком и показателями</text>
+<rect x="40" y="60" width="1520" height="900" fill="#ffffff" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<rect x="40" y="60" width="1520" height="46" fill="#e6e6e6" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<rect x="40" y="90" width="1520" height="16" fill="#e6e6e6" stroke="#e6e6e6" stroke-width="0" stroke-linejoin="miter"/>
+<rect x="64" y="74" width="14" height="14" fill="#c8c8c8"/><rect x="90" y="74" width="14" height="14" fill="#8c8c8c"/><rect x="116" y="74" width="14" height="14" fill="#404040"/>
+<rect x="160" y="69" width="700" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="176" y="89" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">http://127.0.0.1:8080/targets/1</text>
+<rect x="40" y="106" width="1520" height="58" fill="#000000" stroke="#000000" stroke-width="0" stroke-linejoin="miter"/>
+<text x="70" y="142" font-size="22.7" text-anchor="start" font-weight="bold" fill="#ffffff">Мониторинг доступности</text>
+<rect x="391" y="118" width="106" height="34" fill="#484848" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="405" y="142" font-size="18.4" text-anchor="start" font-weight="bold" fill="#ffffff">Сводка</text>
+<text x="533" y="142" font-size="18.4" text-anchor="start" font-weight="normal" fill="#ffffff">Инциденты</text>
+<text x="700" y="142" font-size="18.4" text-anchor="start" font-weight="normal" fill="#ffffff">Пользователи</text>
+<text x="1450" y="142" font-size="17.3" text-anchor="end" font-weight="normal" fill="#e6e6e6">admin</text>
+<rect x="1466" y="120" width="70" height="30" fill="#ffffff" stroke="#000000" stroke-width="1" stroke-linejoin="miter"/>
+<text x="1501" y="141" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">Выйти</text>
+<rect x="40" y="164" width="1520" height="796" fill="#f8f8f8" stroke="#f8f8f8" stroke-width="0" stroke-linejoin="miter"/>
+<text x="80" y="212" font-size="28.1" text-anchor="start" font-weight="bold" fill="#000000">Демо-стенд</text>
+<rect x="260" y="190" width="115" height="28" fill="#e6e6e6" stroke="#2e2e2e" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="317" y="209" font-size="15.1" text-anchor="middle" font-weight="bold" fill="#2e2e2e">Доступна</text>
+<text x="80" y="240" font-size="15.1" text-anchor="start" font-weight="normal" fill="#474747">http://127.0.0.1:8081/health · порт 8081 · проверки: TCP, HTTP · интервал 10 с · таймаут 5 с · N=3, M=2</text>
+<rect x="1095" y="190" width="105" height="34" fill="#ffffff" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter"/>
+<text x="1147.5" y="212" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">Изменить</text>
+<rect x="1210" y="190" width="105" height="34" fill="#ffffff" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter"/>
+<text x="1262.5" y="212" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">Отключить</text>
+<rect x="1325" y="190" width="105" height="34" fill="#ffffff" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter"/>
+<text x="1377.5" y="212" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">Удалить</text>
+<rect x="1440" y="190" width="120" height="34" fill="#ffffff" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter"/>
+<text x="1500.0" y="212" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">Экспорт CSV</text>
+<rect x="80" y="264" width="345" height="104" fill="#ffffff" stroke="#cbcbcb" stroke-width="1.5" stroke-linejoin="miter"/>
+<rect x="80" y="264" width="8" height="104" fill="#000000" stroke="#000000" stroke-width="0" stroke-linejoin="miter"/>
+<text x="104" y="294" font-size="16.2" text-anchor="start" font-weight="normal" fill="#646464">24 часа</text>
+<text x="104" y="330" font-size="28.1" text-anchor="start" font-weight="bold" fill="#000000">98,75 %</text>
+<text x="104" y="354" font-size="13.0" text-anchor="start" font-weight="normal" fill="#474747">S=237 / T=240 · норма 99 % — ниже</text>
+<rect x="445" y="264" width="345" height="104" fill="#ffffff" stroke="#cbcbcb" stroke-width="1.5" stroke-linejoin="miter"/>
+<rect x="445" y="264" width="8" height="104" fill="#000000" stroke="#000000" stroke-width="0" stroke-linejoin="miter"/>
+<text x="469" y="294" font-size="16.2" text-anchor="start" font-weight="normal" fill="#646464">7 суток</text>
+<text x="469" y="330" font-size="28.1" text-anchor="start" font-weight="bold" fill="#000000">99,12 %</text>
+<text x="469" y="354" font-size="13.0" text-anchor="start" font-weight="normal" fill="#474747">S=1665 / T=1680 · норма 99 %</text>
+<rect x="810" y="264" width="345" height="104" fill="#ffffff" stroke="#cbcbcb" stroke-width="1.5" stroke-linejoin="miter"/>
+<rect x="810" y="264" width="8" height="104" fill="#000000" stroke="#000000" stroke-width="0" stroke-linejoin="miter"/>
+<text x="834" y="294" font-size="16.2" text-anchor="start" font-weight="normal" fill="#646464">30 суток</text>
+<text x="834" y="330" font-size="28.1" text-anchor="start" font-weight="bold" fill="#000000">99,40 %</text>
+<text x="834" y="354" font-size="13.0" text-anchor="start" font-weight="normal" fill="#474747">S=7157 / T=7200 · норма 99 %</text>
+<rect x="1175" y="264" width="345" height="104" fill="#ffffff" stroke="#cbcbcb" stroke-width="1.5" stroke-linejoin="miter"/>
+<rect x="1175" y="264" width="8" height="104" fill="#000000" stroke="#000000" stroke-width="0" stroke-linejoin="miter"/>
+<text x="1199" y="294" font-size="16.2" text-anchor="start" font-weight="normal" fill="#646464">Время ответа</text>
+<text x="1199" y="330" font-size="28.1" text-anchor="start" font-weight="bold" fill="#000000">p95 = 65,2 мс</text>
+<text x="1199" y="354" font-size="13.0" text-anchor="start" font-weight="normal" fill="#474747">min 8,1 · avg 23,4 · max 210,0 · n = 270</text>
+<rect x="80" y="392" width="940" height="350" fill="#ffffff" stroke="#cbcbcb" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="104" y="424" font-size="18.4" text-anchor="start" font-weight="bold" fill="#000000">Время ответа за 30 суток, мс (GET /api/targets/1/chart)</text>
+<line x1="130" y1="450.0" x2="980" y2="450.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="120" y="455.0" font-size="13.0" text-anchor="end" font-weight="normal" fill="#646464">220</text>
+<line x1="130" y1="513.75" x2="980" y2="513.75" stroke="#e2e2e2" stroke-width="1"/>
+<text x="120" y="518.75" font-size="13.0" text-anchor="end" font-weight="normal" fill="#646464">165</text>
+<line x1="130" y1="577.5" x2="980" y2="577.5" stroke="#e2e2e2" stroke-width="1"/>
+<text x="120" y="582.5" font-size="13.0" text-anchor="end" font-weight="normal" fill="#646464">110</text>
+<line x1="130" y1="641.25" x2="980" y2="641.25" stroke="#e2e2e2" stroke-width="1"/>
+<text x="120" y="646.25" font-size="13.0" text-anchor="end" font-weight="normal" fill="#646464">55</text>
+<line x1="130" y1="705.0" x2="980" y2="705.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="120" y="710.0" font-size="13.0" text-anchor="end" font-weight="normal" fill="#646464">0</text>
+<polyline points="130,650 200,620 270,635 340,570 410,590 480,540 550,580 620,550 690,610 760,560 830,520 900,545 970,510" fill="none" stroke="#3b3b3b" stroke-width="3"/>
+<polyline points="130,628 200,598 270,613 340,548 410,568 480,518 550,558 620,528 690,588 760,538 830,498 900,523 970,488" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="130" y="731" font-size="13.0" text-anchor="middle" font-weight="normal" fill="#646464">17.11</text>
+<text x="555.0" y="731" font-size="13.0" text-anchor="middle" font-weight="normal" fill="#646464">01.12</text>
+<text x="980" y="731" font-size="13.0" text-anchor="middle" font-weight="normal" fill="#646464">17.12</text>
+<text x="700" y="424" font-size="15.1" text-anchor="start" font-weight="normal" fill="#474747">— avg_ms   - - p95_ms</text>
+<rect x="104" y="700" width="890" height="32" fill="#f7f7f7" stroke="#555555" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5 4"/>
+<text x="118" y="716" font-size="13.0" text-anchor="start" font-weight="normal" fill="#000000">Нет данных: если в корзине нет успешных прогонов — точка не рисуется, показывается подпись «Нет данных».</text>
+<rect x="1060" y="392" width="460" height="356" fill="#ffffff" stroke="#000000" stroke-width="1.8" stroke-linejoin="miter"/>
+<text x="1084" y="424" font-size="18.4" text-anchor="start" font-weight="bold" fill="#000000">История инцидентов</text>
+<rect x="1080" y="448" width="420" height="76" fill="#f8f8f8" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="1096" y="474" font-size="15.1" text-anchor="start" font-weight="bold" fill="#000000">№ 4 · 17.12 13:02 — 13:05</text>
+<text x="1096" y="496" font-size="14.0" text-anchor="start" font-weight="normal" fill="#333333">3 мин 10 с · http: http_error</text>
+<text x="1096" y="514" font-size="13.0" text-anchor="start" font-weight="normal" fill="#555555">состояние: закрыт</text>
+<rect x="1080" y="534" width="420" height="76" fill="#f8f8f8" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="1096" y="560" font-size="15.1" text-anchor="start" font-weight="bold" fill="#000000">№ 3 · 16.12 22:00 — 22:30</text>
+<text x="1096" y="582" font-size="14.0" text-anchor="start" font-weight="normal" fill="#333333">30 мин 0 с · icmp: timeout</text>
+<text x="1096" y="600" font-size="13.0" text-anchor="start" font-weight="normal" fill="#555555">состояние: закрыт</text>
+<rect x="1080" y="620" width="420" height="76" fill="#f8f8f8" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="1096" y="646" font-size="15.1" text-anchor="start" font-weight="bold" fill="#000000">№ 2 · 15.12 09:14 — 09:16</text>
+<text x="1096" y="668" font-size="14.0" text-anchor="start" font-weight="normal" fill="#333333">2 мин 4 с · tcp: refused</text>
+<text x="1096" y="686" font-size="13.0" text-anchor="start" font-weight="normal" fill="#555555">состояние: закрыт</text>
+<text x="1084" y="720" font-size="12.4" text-anchor="start" font-weight="normal" fill="#444444">Ещё: последние прогоны (GET /api/targets/1/history, limit=100)</text>
+<text x="1084" y="738" font-size="12.4" text-anchor="start" font-weight="normal" fill="#444444">и ссылка «Скачать CSV» → GET /api/targets/1/history.csv.</text>
+<rect x="80" y="770" width="1440" height="160" fill="#f7f7f7" stroke="#555555" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5 4"/>
+<text x="94" y="786" font-size="14.0" text-anchor="start" font-weight="normal" fill="#000000">Данные экрана: GET /api/targets/1 (состояние), /availability (три периода: from = to − 24 ч / 7 сут / 30 сут), /chart (from = to − 30 сут, points = 240), /incidents?target_id=1, /history.</text>
+<text x="94" y="804" font-size="14.0" text-anchor="start" font-weight="normal" fill="#000000">Обновление без перезагрузки каждые 5 с (пауза при скрытой вкладке); при 401 — переход на /login; при 404 (цель удалена) — страница «Цель не найдена».</text>
+<text x="94" y="822" font-size="14.0" text-anchor="start" font-weight="normal" fill="#000000">Состояния: загрузка (скелет графика и карточек), нет данных (UNKNOWN и availability_pct=null → «Нет данных» вместо процентов), пустой список инцидентов («Инцидентов не было»),</text>
+<text x="94" y="840" font-size="14.0" text-anchor="start" font-weight="normal" fill="#000000">ошибка API (текст под заголовком), нет связи с сервером (баннер «Нет связи с сервером. Повторная попытка…»). Наблюдателю кнопки «Изменить/Отключить/Удалить» не показываются; «Экспорт CSV» доступен.</text>
+</svg>

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f1f1f"/></marker>
+<marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2e2e2e"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="46" font-size="32.4" text-anchor="middle" font-weight="bold" fill="#000000">Логическая модель данных (SQLite, WAL)</text>
+<rect x="60" y="80" width="330" height="191" fill="#f4f4f4" stroke="#000000" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="60" y="80" width="330" height="32" rx="0" fill="#000000"/>
+<rect x="60" y="100" width="330" height="12" fill="#000000"/>
+<text x="225.0" y="102" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#ffffff">targets</text>
+<text x="70" y="129" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">PK id INTEGER</text>
+<text x="70" y="150" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">name, address, port</text>
+<text x="70" y="171" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">checks_json / checks TEXT(JSON)</text>
+<text x="70" y="192" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">interval_s, timeout_s</text>
+<text x="70" y="213" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">failure_threshold N, recovery_threshold M</text>
+<text x="70" y="234" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">expected_substring, forbidden_substring</text>
+<text x="70" y="255" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">enabled, created_at, updated_at</text>
+<rect x="60" y="340" width="330" height="191" fill="#f4f4f4" stroke="#000000" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="60" y="340" width="330" height="32" rx="0" fill="#000000"/>
+<rect x="60" y="360" width="330" height="12" fill="#000000"/>
+<text x="225.0" y="362" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#ffffff">target_state</text>
+<text x="70" y="389" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">PK/FK target_id → targets.id</text>
+<text x="70" y="410" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">state UNKNOWN|UP|DOWN</text>
+<text x="70" y="431" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">consecutive_successes, consecutive_failures</text>
+<text x="70" y="452" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">FK open_incident_id → incidents.id</text>
+<text x="70" y="473" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">last_run_at, last_run_success</text>
+<text x="70" y="494" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">last_response_ms, last_failure_*</text>
+<text x="70" y="515" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">updated_at</text>
+<rect x="440" y="80" width="380" height="191" fill="#eaeaea" stroke="#000000" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="440" y="80" width="380" height="32" rx="0" fill="#000000"/>
+<rect x="440" y="100" width="380" height="12" fill="#000000"/>
+<text x="630.0" y="102" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#ffffff">runs</text>
+<text x="450" y="129" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">PK id INTEGER</text>
+<text x="450" y="150" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">FK target_id → targets.id</text>
+<text x="450" y="171" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">started_at TEXT (UTC ISO 8601)</text>
+<text x="450" y="192" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">duration_ms REAL</text>
+<text x="450" y="213" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">success INTEGER 0|1, status success|failed</text>
+<text x="450" y="234" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">failure_kind, failure_status</text>
+<text x="450" y="255" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">индекс (target_id, started_at, id)</text>
+<rect x="440" y="330" width="380" height="191" fill="#eaeaea" stroke="#000000" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="440" y="330" width="380" height="32" rx="0" fill="#000000"/>
+<rect x="440" y="350" width="380" height="12" fill="#000000"/>
+<text x="630.0" y="352" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#ffffff">probe_results</text>
+<text x="450" y="379" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">PK id INTEGER</text>
+<text x="450" y="400" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">FK run_id → runs.id, FK target_id → targets.id</text>
+<text x="450" y="421" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">kind dns|icmp|tcp|http</text>
+<text x="450" y="442" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">checked_at, status (7 значений)</text>
+<text x="450" y="463" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">response_time_ms REAL, details TEXT</text>
+<text x="450" y="484" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">meta_json TEXT (JSON)</text>
+<text x="450" y="505" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">UNIQUE(run_id, kind)</text>
+<rect x="440" y="590" width="380" height="191" fill="#e0e0e0" stroke="#000000" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="440" y="590" width="380" height="32" rx="0" fill="#000000"/>
+<rect x="440" y="610" width="380" height="12" fill="#000000"/>
+<text x="630.0" y="612" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#ffffff">hourly_summaries</text>
+<text x="450" y="639" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">PK (target_id, kind, bucket_start)</text>
+<text x="450" y="660" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">kind run|dns|icmp|tcp|http</text>
+<text x="450" y="681" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">bucket_start (начало часа UTC)</text>
+<text x="450" y="702" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">total_count, failure_count</text>
+<text x="450" y="723" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">rtt_min_ms, rtt_avg_ms, rtt_max_ms, rtt_p95_ms</text>
+<text x="450" y="744" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">хранятся без ограничения срока</text>
+<text x="450" y="765" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">строятся Aggregator до очистки сырых данных</text>
+<rect x="870" y="80" width="330" height="191" fill="#dedede" stroke="#000000" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="870" y="80" width="330" height="32" rx="0" fill="#000000"/>
+<rect x="870" y="100" width="330" height="12" fill="#000000"/>
+<text x="1035.0" y="102" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#ffffff">incidents</text>
+<text x="880" y="129" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">PK id INTEGER</text>
+<text x="880" y="150" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">FK target_id → targets.id</text>
+<text x="880" y="171" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">opened_at, closed_at (NULL — открыт)</text>
+<text x="880" y="192" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">reason_kind, reason_status</text>
+<text x="880" y="213" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">reason_details</text>
+<text x="880" y="234" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">CHECK closed_at &gt;= opened_at</text>
+<text x="880" y="255" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">UNIQUE(target_id) WHERE closed_at IS NULL</text>
+<rect x="870" y="340" width="330" height="191" fill="#f0f0f0" stroke="#222222" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="870" y="340" width="330" height="32" rx="0" fill="#222222"/>
+<rect x="870" y="360" width="330" height="12" fill="#222222"/>
+<text x="1035.0" y="362" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#ffffff">events</text>
+<text x="880" y="389" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">PK id INTEGER</text>
+<text x="880" y="410" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">created_at, event_type</text>
+<text x="880" y="431" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">FK target_id, incident_id, user_id</text>
+<text x="880" y="452" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">message, details_json</text>
+<text x="880" y="473" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">incident_opened / incident_closed —</text>
+<text x="880" y="494" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">ровно один раз на инцидент</text>
+<text x="880" y="515" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">индексы по типу, времени, цели</text>
+<rect x="870" y="590" width="330" height="191" fill="#f0f0f0" stroke="#222222" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="870" y="590" width="330" height="32" rx="0" fill="#222222"/>
+<rect x="870" y="610" width="330" height="12" fill="#222222"/>
+<text x="1035.0" y="612" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#ffffff">monitor_intervals</text>
+<text x="880" y="639" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">PK id INTEGER</text>
+<text x="880" y="660" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">started_at, heartbeat_at</text>
+<text x="880" y="681" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">ended_at (NULL — работает сейчас)</text>
+<text x="880" y="702" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">stop_reason normal|signal|</text>
+<text x="880" y="723" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">auto_stop|error (NULL при сбое)</text>
+<text x="880" y="744" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">индекс (started_at, ended_at)</text>
+<text x="880" y="765" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">покрытие монитора → no_data_intervals</text>
+<rect x="1240" y="80" width="310" height="191" fill="#e6e6e6" stroke="#000000" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="1240" y="80" width="310" height="32" rx="0" fill="#000000"/>
+<rect x="1240" y="100" width="310" height="12" fill="#000000"/>
+<text x="1395.0" y="102" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#ffffff">users</text>
+<text x="1250" y="129" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">PK id INTEGER</text>
+<text x="1250" y="150" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">username UNIQUE COLLATE NOCASE</text>
+<text x="1250" y="171" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">role admin|viewer</text>
+<text x="1250" y="192" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">password_hash (hex, 64)</text>
+<text x="1250" y="213" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">password_salt (hex, &gt;= 32)</text>
+<text x="1250" y="234" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">pbkdf2_iterations &gt;= 200000</text>
+<text x="1250" y="255" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">created_at, updated_at</text>
+<rect x="1240" y="340" width="310" height="191" fill="#e6e6e6" stroke="#000000" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="1240" y="340" width="310" height="32" rx="0" fill="#000000"/>
+<rect x="1240" y="360" width="310" height="12" fill="#000000"/>
+<text x="1395.0" y="362" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#ffffff">sessions</text>
+<text x="1250" y="389" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">PK token_hash (SHA-256 hex)</text>
+<text x="1250" y="410" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">FK user_id → users.id</text>
+<text x="1250" y="431" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">csrf_token (64 hex)</text>
+<text x="1250" y="452" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">created_at, last_seen_at</text>
+<text x="1250" y="473" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">expires_at</text>
+<text x="1250" y="494" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f">индексы user_id, expires_at</text>
+<text x="1250" y="515" font-size="14.0" text-anchor="start" font-weight="normal" fill="#1f1f1f"></text>
+<rect x="1240" y="590" width="310" height="245" fill="#f7f7f7" stroke="#555555" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5 4"/>
+<text x="1254" y="606" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">Связи (ON DELETE):</text>
+<text x="1254" y="625" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">targets 1—1 target_state (CASCADE)</text>
+<text x="1254" y="644" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">targets 1—N runs (CASCADE)</text>
+<text x="1254" y="663" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">runs 1—N probe_results (CASCADE)</text>
+<text x="1254" y="682" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">targets 1—N incidents (CASCADE)</text>
+<text x="1254" y="701" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">incidents 1—N events (SET NULL)</text>
+<text x="1254" y="720" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">targets 1—N hourly_summaries (CASCADE)</text>
+<text x="1254" y="739" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">users 1—N sessions (CASCADE)</text>
+<text x="1254" y="758" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">events: target_id/user_id (SET NULL)</text>
+<text x="1254" y="777" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">Удаление цели убирает её данные</text>
+<text x="1254" y="796" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">(FR-06); сводки — по (target_id, kind, час).</text>
+<polyline points="390,160 440,160" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="415" y="150" font-size="13.0" text-anchor="middle" font-weight="normal" fill="#000000">1:N</text>
+<polyline points="390,380 440,400" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="415" y="375" font-size="13.0" text-anchor="middle" font-weight="normal" fill="#000000">1:N</text>
+<polyline points="630,290 630,330" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="660" y="315" font-size="13.0" text-anchor="middle" font-weight="normal" fill="#000000">1:N</text>
+<polyline points="630,520 630,590" fill="none" stroke="#6b6b6b" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="665" y="565" font-size="13.0" text-anchor="middle" font-weight="normal" fill="#000000">сводки (связь логическая)</text>
+<polyline points="390,430 410,430 410,620 440,620" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="820,160 870,160" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="845" y="150" font-size="13.0" text-anchor="middle" font-weight="normal" fill="#000000">1:N</text>
+<polyline points="225,290 225,310 225,340" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="1035,290 1035,340" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="1065" y="320" font-size="13.0" text-anchor="middle" font-weight="normal" fill="#000000">1:N</text>
+<polyline points="1035,520 1035,590" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="1395,290 1395,340" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="1425" y="320" font-size="13.0" text-anchor="middle" font-weight="normal" fill="#000000">1:N</text>
+<text x="800" y="965" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#474747">Все моменты времени — TEXT UTC ISO 8601 (YYYY-MM-DDTHH:MM:SSZ); физическая схема — docs\db_schema.sql; PRAGMA foreign_keys=ON на каждом соединении.</text>
+</svg>

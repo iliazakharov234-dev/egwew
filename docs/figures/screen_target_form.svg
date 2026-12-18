@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f1f1f"/></marker>
+<marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2e2e2e"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="46" font-size="32.4" text-anchor="middle" font-weight="bold" fill="#000000">Эскиз экрана: форма создания и редактирования цели</text>
+<rect x="40" y="60" width="1520" height="900" fill="#ffffff" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<rect x="40" y="60" width="1520" height="46" fill="#e6e6e6" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<rect x="40" y="90" width="1520" height="16" fill="#e6e6e6" stroke="#e6e6e6" stroke-width="0" stroke-linejoin="miter"/>
+<rect x="64" y="74" width="14" height="14" fill="#c8c8c8"/><rect x="90" y="74" width="14" height="14" fill="#8c8c8c"/><rect x="116" y="74" width="14" height="14" fill="#404040"/>
+<rect x="160" y="69" width="700" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="176" y="89" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">http://127.0.0.1:8080/targets/1/edit</text>
+<rect x="40" y="106" width="1520" height="58" fill="#000000" stroke="#000000" stroke-width="0" stroke-linejoin="miter"/>
+<text x="70" y="142" font-size="22.7" text-anchor="start" font-weight="bold" fill="#ffffff">Мониторинг доступности</text>
+<rect x="391" y="118" width="106" height="34" fill="#484848" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="405" y="142" font-size="18.4" text-anchor="start" font-weight="bold" fill="#ffffff">Сводка</text>
+<text x="533" y="142" font-size="18.4" text-anchor="start" font-weight="normal" fill="#ffffff">Инциденты</text>
+<text x="700" y="142" font-size="18.4" text-anchor="start" font-weight="normal" fill="#ffffff">Пользователи</text>
+<text x="1450" y="142" font-size="17.3" text-anchor="end" font-weight="normal" fill="#e6e6e6">admin</text>
+<rect x="1466" y="120" width="70" height="30" fill="#ffffff" stroke="#000000" stroke-width="1" stroke-linejoin="miter"/>
+<text x="1501" y="141" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">Выйти</text>
+<rect x="40" y="164" width="1520" height="796" fill="#f8f8f8" stroke="#f8f8f8" stroke-width="0" stroke-linejoin="miter"/>
+<text x="80" y="214" font-size="28.1" text-anchor="start" font-weight="bold" fill="#000000">Редактирование цели № 1</text>
+<rect x="80" y="240" width="900" height="680" fill="#ffffff" stroke="#cbcbcb" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="110" y="286" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">Имя цели *</text>
+<rect x="110" y="296" width="400" height="42" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="122" y="323" font-size="16.2" text-anchor="start" font-weight="normal" fill="#1f1f1f">Демо-стенд</text>
+<text x="550" y="286" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">Порт *</text>
+<rect x="550" y="296" width="400" height="42" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="562" y="323" font-size="16.2" text-anchor="start" font-weight="normal" fill="#1f1f1f">8081</text>
+<text x="110" y="372" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">Адрес (хост, IP или URL) *</text>
+<rect x="110" y="382" width="840" height="42" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="122" y="409" font-size="16.2" text-anchor="start" font-weight="normal" fill="#1f1f1f">http://127.0.0.1:8081/health</text>
+<text x="110" y="468" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">Виды проверок *</text>
+<rect x="110" y="480" width="22" height="22" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="140" y="497" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">DNS</text>
+<rect x="235" y="480" width="22" height="22" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="265" y="497" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">ICMP</text>
+<rect x="360" y="480" width="22" height="22" fill="#1f1f1f" stroke="#1f1f1f" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="371" y="497" font-size="17.3" text-anchor="middle" font-weight="normal" fill="#ffffff">✓</text>
+<text x="390" y="497" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">TCP</text>
+<rect x="485" y="480" width="22" height="22" fill="#1f1f1f" stroke="#1f1f1f" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="496" y="497" font-size="17.3" text-anchor="middle" font-weight="normal" fill="#ffffff">✓</text>
+<text x="515" y="497" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">HTTP(S)</text>
+<text x="110" y="546" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">Интервал, с *</text>
+<rect x="110" y="556" width="200" height="42" fill="#ffffff" stroke="#2b2b2b" stroke-width="2" stroke-linejoin="miter"/>
+<text x="122" y="583" font-size="16.2" text-anchor="start" font-weight="normal" fill="#1f1f1f">3</text>
+<text x="110" y="614" font-size="14.0" text-anchor="start" font-weight="normal" fill="#2b2b2b">Поле interval_s: интервал должен быть не меньше 5 с</text>
+<text x="350" y="546" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">Таймаут, с *</text>
+<rect x="350" y="556" width="200" height="42" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="362" y="583" font-size="16.2" text-anchor="start" font-weight="normal" fill="#1f1f1f">5</text>
+<text x="590" y="546" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">Порог N *</text>
+<rect x="590" y="556" width="170" height="42" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="602" y="583" font-size="16.2" text-anchor="start" font-weight="normal" fill="#1f1f1f">3</text>
+<text x="800" y="546" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">Порог M *</text>
+<rect x="800" y="556" width="150" height="42" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="812" y="583" font-size="16.2" text-anchor="start" font-weight="normal" fill="#1f1f1f">2</text>
+<text x="110" y="656" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">Ожидаемая подстрока</text>
+<rect x="110" y="666" width="400" height="42" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="122" y="693" font-size="16.2" text-anchor="start" font-weight="normal" fill="#1f1f1f">OK</text>
+<text x="550" y="656" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">Запрещённая подстрока</text>
+<rect x="550" y="666" width="400" height="42" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="562" y="693" font-size="16.2" text-anchor="start" font-weight="normal" fill="#1f1f1f"></text>
+<text x="110" y="752" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">Включена</text>
+<rect x="210" y="735" width="46" height="24" fill="#000000" stroke="#000000" stroke-width="0" stroke-linejoin="miter"/>
+<rect x="237" y="738" width="18" height="18" fill="#ffffff"/>
+<rect x="110" y="804" width="160" height="44" fill="#1f1f1f" stroke="#1f1f1f" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="190" y="832" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#ffffff">Сохранить</text>
+<rect x="286" y="804" width="120" height="44" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="346" y="832" font-size="17.3" text-anchor="middle" font-weight="normal" fill="#000000">Отмена</text>
+<rect x="1020" y="240" width="500" height="680" fill="#f7f7f7" stroke="#555555" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5 4"/>
+<text x="1034" y="256.0" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">Правила формы (FR-04, FR-34):</text>
+<text x="1034" y="274.5" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">• поля: имя (1–100), адрес (хост/IP/URL http/https без логина),</text>
+<text x="1034" y="293.0" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">  порт 1–65535, непустой набор видов проверок, интервал ≥ 5 с,</text>
+<text x="1034" y="311.5" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">  таймаут &gt; 0, N и M ≥ 1;</text>
+<text x="1034" y="330.0" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">• проверка в браузере (HTML required, type=number, min/max)</text>
+<text x="1034" y="348.5" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">  до отправки;</text>
+<text x="1034" y="367.0" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">• серверная проверка обязательна: ошибка 400 приходит в формате</text>
+<text x="1034" y="385.5" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">  {error: {code, message, field}} и выводится рядом с полем;</text>
+<text x="1034" y="404.0" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">• ошибки для полей: name, address, port, checks, interval_s,</text>
+<text x="1034" y="422.5" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">  timeout_s, failure_threshold, recovery_threshold,</text>
+<text x="1034" y="441.0" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">  expected_substring, forbidden_substring;</text>
+<text x="1034" y="459.5" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">• после успешного POST /api/targets или PUT /api/targets/{id} —</text>
+<text x="1034" y="478.0" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">  переход на /targets/{id}; при 403 (наблюдатель) — страница</text>
+<text x="1034" y="496.5" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">  «Недостаточно прав»;</text>
+<text x="1034" y="515.0" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">• форма отправляется JavaScript-ом (fetch, JSON, заголовок</text>
+<text x="1034" y="533.5" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">  X-CSRF-Token);</text>
+<text x="1034" y="552.0" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">• при недоступности сервера — сообщение об ошибке и данные</text>
+<text x="1034" y="570.5" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">  полей не теряются;</text>
+<text x="1034" y="589.0" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">• для новой цели поля предзаполняются значениями</text>
+<text x="1034" y="607.5" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">  monitoring.default_*: интервал 30 с, таймаут 5 с, N=3, M=2,</text>
+<text x="1034" y="626.0" font-size="14.6" text-anchor="start" font-weight="normal" fill="#000000">  checks=[http], порт 80.</text>
+</svg>

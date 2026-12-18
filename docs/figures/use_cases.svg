@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f1f1f"/></marker>
+<marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2e2e2e"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="46" font-size="32.4" text-anchor="middle" font-weight="bold" fill="#000000">Варианты использования: администратор и наблюдатель</text>
+<rect x="390" y="80" width="820" height="830" fill="#f8f8f8" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="800" y="116" font-size="22.7" text-anchor="middle" font-weight="bold" fill="#000000">Система мониторинга сетевой доступности</text>
+<rect x="610" y="142" width="380" height="96" fill="#e6e6e6" stroke="#000000" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="800" y="186.4" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#000000">Войти / выйти</text>
+<text x="800" y="203.4" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">логин, пароль, сессия</text>
+<rect x="610" y="247" width="380" height="96" fill="#eaeaea" stroke="#000000" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="800" y="291.4" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#000000">Просмотреть сводку целей</text>
+<text x="800" y="308.4" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">состояния, последняя проверка</text>
+<rect x="410" y="362" width="380" height="96" fill="#eaeaea" stroke="#000000" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="600" y="406.4" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#000000">Просмотреть цель</text>
+<text x="600" y="423.4" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">график 30 дней, доступность,</text>
+<rect x="800" y="362" width="380" height="96" fill="#eaeaea" stroke="#000000" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="990" y="406.4" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#000000">Журнал инцидентов</text>
+<text x="990" y="423.4" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">фильтры: цель, период, статус</text>
+<rect x="610" y="492" width="380" height="96" fill="#eaeaea" stroke="#000000" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="800" y="536.4" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#000000">Экспортировать CSV</text>
+<text x="800" y="553.4" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">история прогонов за период</text>
+<rect x="410" y="627" width="380" height="96" fill="#f0f0f0" stroke="#222222" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="600" y="671.4" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#000000">Управлять целями</text>
+<text x="600" y="688.4" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">создать, изменить, удалить,</text>
+<rect x="800" y="627" width="380" height="96" fill="#f0f0f0" stroke="#222222" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="990" y="671.4" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#000000">Управлять пользователями</text>
+<text x="990" y="688.4" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">роли admin / viewer</text>
+<rect x="610" y="772" width="380" height="96" fill="#e0e0e0" stroke="#000000" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="800" y="816.4" font-size="19.4" text-anchor="middle" font-weight="bold" fill="#000000">Получать уведомления</text>
+<text x="800" y="833.4" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">SMTP / webhook при инциденте</text>
+<rect x="152.0" y="300" width="36.0" height="36.0" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<line x1="170" y1="336.0" x2="170" y2="381.0" stroke="#000000" stroke-width="3"/>
+<line x1="136.0" y1="354.0" x2="204.0" y2="354.0" stroke="#000000" stroke-width="3"/>
+<line x1="170" y1="381.0" x2="144.0" y2="416.0" stroke="#000000" stroke-width="3"/>
+<line x1="170" y1="381.0" x2="196.0" y2="416.0" stroke="#000000" stroke-width="3"/>
+<text x="170" y="442.0" font-size="20.5" text-anchor="middle" font-weight="bold" fill="#000000">Администратор</text>
+<rect x="152.0" y="610" width="36.0" height="36.0" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<line x1="170" y1="646.0" x2="170" y2="691.0" stroke="#000000" stroke-width="3"/>
+<line x1="136.0" y1="664.0" x2="204.0" y2="664.0" stroke="#000000" stroke-width="3"/>
+<line x1="170" y1="691.0" x2="144.0" y2="726.0" stroke="#000000" stroke-width="3"/>
+<line x1="170" y1="691.0" x2="196.0" y2="726.0" stroke="#000000" stroke-width="3"/>
+<text x="170" y="752.0" font-size="20.5" text-anchor="middle" font-weight="bold" fill="#000000">Наблюдатель (viewer)</text>
+<rect x="1382.0" y="720" width="36.0" height="36.0" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<line x1="1400" y1="756.0" x2="1400" y2="801.0" stroke="#000000" stroke-width="3"/>
+<line x1="1366.0" y1="774.0" x2="1434.0" y2="774.0" stroke="#000000" stroke-width="3"/>
+<line x1="1400" y1="801.0" x2="1374.0" y2="836.0" stroke="#000000" stroke-width="3"/>
+<line x1="1400" y1="801.0" x2="1426.0" y2="836.0" stroke="#000000" stroke-width="3"/>
+<text x="1400" y="862.0" font-size="20.5" text-anchor="middle" font-weight="bold" fill="#000000">Получатель уведомлений</text>
+<line x1="245" y1="380" x2="610" y2="175" stroke="#000000" stroke-width="2.0" marker-end="url(#arrow)"/>
+<line x1="245" y1="380" x2="610" y2="275" stroke="#000000" stroke-width="2.0" marker-end="url(#arrow)"/>
+<line x1="245" y1="380" x2="410" y2="410" stroke="#000000" stroke-width="2.0" marker-end="url(#arrow)"/>
+<polyline points="245,380 390,350 860,350 860,362" fill="none" stroke="#000000" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="245,380 380,470 380,540 610,540" fill="none" stroke="#000000" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<line x1="245" y1="380" x2="410" y2="675" stroke="#000000" stroke-width="2.0" marker-end="url(#arrow)"/>
+<polyline points="245,380 360,608 860,608 860,627" fill="none" stroke="#000000" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="245,690 330,690 330,190 610,190" fill="none" stroke="#202020" stroke-width="2.0" stroke-dasharray="7 5" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="245,690 330,690 330,295 610,295" fill="none" stroke="#202020" stroke-width="2.0" stroke-dasharray="7 5" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<line x1="245" y1="690" x2="410" y2="430" stroke="#202020" stroke-width="2.0" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<polyline points="245,690 370,475 860,475 860,458" fill="none" stroke="#202020" stroke-width="2.0" stroke-dasharray="7 5" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<line x1="245" y1="690" x2="610" y2="530" stroke="#202020" stroke-width="2.0" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<line x1="990" y1="820" x2="1362" y2="794" stroke="#000000" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="1091.0" y="782.0" width="170.1" height="22" fill="#ffffff" opacity="0.92"/>
+<text x="1176.0" y="794.0" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">открытие/закрытие</text>
+<rect x="60" y="920" width="1480" height="70" fill="#f7f7f7" stroke="#555555" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5 4"/>
+<text x="74" y="936" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">Администратор: все варианты, включая управление целями и пользователями.</text>
+<text x="74" y="956" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">Наблюдатель: вход/выход, просмотр сводки, цели, инцидентов, экспорт CSV.</text>
+<rect x="1050" y="120" width="490" height="110" fill="#f7f7f7" stroke="#555555" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5 4"/>
+<text x="1064" y="136" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">Уведомления отправляются автоматически при открытии</text>
+<text x="1064" y="156" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">и закрытии инцидента; настройка SMTP и webhook —</text>
+<text x="1064" y="176" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">в config\config.json (FR-45 – FR-48).</text>
+<text x="1064" y="196" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">Демо-стенд — внешняя цель, управляется отдельно.</text>
+</svg>

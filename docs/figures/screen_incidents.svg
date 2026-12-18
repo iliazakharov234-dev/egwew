@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f1f1f"/></marker>
+<marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2e2e2e"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="46" font-size="32.4" text-anchor="middle" font-weight="bold" fill="#000000">Эскиз экрана: журнал инцидентов с фильтрами</text>
+<rect x="40" y="60" width="1520" height="900" fill="#ffffff" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<rect x="40" y="60" width="1520" height="46" fill="#e6e6e6" stroke="#000000" stroke-width="2.2" stroke-linejoin="miter"/>
+<rect x="40" y="90" width="1520" height="16" fill="#e6e6e6" stroke="#e6e6e6" stroke-width="0" stroke-linejoin="miter"/>
+<rect x="64" y="74" width="14" height="14" fill="#c8c8c8"/><rect x="90" y="74" width="14" height="14" fill="#8c8c8c"/><rect x="116" y="74" width="14" height="14" fill="#404040"/>
+<rect x="160" y="69" width="700" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="176" y="89" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">http://127.0.0.1:8080/incidents</text>
+<rect x="40" y="106" width="1520" height="58" fill="#000000" stroke="#000000" stroke-width="0" stroke-linejoin="miter"/>
+<text x="70" y="142" font-size="22.7" text-anchor="start" font-weight="bold" fill="#ffffff">Мониторинг доступности</text>
+<text x="405" y="142" font-size="18.4" text-anchor="start" font-weight="normal" fill="#ffffff">Сводка</text>
+<rect x="519" y="118" width="145" height="34" fill="#484848" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="533" y="142" font-size="18.4" text-anchor="start" font-weight="bold" fill="#ffffff">Инциденты</text>
+<text x="1450" y="142" font-size="17.3" text-anchor="end" font-weight="normal" fill="#e6e6e6">viewer</text>
+<rect x="1466" y="120" width="70" height="30" fill="#ffffff" stroke="#000000" stroke-width="1" stroke-linejoin="miter"/>
+<text x="1501" y="141" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">Выйти</text>
+<rect x="40" y="164" width="1520" height="796" fill="#f8f8f8" stroke="#f8f8f8" stroke-width="0" stroke-linejoin="miter"/>
+<text x="80" y="214" font-size="28.1" text-anchor="start" font-weight="bold" fill="#000000">Журнал инцидентов</text>
+<rect x="80" y="240" width="1440" height="96" fill="#ffffff" stroke="#cbcbcb" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="104" y="268" font-size="14.0" text-anchor="start" font-weight="normal" fill="#646464">Цель</text>
+<rect x="104" y="278" width="270" height="40" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="116" y="304" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">Все цели</text>
+<text x="404" y="268" font-size="14.0" text-anchor="start" font-weight="normal" fill="#646464">Состояние</text>
+<rect x="404" y="278" width="270" height="40" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="416" y="304" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">Все</text>
+<text x="704" y="268" font-size="14.0" text-anchor="start" font-weight="normal" fill="#646464">С (местное)</text>
+<rect x="704" y="278" width="270" height="40" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="716" y="304" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">17.12.2026 00:00</text>
+<text x="1004" y="268" font-size="14.0" text-anchor="start" font-weight="normal" fill="#646464">По (местное)</text>
+<rect x="1004" y="278" width="270" height="40" fill="#ffffff" stroke="#949494" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1016" y="304" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">17.12.2026 23:59</text>
+<rect x="1316" y="278" width="180" height="40" fill="#1f1f1f" stroke="#1f1f1f" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="1406" y="304" font-size="16.2" text-anchor="middle" font-weight="bold" fill="#ffffff">Применить</text>
+<rect x="80" y="360" width="1440" height="52" fill="#e2e2e2" stroke="#cbcbcb" stroke-width="1" stroke-linejoin="miter"/>
+<text x="100" y="392" font-size="16.2" text-anchor="start" font-weight="bold" fill="#333333">№</text>
+<text x="170" y="392" font-size="16.2" text-anchor="start" font-weight="bold" fill="#333333">Цель</text>
+<text x="420" y="392" font-size="16.2" text-anchor="start" font-weight="bold" fill="#333333">Начало</text>
+<text x="640" y="392" font-size="16.2" text-anchor="start" font-weight="bold" fill="#333333">Окончание</text>
+<text x="860" y="392" font-size="16.2" text-anchor="start" font-weight="bold" fill="#333333">Длительность</text>
+<text x="1040" y="392" font-size="16.2" text-anchor="start" font-weight="bold" fill="#333333">Причина</text>
+<text x="1340" y="392" font-size="16.2" text-anchor="start" font-weight="bold" fill="#333333">Состояние</text>
+<rect x="80" y="420" width="1440" height="68" fill="#ffffff" stroke="#e2e2e2" stroke-width="1" stroke-linejoin="miter"/>
+<text x="100" y="460" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">4</text>
+<text x="170" y="460" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">Демо-стенд</text>
+<text x="420" y="460" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">17.12.2026 13:02:10</text>
+<text x="640" y="460" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">17.12.2026 13:05:20</text>
+<text x="860" y="460" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">3 мин 10 с</text>
+<text x="1040" y="460" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">http: http_error</text>
+<rect x="1340" y="436" width="100" height="34" fill="#eaeaea" stroke="#000000" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1390" y="458" font-size="15.1" text-anchor="middle" font-weight="bold" fill="#000000">Закрыт</text>
+<rect x="80" y="496" width="1440" height="68" fill="#ffffff" stroke="#e2e2e2" stroke-width="1" stroke-linejoin="miter"/>
+<text x="100" y="536" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">3</text>
+<text x="170" y="536" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">Резервный портал</text>
+<text x="420" y="536" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">17.12.2026 12:40:00</text>
+<text x="640" y="536" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">—</text>
+<text x="860" y="536" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">—</text>
+<text x="1040" y="536" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">tcp: refused</text>
+<rect x="1340" y="512" width="100" height="34" fill="#dedede" stroke="#000000" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1390" y="534" font-size="15.1" text-anchor="middle" font-weight="bold" fill="#000000">Открыт</text>
+<rect x="80" y="572" width="1440" height="68" fill="#ffffff" stroke="#e2e2e2" stroke-width="1" stroke-linejoin="miter"/>
+<text x="100" y="612" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">2</text>
+<text x="170" y="612" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">Корпоративный сайт</text>
+<text x="420" y="612" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">16.12.2026 22:00:00</text>
+<text x="640" y="612" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">16.12.2026 22:30:00</text>
+<text x="860" y="612" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">30 мин 0 с</text>
+<text x="1040" y="612" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">icmp: timeout</text>
+<rect x="1340" y="588" width="100" height="34" fill="#eaeaea" stroke="#000000" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1390" y="610" font-size="15.1" text-anchor="middle" font-weight="bold" fill="#000000">Закрыт</text>
+<rect x="80" y="648" width="1440" height="68" fill="#ffffff" stroke="#e2e2e2" stroke-width="1" stroke-linejoin="miter"/>
+<text x="100" y="688" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">1</text>
+<text x="170" y="688" font-size="16.2" text-anchor="start" font-weight="normal" fill="#000000">Корпоративный сайт</text>
+<text x="420" y="688" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">15.12.2026 09:14:00</text>
+<text x="640" y="688" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">15.12.2026 09:16:04</text>
+<text x="860" y="688" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">2 мин 4 с</text>
+<text x="1040" y="688" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">dns: dns_error</text>
+<rect x="1340" y="664" width="100" height="34" fill="#eaeaea" stroke="#000000" stroke-width="1.5" stroke-linejoin="miter"/>
+<text x="1390" y="686" font-size="15.1" text-anchor="middle" font-weight="bold" fill="#000000">Закрыт</text>
+<rect x="80" y="730" width="1440" height="200" fill="#f7f7f7" stroke="#555555" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5 4"/>
+<text x="94" y="746" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">Данные: GET /api/incidents?target_id=&amp;status=all|open|closed&amp;from=&amp;to=&amp;limit=&amp;offset= (пагинация: «Назад» / «Вперёд», total).</text>
+<text x="94" y="765" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">Фильтр периода передаётся в API в UTC (местное время полей «С»/«По» переводится скриптом в UTC ISO 8601); длительность duration_s показывается только для закрытых инцидентов.</text>
+<text x="94" y="784" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">Состояния: загрузка — «Загрузка…»; пустой список — «Инцидентов за выбранный период не найдено»; ошибка фильтра (from &gt; to) — сообщение рядом с полем;</text>
+<text x="94" y="803" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">ошибка API — баннер с текстом; нет связи с сервером — баннер «Нет связи с сервером. Повторная попытка…» и автообновление каждые 5 с;</text>
+<text x="94" y="822" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">наблюдатель видит страницу только для чтения (кнопок изменения нет); сортировка — от новых к старым (opened_at DESC).</text>
+</svg>

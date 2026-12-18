@@ -1,0 +1,74 @@
+{
+  "server": {
+    "bind_host": "127.0.0.1",
+    "port": 8080,
+    "max_body_bytes": 65536,
+    "session_ttl_s": 28800,
+    "login_max_attempts": 5,
+    "login_window_s": 300.0,
+    "max_query_range_days": 366,
+    "history_max_limit": 1000
+  },
+  "database": {
+    "path": "data/monitor.db",
+    "busy_timeout_ms": 5000,
+    "retention_days": 30,
+    "maintenance_interval_s": 3600.0,
+    "heartbeat_interval_s": 10.0,
+    "writer_queue_size": 1000
+  },
+  "monitoring": {
+    "min_interval_s": 5.0,
+    "default_interval_s": 30.0,
+    "default_timeout_s": 5.0,
+    "default_failure_threshold": 3,
+    "default_recovery_threshold": 2,
+    "workers": 10,
+    "scheduler_tick_s": 0.1
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "data/logs/monitor.log",
+    "max_bytes": 1048576,
+    "backup_count": 5,
+    "console": true
+  },
+  "notifications": {
+    "webhook": {
+      "enabled": false,
+      "url": "",
+      "timeout_s": 5.0,
+      "retries": 3,
+      "backoff_s": 0.5
+    },
+    "smtp": {
+      "enabled": false,
+      "host": "",
+      "port": 587,
+      "security": "starttls",
+      "username": "",
+      "from_addr": "",
+      "to_addrs": [],
+      "timeout_s": 10.0
+    }
+  },
+  "reporting": {
+    "slo_target_pct": 99.0,
+    "chart_max_points": 240
+  },
+  "security": {
+    "pbkdf2_iterations": 200000,
+    "session_token_bytes": 32
+  },
+  "demo": {
+    "bind_host": "127.0.0.1",
+    "port": 8081,
+    "control_port": 8082,
+    "initial_mode": "normal",
+    "delay_ms": 1000,
+    "error_code": 503,
+    "content": "OK",
+    "alternating_fail_s": 5.0,
+    "alternating_ok_s": 5.0
+  }
+}

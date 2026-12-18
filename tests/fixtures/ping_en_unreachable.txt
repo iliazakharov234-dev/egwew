@@ -1,0 +1,5 @@
+Pinging 198.51.100.1 with 32 bytes of data:
+Reply from 198.51.100.1: Destination host unreachable.
+
+Ping statistics for 198.51.100.1:
+    Packets: Sent = 1, Received = 0, Lost = 1 (100% loss),

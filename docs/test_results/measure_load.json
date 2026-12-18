@@ -1,0 +1,419 @@
+{
+  "measurement": "measure_load",
+  "title": "Нагрузка: 50 целей с интервалом 30 с в течение 10 минут",
+  "timestamp_utc": "2026-12-18T04:44:34Z",
+  "machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "windows_version": "10.0.26200",
+    "processor": "AMD Ryzen 5 3600 6-Core Processor",
+    "cpu_physical_cores": 6,
+    "cpu_logical_processors": 12,
+    "memory_total_gb": 15.93,
+    "python_version": "3.13.15"
+  },
+  "parameters": {
+    "targets": 50,
+    "interval_s": 30.0,
+    "timeout_s": 5.0,
+    "failure_threshold_n": 3,
+    "recovery_threshold_m": 2,
+    "workers": 10,
+    "scheduler_tick_s": 0.1,
+    "window_planned_s": 600.0,
+    "window_actual_s": 599.0,
+    "planned_per_target": 20,
+    "planned_total": 1000,
+    "measurement_started_utc": "2026-12-18T04:34:34Z",
+    "measurement_finished_utc": "2026-12-18T04:44:34Z",
+    "service_stop_s": 0.006,
+    "target_checks": [
+      "tcp",
+      "http"
+    ],
+    "expected_substring": "OK",
+    "targets_address": "один локальный DemoStand (127.0.0.1, эфемерный порт), 50 целей на /health",
+    "database": "временный каталог %TEMP%/monitor_measure_load_*",
+    "note": "Окно 600 с; фактическая остановка выполнена за 1 с до 600 с (на 599 с), чтобы 21-й слот (t = 600 с) не попал в окно неоднозначно. В окне [0, 599) плановые моменты 0, 30, …, 570 с дают 20 прогонов на цель.",
+    "measurement_definition": "Плановые моменты: t0 + 30k, где t0 — первый вызов clock.monotonic() при планировании в MonitorService.start(); выполненные прогоны — строки runs в БД после остановки сервиса."
+  },
+  "raw": {
+    "planned_total": 1000,
+    "executed_total": 1000,
+    "missed_total": 0,
+    "successful_total": 1000,
+    "failed_total": 0,
+    "planned_per_target": 20,
+    "per_target_min": 20,
+    "per_target_max": 20,
+    "per_target_avg": 20.0,
+    "per_target": [
+      {
+        "target_id": 1,
+        "name": "Цель нагрузки 01",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 2,
+        "name": "Цель нагрузки 02",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 3,
+        "name": "Цель нагрузки 03",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 4,
+        "name": "Цель нагрузки 04",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 5,
+        "name": "Цель нагрузки 05",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 6,
+        "name": "Цель нагрузки 06",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 7,
+        "name": "Цель нагрузки 07",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 8,
+        "name": "Цель нагрузки 08",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 9,
+        "name": "Цель нагрузки 09",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 10,
+        "name": "Цель нагрузки 10",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 11,
+        "name": "Цель нагрузки 11",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 12,
+        "name": "Цель нагрузки 12",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 13,
+        "name": "Цель нагрузки 13",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 14,
+        "name": "Цель нагрузки 14",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 15,
+        "name": "Цель нагрузки 15",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 16,
+        "name": "Цель нагрузки 16",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 17,
+        "name": "Цель нагрузки 17",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 18,
+        "name": "Цель нагрузки 18",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 19,
+        "name": "Цель нагрузки 19",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 20,
+        "name": "Цель нагрузки 20",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 21,
+        "name": "Цель нагрузки 21",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 22,
+        "name": "Цель нагрузки 22",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 23,
+        "name": "Цель нагрузки 23",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 24,
+        "name": "Цель нагрузки 24",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 25,
+        "name": "Цель нагрузки 25",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 26,
+        "name": "Цель нагрузки 26",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 27,
+        "name": "Цель нагрузки 27",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 28,
+        "name": "Цель нагрузки 28",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 29,
+        "name": "Цель нагрузки 29",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 30,
+        "name": "Цель нагрузки 30",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 31,
+        "name": "Цель нагрузки 31",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 32,
+        "name": "Цель нагрузки 32",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 33,
+        "name": "Цель нагрузки 33",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 34,
+        "name": "Цель нагрузки 34",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 35,
+        "name": "Цель нагрузки 35",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 36,
+        "name": "Цель нагрузки 36",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 37,
+        "name": "Цель нагрузки 37",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 38,
+        "name": "Цель нагрузки 38",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 39,
+        "name": "Цель нагрузки 39",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 40,
+        "name": "Цель нагрузки 40",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 41,
+        "name": "Цель нагрузки 41",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 42,
+        "name": "Цель нагрузки 42",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 43,
+        "name": "Цель нагрузки 43",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 44,
+        "name": "Цель нагрузки 44",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 45,
+        "name": "Цель нагрузки 45",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 46,
+        "name": "Цель нагрузки 46",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 47,
+        "name": "Цель нагрузки 47",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 48,
+        "name": "Цель нагрузки 48",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 49,
+        "name": "Цель нагрузки 49",
+        "runs": 20,
+        "successes": 20
+      },
+      {
+        "target_id": 50,
+        "name": "Цель нагрузки 50",
+        "runs": 20,
+        "successes": 20
+      }
+    ],
+    "failures_breakdown": [],
+    "overlaps_total": 0,
+    "probe_results_total": 2000,
+    "duration_ms": {
+      "min": 0.964,
+      "avg": 133.974,
+      "max": 1034.605,
+      "p95": 522.098
+    },
+    "db_size_mb": 0.727,
+    "integrity_check": "ok",
+    "service_stop_s": 0.006
+  },
+  "metrics": {
+    "targets_tracked": {
+      "name": "Число одновременно отслеживаемых целей",
+      "value": 50,
+      "unit": "цель",
+      "requirement": "NFR-01",
+      "threshold": ">= 50",
+      "status": "соответствует"
+    },
+    "planned_runs": {
+      "name": "Запланировано прогонов за окно (50 целей × 20 слотов)",
+      "value": 1000,
+      "unit": "прогон",
+      "requirement": "NFR-01",
+      "threshold": "1000",
+      "status": "соответствует"
+    },
+    "completed_runs": {
+      "name": "Выполнено прогонов (записано в БД)",
+      "value": 1000,
+      "unit": "прогон",
+      "requirement": "NFR-01",
+      "threshold": "= 1000 (без пропусков)",
+      "status": "соответствует"
+    },
+    "missed_runs": {
+      "name": "Пропущено прогонов",
+      "value": 0,
+      "unit": "прогон",
+      "requirement": "NFR-01",
+      "threshold": "0",
+      "status": "соответствует"
+    },
+    "successful_runs": {
+      "name": "Успешных прогонов к исправному локальному стенду",
+      "value": 1000,
+      "unit": "прогон",
+      "requirement": "NFR-01",
+      "threshold": "= 1000 (все выполненные прогоны успешны)",
+      "status": "соответствует"
+    },
+    "overlaps": {
+      "name": "Наложения прогонов одной цели",
+      "value": 0,
+      "unit": "шт.",
+      "requirement": "FR-16",
+      "threshold": "0",
+      "status": "соответствует"
+    }
+  },
+  "requirements": [
+    "NFR-01",
+    "FR-16"
+  ],
+  "status": "соответствует"
+}

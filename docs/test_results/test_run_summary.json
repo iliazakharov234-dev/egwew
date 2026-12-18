@@ -1,0 +1,152 @@
+{
+  "kind": "test_run_summary",
+  "generated_utc": "2026-12-18T04:47:55Z",
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.13.15"
+  },
+  "levels": [
+    {
+      "level": "Модульные: ядро (test_core_*.py)",
+      "pattern": "test_core_*.py",
+      "files": 9,
+      "tests": 133,
+      "passed": 133,
+      "failed": 0
+    },
+    {
+      "level": "Модульные: веб-часть (test_web_*.py)",
+      "pattern": "test_web_*.py",
+      "files": 6,
+      "tests": 84,
+      "passed": 84,
+      "failed": 0
+    },
+    {
+      "level": "Тесты стенда (test_demo_*.py)",
+      "pattern": "test_demo_*.py",
+      "files": 6,
+      "tests": 49,
+      "passed": 49,
+      "failed": 0
+    },
+    {
+      "level": "Системные сценарии (test_system_scenarios.py)",
+      "pattern": "test_system_*.py",
+      "files": 2,
+      "tests": 20,
+      "passed": 20,
+      "failed": 0
+    }
+  ],
+  "total": {
+    "tests": 286,
+    "passed": 286,
+    "failed": 0
+  },
+  "commands": {
+    "core": "python -m unittest discover -s tests -p \"test_core_*.py\"",
+    "web": "python -m unittest discover -s tests -p \"test_web_*.py\"",
+    "demo": "python -m unittest discover -s tests -p \"test_demo_*.py\"",
+    "system": "python -m unittest discover -s tests -p \"test_system_*.py\" -v",
+    "all": "python -m unittest discover -s tests"
+  },
+  "system_scenarios": {
+    "S-01": {
+      "method": "test_s01_available_target_up_and_db_records",
+      "status": "пройден"
+    },
+    "S-02": {
+      "method": "test_s02_error_503_opens_incident_within_bound_and_reason",
+      "status": "пройден"
+    },
+    "S-03": {
+      "method": "test_s03_recovery_closes_incident_after_m_successes_with_closed_at",
+      "status": "пройден"
+    },
+    "S-04": {
+      "method": "test_s04_delay_beyond_timeout_gives_timeout_and_down",
+      "status": "пройден"
+    },
+    "S-05": {
+      "method": "test_s05_stopped_stand_gives_refused_and_incident",
+      "status": "пройден"
+    },
+    "S-06": {
+      "method": "test_s06_unresolvable_name_gives_dns_error_and_incident",
+      "status": "пройден"
+    },
+    "S-07": {
+      "method": "test_s07_alternating_short_failure_series_do_not_open_incident",
+      "status": "пройден"
+    },
+    "S-08": {
+      "method": "test_s08_restart_keeps_single_open_incident",
+      "status": "пройден"
+    },
+    "S-09": {
+      "method": "test_s09_login_valid_and_invalid_credentials",
+      "status": "пройден"
+    },
+    "S-10": {
+      "method": "test_s10_api_without_session_returns_401",
+      "status": "пройден"
+    },
+    "S-11": {
+      "method": "test_s11_mutating_request_without_csrf_forbidden_and_no_changes",
+      "status": "пройден"
+    },
+    "S-12": {
+      "method": "test_s12_xss_name_stored_literally_and_not_embedded_in_html",
+      "status": "пройден"
+    },
+    "S-13": {
+      "method": "test_s13_sql_injection_string_stored_literally_and_db_intact",
+      "status": "пройден"
+    },
+    "S-14": {
+      "method": "test_s14_validation_errors_return_400_with_field",
+      "status": "пройден"
+    },
+    "S-15": {
+      "method": "test_s15_csv_export_row_count_and_header",
+      "status": "пройден"
+    },
+    "S-16": {
+      "method": "test_s16_maintenance_deletes_old_runs_and_builds_hourly_summaries",
+      "status": "пройден"
+    },
+    "S-17": {
+      "method": "test_s17_webhook_receives_open_and_close_notifications",
+      "status": "пройден"
+    },
+    "S-18": {
+      "method": "test_s18_no_overlapping_runs_for_single_target",
+      "status": "пройден"
+    },
+    "S-19": {
+      "method": "test_s19_fifty_targets_execute_all_planned_runs",
+      "status": "пройден"
+    },
+    "S-20": {
+      "method": "test_s20_stop_within_five_seconds_and_ports_released",
+      "status": "пройден"
+    }
+  },
+  "runs": {
+    "system": {
+      "tests": 20,
+      "passed": 20,
+      "failed": 0,
+      "time_s": 43.388,
+      "result": "OK"
+    },
+    "all": {
+      "tests": 286,
+      "passed": 286,
+      "failed": 0,
+      "time_s": 77.935,
+      "result": "OK"
+    }
+  }
+}

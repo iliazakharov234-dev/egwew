@@ -1,0 +1,120 @@
+{
+  "measurement": "measure_lifecycle",
+  "title": "Время запуска до первой проверки и время остановки системы",
+  "timestamp_utc": "2026-12-18T04:22:47Z",
+  "machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "windows_version": "10.0.26200",
+    "processor": "AMD Ryzen 5 3600 6-Core Processor",
+    "cpu_physical_cores": 6,
+    "cpu_logical_processors": 12,
+    "memory_total_gb": 15.93,
+    "python_version": "3.13.15"
+  },
+  "parameters": {
+    "repeats": 5,
+    "limit_s": 5.0,
+    "target_checks": [
+      "tcp",
+      "http"
+    ],
+    "target_interval_s": 30.0,
+    "target_timeout_s": 5.0,
+    "min_interval_s": 0.05,
+    "database": "временный каталог %TEMP%/monitor_measure_lifecycle_*",
+    "ports": "эпизодические (0): WebServer и DemoStand",
+    "measurement_definition": "От начала service.start()+WebServer.start() до появления первой строки runs; остановка — последовательный вызов service.stop(timeout=5) и web.stop(timeout=5)"
+  },
+  "raw": {
+    "samples": [
+      {
+        "attempt": 1,
+        "start_to_first_check_s": 0.0349,
+        "service_stop_s": 0.0033,
+        "web_stop_s": 0.0864,
+        "stop_total_s": 0.0898,
+        "stop_limit_ok": true
+      },
+      {
+        "attempt": 2,
+        "start_to_first_check_s": 0.0295,
+        "service_stop_s": 0.003,
+        "web_stop_s": 0.088,
+        "stop_total_s": 0.091,
+        "stop_limit_ok": true
+      },
+      {
+        "attempt": 3,
+        "start_to_first_check_s": 0.031,
+        "service_stop_s": 0.003,
+        "web_stop_s": 0.0864,
+        "stop_total_s": 0.0894,
+        "stop_limit_ok": true
+      },
+      {
+        "attempt": 4,
+        "start_to_first_check_s": 0.0287,
+        "service_stop_s": 0.0028,
+        "web_stop_s": 0.0985,
+        "stop_total_s": 0.1013,
+        "stop_limit_ok": true
+      },
+      {
+        "attempt": 5,
+        "start_to_first_check_s": 0.0416,
+        "service_stop_s": 0.0032,
+        "web_stop_s": 0.0863,
+        "stop_total_s": 0.0894,
+        "stop_limit_ok": true
+      }
+    ],
+    "start_to_first_check_s": {
+      "min": 0.0287,
+      "avg": 0.0331,
+      "max": 0.0416
+    },
+    "stop_total_s": {
+      "min": 0.0894,
+      "avg": 0.0922,
+      "max": 0.1013
+    }
+  },
+  "metrics": {
+    "start_to_first_check_max_s": {
+      "name": "Максимальное время от запуска до первой проверки",
+      "value": 0.0416,
+      "unit": "с",
+      "requirement": "NFR-07",
+      "threshold": "<= 5.0 с",
+      "status": "соответствует"
+    },
+    "stop_total_max_s": {
+      "name": "Максимальное суммарное время остановки (сервис + веб)",
+      "value": 0.1013,
+      "unit": "с",
+      "requirement": "NFR-07",
+      "threshold": "<= 5.0 с",
+      "status": "соответствует"
+    },
+    "service_stop_max_s": {
+      "name": "Максимальное время остановки MonitorService",
+      "value": 0.0033,
+      "unit": "с",
+      "requirement": "NFR-07",
+      "threshold": "<= 5.0 с",
+      "status": "соответствует"
+    },
+    "web_stop_max_s": {
+      "name": "Максимальное время остановки WebServer",
+      "value": 0.0985,
+      "unit": "с",
+      "requirement": "NFR-07",
+      "threshold": "<= 5.0 с",
+      "status": "соответствует"
+    }
+  },
+  "requirements": [
+    "NFR-07"
+  ],
+  "status": "соответствует"
+}

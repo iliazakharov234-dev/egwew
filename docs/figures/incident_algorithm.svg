@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f1f1f"/></marker>
+<marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2e2e2e"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="46" font-size="32.4" text-anchor="middle" font-weight="bold" fill="#000000">Алгоритм обработки прогона: открытие и закрытие инцидента</text>
+<rect x="520" y="70" width="560" height="54" fill="#f7f7f7" stroke="#555555" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="800.0" y="100.95" font-size="18.4" text-anchor="middle" font-weight="bold" fill="#000000">Начало: прогон цели завершён (RunResult)</text>
+<line x1="800" y1="124" x2="800" y2="152" stroke="#000000" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="520" y="152" width="560" height="54" fill="#e0e0e0" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="800.0" y="182.95" font-size="18.4" text-anchor="middle" font-weight="bold" fill="#000000">В транзакции сохранить runs и probe_results</text>
+<line x1="800" y1="206" x2="800" y2="234" stroke="#000000" stroke-width="2.8" marker-end="url(#arrow)"/>
+<polygon points="800,236.0 970.0,290 800,344.0 630.0,290" fill="#f4f4f4" stroke="#000000" stroke-width="2.2"/>
+<text x="800" y="285" font-size="16.2" text-anchor="middle" font-weight="bold" fill="#000000">Исход прогона</text>
+<text x="800" y="305" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">success = true?</text>
+<rect x="986.0" y="280.7" width="113.7" height="23.3" fill="#ffffff" stroke="none"/>
+<text x="990" y="298" font-size="17.3" text-anchor="start" font-weight="bold" fill="#000000">да (успех)</text>
+<rect x="469.2" y="280.7" width="144.8" height="23.3" fill="#ffffff" stroke="none"/>
+<text x="610" y="298" font-size="17.3" text-anchor="end" font-weight="bold" fill="#000000">нет (неудача)</text>
+<polyline points="630,290 280,290 280,368" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="70" y="370" width="420" height="54" fill="#dedede" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="280.0" y="400.95" font-size="18.4" text-anchor="middle" font-weight="bold" fill="#000000">fail += 1; succ = 0</text>
+<line x1="280" y1="424" x2="280" y2="448" stroke="#1f1f1f" stroke-width="2.6" marker-end="url(#arrow)"/>
+<polygon points="280,450.0 480.0,500 280,550.0 80.0,500" fill="#dedede" stroke="#000000" stroke-width="2.2"/>
+<text x="280" y="495" font-size="16.2" text-anchor="middle" font-weight="bold" fill="#000000">Открытый инцидент</text>
+<text x="280" y="515" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">уже есть?</text>
+<polyline points="280,550 280,610" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="290.0" y="570.7" width="30.7" height="23.3" fill="#ffffff" stroke="none"/>
+<text x="294" y="588" font-size="17.3" text-anchor="start" font-weight="bold" fill="#000000">да</text>
+<rect x="70" y="610" width="420" height="68" fill="#dedede" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="280.0" y="639.6" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#000000">Остаётся DOWN; новый инцидент</text>
+<text x="280.0" y="658.5" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">не открывается, fail продолжает расти</text>
+<polyline points="480,500 534,500" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="489.4" y="470.9" width="37.2" height="21.1" fill="#ffffff" stroke="none"/>
+<text x="508" y="486" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">нет</text>
+<polygon points="650,450.0 766.0,500 650,550.0 534.0,500" fill="#f0f0f0" stroke="#222222" stroke-width="2.2"/>
+<text x="650" y="505" font-size="16.2" text-anchor="middle" font-weight="bold" fill="#000000">fail &gt;= N?</text>
+<polyline points="650,450 650,428" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="660.0" y="428.9" width="37.2" height="21.1" fill="#ffffff" stroke="none"/>
+<text x="664" y="444" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">нет</text>
+<rect x="500" y="360" width="320" height="68" fill="#f7f7f7" stroke="#555555" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="660.0" y="389.6" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#000000">Остаётся UP / UNKNOWN</text>
+<text x="660.0" y="408.5" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">state = UP; инцидент не открыт</text>
+<polyline points="650,550 650,610" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="660.0" y="570.7" width="30.7" height="23.3" fill="#ffffff" stroke="none"/>
+<text x="664" y="588" font-size="17.3" text-anchor="start" font-weight="bold" fill="#000000">да</text>
+<rect x="500" y="610" width="400" height="110" fill="#dedede" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="700.0" y="644.95" font-size="18.4" text-anchor="middle" font-weight="bold" fill="#000000">Открыть инцидент</text>
+<text x="700.0" y="664.6500000000001" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">state = DOWN; opened_at = run.started_at</text>
+<text x="700.0" y="680.6500000000001" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">причина: failure_kind, failure_status, details</text>
+<text x="700.0" y="696.6500000000001" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">events: incident_opened (ровно один раз)</text>
+<polyline points="970,290 1200,290 1200,368" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="990" y="370" width="420" height="54" fill="#eaeaea" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="1200.0" y="400.95" font-size="18.4" text-anchor="middle" font-weight="bold" fill="#000000">succ += 1; fail = 0</text>
+<line x1="1200" y1="424" x2="1200" y2="448" stroke="#000000" stroke-width="2.6" marker-end="url(#arrow)"/>
+<polygon points="1200,450.0 1380.0,500 1200,550.0 1020.0,500" fill="#eaeaea" stroke="#000000" stroke-width="2.2"/>
+<text x="1200" y="495" font-size="16.2" text-anchor="middle" font-weight="bold" fill="#000000">Открытый инцидент</text>
+<text x="1200" y="515" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">есть?</text>
+<polyline points="1220,548 1220,700" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="1224.0" y="672.9" width="37.2" height="21.1" fill="#ffffff" stroke="none"/>
+<text x="1228" y="688" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">нет</text>
+<rect x="1070" y="700" width="320" height="68" fill="#eaeaea" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="1230.0" y="729.6" font-size="17.3" text-anchor="middle" font-weight="bold" fill="#000000">state = UP (инцидента нет)</text>
+<text x="1230.0" y="748.5" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">succ сохраняется</text>
+<polyline points="1380,500 1450,500 1450,588" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="1396.0" y="469.8" width="29.4" height="22.2" fill="#ffffff" stroke="none"/>
+<text x="1400" y="486" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">да</text>
+<polygon points="1450,588.0 1540.0,640 1450,692.0 1360.0,640" fill="#eaeaea" stroke="#000000" stroke-width="2.2"/>
+<text x="1450" y="645" font-size="16.2" text-anchor="middle" font-weight="bold" fill="#000000">succ &gt;= M?</text>
+<polyline points="1360,640 1160,640" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="1241.4" y="612.9" width="37.2" height="21.1" fill="#ffffff" stroke="none"/>
+<text x="1260" y="628" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">нет</text>
+<rect x="900" y="608" width="260" height="64" fill="#f7f7f7" stroke="#555555" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="1030.0" y="636.25" font-size="16.2" text-anchor="middle" font-weight="bold" fill="#000000">Остаётся DOWN (&lt; M)</text>
+<text x="1030.0" y="653.65" font-size="13.0" text-anchor="middle" font-weight="normal" fill="#000000">succ растёт, инцидент открыт</text>
+<polyline points="1450,692 1450,800" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="1458.0" y="705.8" width="29.4" height="22.2" fill="#ffffff" stroke="none"/>
+<text x="1462" y="722" font-size="16.2" text-anchor="start" font-weight="bold" fill="#000000">да</text>
+<rect x="1060" y="800" width="500" height="100" fill="#eaeaea" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter"/>
+<text x="1310.0" y="829.95" font-size="18.4" text-anchor="middle" font-weight="bold" fill="#000000">Закрыть инцидент</text>
+<text x="1310.0" y="849.6500000000001" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">state = UP; closed_at = run.started_at</text>
+<text x="1310.0" y="865.6500000000001" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">open_incident_id = NULL (ux_incidents_one_open)</text>
+<text x="1310.0" y="881.6500000000001" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">events: incident_closed (ровно один раз)</text>
+<text x="800" y="934" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#474747">После COMMIT события incident_opened / incident_closed ставятся в очередь Notifier (журнал, webhook, SMTP).</text>
+<text x="800" y="960" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#6b6b6b">Событие пишется в той же транзакции, что и изменение инцидента (FR-45); ошибка уведомления не влияет на расписание (FR-48).</text>
+<text x="800" y="984" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#6b6b6b">Открытие: opened_at и причина — из N-го неудачного прогона; закрытие: closed_at — из M-го успешного; открытый инцидент не дублируется.</text>
+</svg>

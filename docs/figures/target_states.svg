@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f1f1f"/></marker>
+<marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker>
+<marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2e2e2e"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="46" font-size="32.4" text-anchor="middle" font-weight="bold" fill="#000000">Автомат состояний цели (UNKNOWN / UP / DOWN) и пороги N и M</text>
+<rect x="90" y="316" width="28" height="28" fill="#000000"/>
+<line x1="118" y1="330" x2="220" y2="330" stroke="#000000" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="95.2" y="300.0" width="119.5" height="20.0" fill="#ffffff" stroke="none"/>
+<text x="155" y="314" font-size="14.0" text-anchor="middle" font-weight="normal" fill="#000000">создание цели</text>
+<rect x="220" y="270" width="280" height="120" fill="#f7f7f7" stroke="#555555" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="360" y="326.25" font-size="25.9" text-anchor="middle" font-weight="bold" fill="#000000">UNKNOWN</text>
+<text x="360" y="344.25" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">прогонов ещё нет</text>
+<rect x="660" y="128" width="320" height="144" fill="#eaeaea" stroke="#000000" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="820" y="187.25" font-size="25.9" text-anchor="middle" font-weight="bold" fill="#000000">UP</text>
+<text x="820" y="205.25" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">доступна,</text>
+<text x="820" y="223.25" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">открытого инцидента нет</text>
+<rect x="660" y="534" width="320" height="152" fill="#dedede" stroke="#000000" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="820" y="597.25" font-size="25.9" text-anchor="middle" font-weight="bold" fill="#000000">DOWN</text>
+<text x="820" y="615.25" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">открыт инцидент</text>
+<text x="820" y="633.25" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">недоступности</text>
+<polyline points="400,270 400,232 660,232" fill="none" stroke="#000000" stroke-width="2.8" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="453.8" y="206.9" width="182.4" height="21.1" fill="#ffffff" stroke="none"/>
+<text x="545" y="222" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">успех / неудача &lt; N</text>
+<polyline points="500,362 660,572" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="492.2" y="433" width="151.5" height="22" fill="#ffffff" opacity="0.92"/>
+<text x="568" y="445" font-size="16.2" text-anchor="middle" font-weight="normal" fill="#000000">N неудач подряд</text>
+<line x1="800" y1="272" x2="800" y2="534" stroke="#000000" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="814.0" y="366.7" width="165.5" height="23.3" fill="#ffffff" stroke="none"/>
+<text x="818" y="384" font-size="17.3" text-anchor="start" font-weight="bold" fill="#000000">N неудач подряд</text>
+<text x="818" y="408" font-size="14.0" text-anchor="start" font-weight="normal" fill="#404040">открыть инцидент,</text>
+<text x="818" y="430" font-size="14.0" text-anchor="start" font-weight="normal" fill="#404040">incident_opened</text>
+<line x1="740" y1="534" x2="740" y2="272" stroke="#303030" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="550.1" y="366.7" width="175.9" height="23.3" fill="#ffffff" stroke="none"/>
+<text x="722" y="384" font-size="17.3" text-anchor="end" font-weight="bold" fill="#000000">M успехов подряд</text>
+<text x="722" y="408" font-size="14.0" text-anchor="end" font-weight="normal" fill="#404040">закрыть инцидент,</text>
+<text x="722" y="430" font-size="14.0" text-anchor="end" font-weight="normal" fill="#404040">incident_closed</text>
+<polyline points="980,168 1050,168 1050,224 982,224" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="1066" y="176" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">успех: succ+1, fail=0</text>
+<text x="1066" y="198" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">неудача &lt; N: fail+1, succ=0</text>
+<polyline points="980,590 1050,590 1050,646 982,646" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="1066" y="598" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">неудача: инцидент не дублируется</text>
+<text x="1066" y="620" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">fail+1, succ=0</text>
+<polyline points="980,668 1120,668 1120,730 820,730 820,688" fill="none" stroke="#303030" stroke-width="2.6" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="933.6" y="740.9" width="372.9" height="21.1" fill="#ffffff" stroke="none"/>
+<text x="1120" y="756" font-size="15.1" text-anchor="middle" font-weight="normal" fill="#000000">успех &lt; M: остаётся DOWN, succ+1, fail=0</text>
+<text x="320" y="786" font-size="19.4" text-anchor="start" font-weight="bold" fill="#000000">Счётчики</text>
+<text x="320" y="816" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">• смена исхода сбрасывает противоположный счётчик (FR-20);</text>
+<text x="320" y="842" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">• N = failure_threshold (по умолчанию 3), M = recovery_threshold (2);</text>
+<text x="320" y="868" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">• счётчики и состояние хранятся в БД и сохраняются при перезапуске;</text>
+<text x="320" y="894" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">• открытый инцидент при остановке монитора не закрывается;</text>
+<text x="320" y="920" font-size="15.1" text-anchor="start" font-weight="normal" fill="#000000">• не более одного открытого инцидента на цель (ux_incidents_one_open).</text>
+</svg>
